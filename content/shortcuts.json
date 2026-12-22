@@ -1,0 +1,142 @@
+[
+  [
+    "Capture visible page",
+    "Ctrl+Alt+E"
+  ],
+  [
+    "Web Inspector",
+    "Ctrl+Shift+I"
+  ],
+  [
+    "Keep this site awake",
+    "Ctrl+Alt+K"
+  ],
+  [
+    "Float video",
+    "Ctrl+Shift+P"
+  ],
+  [
+    "Toggle private browsing",
+    "Ctrl+Shift+N"
+  ],
+  [
+    "Notes",
+    "Ctrl+Shift+E"
+  ],
+  [
+    "Tasks",
+    "Ctrl+Shift+K"
+  ],
+  [
+    "Time",
+    "Ctrl+Shift+F"
+  ],
+  [
+    "New note",
+    "Ctrl+Alt+N"
+  ],
+  [
+    "New tab",
+    "Ctrl+T"
+  ],
+  [
+    "Close tab",
+    "Ctrl+W"
+  ],
+  [
+    "Reopen closed tab",
+    "Ctrl+Shift+T"
+  ],
+  [
+    "Next tab",
+    "Ctrl+Tab"
+  ],
+  [
+    "Previous tab",
+    "Ctrl+Shift+Tab"
+  ],
+  [
+    "Address bar",
+    "Ctrl+L"
+  ],
+  [
+    "Find in page",
+    "Ctrl+F"
+  ],
+  [
+    "Zoom in",
+    "Ctrl++"
+  ],
+  [
+    "Zoom out",
+    "Ctrl+-"
+  ],
+  [
+    "Reset zoom",
+    "Ctrl+0"
+  ],
+  [
+    "Reload",
+    "Ctrl+R"
+  ],
+  [
+    "Reload without cache",
+    "Ctrl+Shift+R"
+  ],
+  [
+    "Home page",
+    "Alt+Home"
+  ],
+  [
+    "Back",
+    "Alt+ArrowLeft"
+  ],
+  [
+    "Forward",
+    "Alt+ArrowRight"
+  ],
+  [
+    "Bookmark page",
+    "Ctrl+D"
+  ],
+  [
+    "Copy page link",
+    "Ctrl+Shift+C"
+  ],
+  [
+    "Bookmarks manager",
+    "Ctrl+Shift+O"
+  ],
+  [
+    "Bookmark all tabs",
+    "Ctrl+Shift+D"
+  ],
+  [
+    "History",
+    "Ctrl+H"
+  ],
+  [
+    "Recent downloads",
+    "Ctrl+Shift+J"
+  ],
+  [
+    "Downloads",
+    "Ctrl+J"
+  ],
+  [
+    "Settings",
+    "Ctrl+,"
+  ],
+  [
+    "Toggle sidebar",
+    "Ctrl+Alt+S"
+  ],
+  [
+    "Split with previous tab / unsplit",
+    "Ctrl+Shift+S"
+  ],
+  [
+    "Swap split panes",
+    "Ctrl+Shift+X"
+  ]
+]
