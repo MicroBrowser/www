@@ -4,7 +4,7 @@
 
 ## Navigation
 
-Keep the logo and name on the left, page links centered, theme and GitHub actions on the right. Equal outer columns keep the links centered even as labels change. Below 1024 px the menu replaces the full link row. The theme control stays within reach.
+Keep the logo and name on the left, page links centered, theme, GitHub and download actions on the right. Equal outer columns keep the links centered even as labels change. Below 1120 px the menu replaces the full link row. The theme control stays within reach.
 
 The fixed header is transparent over the opening hero. After 8 px of scroll and on other pages, the tinted background and blur protect legibility. Anchor destinations have 6 rem of scroll padding to clear it. Keep the active page underline visible in both themes.
 
@@ -12,7 +12,7 @@ The fixed header is transparent over the opening hero. After 8 px of scroll and 
 
 | Decision | Reason |
 | --- | --- |
-| Give Download for Windows the solid pill and Star on GitHub the outlined pill | Visitors can distinguish the product action from project support. Stack them below 640 px to preserve both labels. |
+| Give Download for Windows the solid pill and Star on GitHub the outlined pill | Visitors can distinguish the product action from project support. Use 48 px minimum heights and a 12 px gap. Center the 271 px download control and the 171 px GitHub link on separate rows when their combined width exceeds the available space. At 721 px the GitHub link grows to 179 px. The download label and chevron open the same options dialog. |
 | Show a working preview at 16∶10 | People can switch tabs, try a split and pause the demo. Keep the controls recognizable and simplify decorative screenshots. |
 | Reveal the hero curve on scroll | The first view shows the product. The curve then leads into the feature walkthrough. |
 | Use different spaces for work, hobbies and personal browsing | Real tasks explain why someone would switch spaces. Use fictional data and keep screenshots free of personal accounts. |

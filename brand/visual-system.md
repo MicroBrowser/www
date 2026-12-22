@@ -9,8 +9,8 @@ The website uses a centered 1312 px frame. At full size, 56 px gutters leave 120
 | Viewport | Side padding | Header | Navigation |
 | --- | --- | --- | --- |
 | Below 768 px | 16 px | 56 px | Menu |
-| 768–1023 px | 32 px | 60 px | Menu |
-| 1024–1279 px | 32 px | 60 px | Full row |
+| 768–1119 px | 32 px | 60 px | Menu |
+| 1120–1279 px | 32 px | 60 px | Full row |
 | 1280 px and up | 56 px | 60 px | Full row |
 
 Align the header, footer, Get involved, feature grid and reading pages to those edges. Keep the FAQ narrower so the questions and expand controls stay close. Allow the sky and closing curve to bleed across the viewport. The browser demo scales to 77.4vw on desktop and stops at 1200 px.
