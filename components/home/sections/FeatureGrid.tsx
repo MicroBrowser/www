@@ -1,0 +1,65 @@
+import Link from "next/link";
+import Image from "next/image";
+
+const features = [
+  ["tabs", "Spaces and pinned tabs", "Switch from work to weekend plans. Each space keeps its own tabs, pinned sites and colors.", "pins"],
+  ["tabs", "Tab folders", "Group related tabs, give the folder a color and collapse it when you’re done. Try the folders below.", "folders"],
+  ["split-view", "Split view", "Compare pages side by side or stack them vertically. Drag the divider to give either page more room.", "split", "Ctrl+Shift+S"],
+  ["privacy", "Ads blocked", "Block ad and tracker requests, hide cookie banners and make exceptions for sites you trust.", "setting-ads"],
+  ["performance", "Built-in tab suspender", "Let idle pages sleep while your music keeps playing. Pick a delay and keep essential sites awake.", "performance"],
+  ["appearance", "Customize your browser", "Choose a theme and font, then personalize new tabs with your own wallpaper, clock and greeting.", "setting-new", "Ctrl+,"],
+];
+
+function Folders() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center gap-[2cqw] bg-gradient-to-br from-indigo-200 to-rose-100 px-[9%] text-[3.6cqw] text-zinc-900 [html:not([data-theme=light])_&]:from-[#252945] [html:not([data-theme=light])_&]:to-[#413854] [html:not([data-theme=light])_&]:text-white">
+      {[
+        ["Web development", "#8975ed", "mdn", "MDN · CSS Grid", "github", "GitHub CLI manual"],
+        ["Film project", "#ee935f", "vimeo", "Lighting a short film", "notion", "Weekend shot list"],
+      ].map(([title, color, first, one, second, two], i) => (
+        <details key={title} name="folders" open={!i} className="group/folder">
+          <summary className="flex cursor-pointer list-none items-center gap-[3cqw] rounded-[2cqw] bg-white/25 px-[3cqw] py-[1.4cqw] font-medium">
+            <svg viewBox="0 0 24 24" className="size-[4.6cqw]" fill={color} aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg>
+            {title}<span className="ml-auto rotate-0 group-open/folder:rotate-90" aria-hidden="true">›</span>
+          </summary>
+          {[[first, one],[second, two]].map(([icon, text]) => (
+            <div key={text} className="ml-[5cqw] flex items-center gap-[3cqw] border-l-2 py-[1.5cqw] pl-[5cqw]" style={{borderColor:color}}>
+              <Image src={"/demo/icons/"+icon+".png"} alt="" width={20} height={20} unoptimized className="size-[4cqw]"/>{text}
+            </div>
+          ))}
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export default function FeatureGrid() {
+  return (
+    <section id="features" className="mx-auto w-full max-w-[var(--site-width)] px-4 pb-16 md:px-8 xl:px-14">
+      <h2 className="h2-display text-center text-balance">Built for how you actually browse</h2>
+      <p className="mx-auto mt-5 max-w-[54ch] text-center text-lg leading-7 text-ink/70">Start a space for a project, keep its sources in folders and compare pages side by side in one Windows browser.</p>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-16 lg:gap-6">
+        {features.map(([slug, title, text, image, shortcut]) => (
+          <article key={title} className="group relative flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:border-accent/50">
+            <div className="flex-1 p-6 lg:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="h3-serif group-hover:text-accent"><Link href={"/docs/" + slug} className="after:absolute after:inset-0 after:z-10">{title}</Link></h3>
+                {shortcut && <kbd className="shrink-0 rounded-lg border px-2.5 py-1 font-mono text-xs text-ink/65">{shortcut}</kbd>}
+              </div>
+              <p className="p2-body mt-2 max-w-[48ch] text-ink/70">{text}</p>
+            </div>
+            <div className="mx-4 overflow-hidden rounded-t-xl shadow-xl ring-1 ring-ink/10 lg:mx-7">
+              <div className={"relative aspect-[1.82] [container-type:inline-size]" + (image === "folders" ? " z-20" : "")}>
+                {image === "folders" ? <Folders /> : ["dark","light"].map(theme => (
+                  <Image key={theme} src={(image === "performance" ? "/previews/" : "/demo/") + image + "-" + theme + ".webp"} alt={title + " in MicroBrowser"}
+                    fill unoptimized className={"object-cover object-top preview-" + theme} />
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t pt-8"><p className="max-w-[48ch] text-ink/75">Take notes beside a page, plan tasks and set aside time to focus. See what else Micro can do.</p><Link href="/features" className="inline-flex w-full items-center justify-center gap-4 rounded-full sm:w-auto bg-ink px-7 py-3 font-medium text-background hover:opacity-80">Explore all features <span aria-hidden="true">→</span></Link></div>
+    </section>
+  );
+}
