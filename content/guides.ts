@@ -1,0 +1,131 @@
+import { setupGuides, workspaceGuides } from "./workspace-guides";
+
+export type Guide = {
+  slug: string;
+  group: string;
+  title: string;
+  intro: string;
+  sections: [string, ...string[]][];
+  references?: [string, string][];
+};
+
+export const guides: Guide[] = [
+  {
+    slug: "", group: "Getting started", title: "Welcome to Micro",
+    intro: "New to Micro? Start by opening a page, then learn how to keep two pages side by side or bring your bookmarks with you.",
+    sections: [
+      ["Get Micro", "Micro is a web browser for Windows. The public installer is still on the way. If you already have a test build, try the steps below."],
+      ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
+      ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
+      ["Choose your tools", "Open Settings and choose Features. Turn on Notes to write beside a page, Tasks to keep a to-do list or Time and Focus to set a timer. You can open these tools from the browser menu."],
+      ["Find a setting", "Click the gear to open Settings, or press Ctrl+,. Type a word like “zoom” in the search box. In these guides, Settings → Appearance means open Settings and then choose Appearance."]
+    ]
+  },
+  ...setupGuides,
+  {
+    slug: "tabs", group: "Browsing", title: "Tabs, groups and spaces",
+    intro: "A tab holds one web page. A group keeps related tabs in a folder. A space gives you a separate set of tabs for a project.",
+    sections: [
+      ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. It stays at the top of that space. Press Ctrl+Alt+S to hide or show the sidebar."],
+      ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a list on the left. With Auto-hide, moving your pointer to the left edge brings the list back."],
+      ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
+      ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
+      ["Switch projects", "Create a space from the space menu. Switch spaces to return to a different set of open pages. Bookmarks are shared across spaces.", "Deleting a space closes its tabs after confirmation. Bookmark any pages you want to keep before you delete it."]
+    ]
+  },
+  {
+    slug: "split-view", group: "Browsing", title: "Split view",
+    intro: "Keep a reference open while you write, or compare two pages without switching tabs.",
+    sections: [
+      ["Preview a link", "Shift-click a link to peek at the destination. Keep it in a tab or move it into split view to read both pages together."],
+      ["Pair two pages", "Open two tabs in the same space, such as a recipe and a shopping list.\nClick the first tab. Hold Ctrl and click the second one.\nRight-click either selected tab and choose Open in Split View. You should now see both pages in one window."],
+      ["Navigate one pane", "Click the page you want to use. The outline shows which side is selected. Back, Reload and the address bar now work on that side."],
+      ["Change the arrangement", "Drag the line between the pages to change their size. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X to swap positions."],
+      ["Leave split view", "Right-click a paired tab and choose Arrange Split View → Unsplit tabs. Both pages stay open. You can also press Ctrl+Shift+S."]
+    ]
+  },
+  {
+    slug: "search", group: "Browsing", title: "Address bar and search",
+    intro: "Search with your preferred engine or go straight to a particular website using a shortcut.",
+    sections: [
+      ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Search to choose Google, Bing, Brave Search or Startpage instead."],
+      ["Try a site shortcut", "Type !yt piano lessons in the address bar and press Enter to search YouTube. Try !w lunar eclipse for Wikipedia or !gh tauri for GitHub."],
+      ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Search, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
+      ["Find text on a page", "Press Ctrl+F to search within the active page. In split view, click the intended pane first."]
+    ]
+  },
+  {
+    slug: "page-tools", group: "Browsing", title: "Peek, video and page tools",
+    intro: "Check a link, keep a video in view or capture what’s on screen.",
+    sections: [
+      ["Preview a link", "Shift-click a link to open Peek. Choose Open as tab to keep reading, open it in split view to compare or press Esc to dismiss it."],
+      ["Float a video", "Press Ctrl+Shift+P while a supported video plays on the main page. To let the video follow you when you switch tabs, enable automatic floating video in General settings. The source tab stays awake."],
+      ["Control playback", "In the floating player, Space pauses or resumes and M toggles sound. The left and right arrows skip ten seconds on seekable videos. Use Back to tab to return. To mute an ordinary tab, click its speaker."],
+      ["Save or share a page", "Press Ctrl+Alt+E to save the visible part of the page as a JPEG in Downloads. Press Ctrl+Shift+C to copy the current address."]
+    ]
+  },
+  {
+    slug: "bookmarks-downloads", group: "Browsing", title: "Bookmarks and downloads",
+    intro: "Keep frequently used pages close and choose where Micro saves files.",
+    sections: [
+      ["Save a page", "Press Ctrl+D to bookmark the active page. Press it again to remove the bookmark. You can also right-click a tab and choose Bookmark tab. Search by title or URL in Settings → Bookmarks."],
+      ["Find saved pages", "Press Ctrl+Shift+O to open the bookmarks manager or Ctrl+H for browsing history. To bookmark all tabs together, press Ctrl+Shift+D."],
+      ["Show favorites", "Turn on Show bookmarks bar in Settings → Tabs. To show favorites on your start screen, open Settings → New tab and enable Show favorites on new tabs."],
+      ["Find a download", "Open the browser menu and choose Downloads, or press Ctrl+J.\nFind the file and choose Show in folder to see where Windows saved it.\nTo change where future files go, open Settings → General → Downloads and pick a folder or ask each time.", "Clearing the download list leaves the files on your computer."]
+    ]
+  },
+  ...workspaceGuides,
+  {
+    slug: "appearance", group: "Preferences", title: "Appearance and new tabs",
+    intro: "Choose a theme, adjust the size of pages and decide what appears when you open a tab.",
+    sections: [
+      ["Window colors", "Open Settings → Appearance to change the font and text size of Micro’s menus. Choose Light or Dark, or pick System to match Windows. You can give each space its own color and choose whether light websites also darken at night."],
+      ["Page zoom", "If the words on a website are too small, hold Ctrl and press the plus key. Use the minus key to make them smaller. Press Ctrl+0 to go back to your usual size."],
+      ["Clock and greeting", "Open Settings → New tab to customize the greeting and time. With the clock enabled, choose Modern or Classic and a 12-hour, 24-hour or system format. Turn Show date on or off."],
+      ["Wallpaper", "Under New tab background, choose the built-in wallpaper, a solid color or a custom image. Pick a color or choose a local wallpaper, then open a new tab to preview it."],
+      ["Start over", "Use the reset option in Settings → General to restore preferences while keeping your bookmarks and wallpaper image."]
+    ]
+  },
+  {
+    slug: "privacy", group: "Preferences", title: "Privacy and blocking",
+    intro: "Control which requests Micro blocks on Windows and remove browsing data for a single site or across sites.",
+    sections: [
+      ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. In Settings → Privacy & security, you can block ads and trackers separately. Ads that come from the website itself may still appear."],
+      ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
+      ["Read the daily total", "The number on a new tab shows how many times Micro blocked an ad or tracker today. One ad can make several requests, so the count may be higher than the number of ads you noticed. It resets at midnight."],
+      ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy & security, you can clear data for one site. You may need to sign in again afterward."],
+      ["Site permissions", "Open site controls in the address bar to review cookies and set the camera, microphone, location or notifications to Ask, Allow or Block. In Notifications settings, silence requests without changing saved permissions."],
+      ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of history and saved sessions. Close all private windows to end the session. Downloaded files remain on disk."],
+      ["Site icons", "Micro gets icons from WebView2. You can hide them under Settings → Tabs."]
+    ]
+  },
+  {
+    slug: "performance", group: "Preferences", title: "Tab sleep",
+    intro: "Micro can pause pages you haven’t used in a while. They stay in your tab list so you can pick up where you left off.",
+    sections: [
+      ["Set a delay", "Open Settings → Performance.\nTurn on Put inactive tabs to sleep.\nChoose how long to wait, from one minute to two hours. A sleeping tab shows Zz. Click it to use the page again.", "The usual delay is 30 minutes. If you’re unsure, start there."],
+      ["Choose a resource preference", "Choose Balanced if you’re unsure. Try Memory saver if your PC slows down with lots of tabs open. Pick Performance if you often switch back and forth and want recent tabs to stay ready."],
+      ["Keep a site awake", "If you need a page such as a live scoreboard to keep updating, add its address under Always keep these sites awake. Micro also keeps music, forms you’ve edited and both pages in split view awake during normal use."]
+    ]
+  },
+  {
+    slug: "windows", group: "Preferences", title: "Windows, language and alerts",
+    intro: "Choose how Micro opens, change the language and manage notifications.",
+    sections: [
+      ["Startup and home", "Under Settings → General → Startup, choose whether Micro starts at Windows sign-in. Set a home address for Alt+Home or leave it empty to open a new tab. Choose whether to continue your last session."],
+      ["Set the default browser", "Select Make Micro my default browser under General. Confirm the choice in Windows Default apps. Open a web link from another app to check it."],
+      ["Change language", "Under General → Languages, choose one of 18 interface languages or match Windows. Untranslated controls fall back to English. This setting leaves website language preferences unchanged."],
+      ["Choose alerts", "Use Notifications to manage pinned counts, download alerts, bookmark confirmations and protection messages. You can also silence website notifications without resetting individual permissions."]
+    ]
+  },
+  {
+    slug: "shortcuts", group: "Reference", title: "Keyboard shortcuts",
+    intro: "These are the Windows defaults. If you’ve reassigned a key, the binding shown in Settings takes precedence.",
+    sections: [
+      ["Default shortcuts", "Hold down the first key while you press the next one. For example, Ctrl+T means hold Ctrl, tap T and then release both keys. This opens a new tab."],
+      ["Reassign a shortcut", "Open Settings → Shortcuts. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
+    ]
+  },
+];
+
+export const guideUrl = (slug: string) => slug ? "/docs/" + slug : "/docs";
