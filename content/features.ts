@@ -1,0 +1,116 @@
+export const groups = [
+  {
+    id: "tabs", title: "Tabs, folders and spaces", guide: "tabs",
+    items: [
+      ["Tab layouts", "Keep tabs across the top or in a resizable sidebar. Hide the sidebar with Ctrl+Alt+S and move to the left edge to reveal it."],
+      ["Spaces", "Give work, hobbies and personal browsing separate tabs, pins and color palettes. Switch spaces without closing a project."],
+      ["Tab folders", "Ctrl-click several tabs and choose Add tabs to group. Name, color, collapse or reopen a folder. Ungroup it to keep the pages open."],
+      ["Pinned tabs", "Keep everyday sites above your other tabs. Show unread counts when a page includes a count in its title."],
+      ["Tab management", "Drag to reorder, duplicate or reload a tab, select multiple tabs for bulk actions, middle-click to close and press Ctrl+Shift+T to reopen a closed tab."],
+      ["Session restore", "Reopen your previous session at startup. Restored pages can load as you return to them."],
+    ],
+  },
+  {
+    id: "pages", title: "Split view and page tools", guide: "split-view",
+    items: [
+      ["Split view", "Pair the current tab with a previous tab in the same group and pin state with Ctrl+Shift+S, or drag a tab into a split. Stack pages, resize them, swap sides with Ctrl+Shift+X or move the pair together."],
+      ["Peek", "Shift-click a link to preview it. Open the preview as a tab or in split view, or press Esc to close it."],
+      ["Floating video", "Press Ctrl+Shift+P on a supported video or let it float when you switch tabs. Play, pause, mute, seek and return to the original tab."],
+      ["Tab audio", "Click the speaker to mute one tab or mute several selected tabs together."],
+      ["Find and zoom", "Find text with Ctrl+F. Change the page zoom, reset it with Ctrl+0 or set a default for new pages."],
+      ["Capture and share", "Save the visible page as a JPEG with Ctrl+Alt+E or copy its link with Ctrl+Shift+C."],
+      ["Developer tools", "Open Web Inspector with Ctrl+Shift+I. Reload without cache with Ctrl+Shift+R."],
+    ],
+  },
+  {
+    id: "search", title: "Search and navigation", guide: "search",
+    items: [
+      ["Address overlay", "Press Ctrl+L over a page to find an open tab, bookmark or history entry. Use Tab to complete a suggestion."],
+      ["Search engines", "Choose DuckDuckGo, Google, Bing, Brave Search or Startpage, or add a custom HTTPS search provider."],
+      ["Site search", "Start a query with !yt, !gh or !w to search YouTube, GitHub or Wikipedia. Add your own keywords and search URLs."],
+      ["Page navigation", "Go back, forward or home and reload or stop a page. In split view the controls follow the pane you select."],
+    ],
+  },
+  {
+    id: "organize", title: "Tasks, time and focus", guide: "tasks",
+    items: [
+      ["Tasks", "Open Tasks with Ctrl+Shift+K. Capture a page for later, add subtasks, set priorities and organize lists or keep a task unfiled."],
+      ["Planning", "Switch between lists and boards, search tasks, mark blocked work, set due dates and optional times, and check what’s due on a new tab."],
+      ["Task views", "Check the Inbox for unfiled tasks, Today for overdue work and Upcoming for future deadlines. Review completed work separately."],
+      ["Task cleanup", "Complete tasks, review discarded items in Trash and confirm before emptying it."],
+      ["Focus sessions", "Set a session length, choose repeating breaks and take a longer break after four rounds. Follow your daily goal on the new tab page."],
+      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Time and Focus."],
+      ["Website time", "Press Ctrl+Shift+F to review time and visits by site. Choose a time range, filter sites and set how long records stay on this device."],
+      ["Optional tools", "Turn off Notes, Tasks or Time and Focus in Settings → Features without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
+    ],
+  },
+  {
+    id: "blocking", title: "Privacy and site controls", guide: "privacy",
+    items: [
+      ["Ads blocked", "Block requests to known advertising domains and check the daily blocked request count. Some ads served by the site itself may still appear."],
+      ["Tracker protection", "Control tracker blocking separately from ads. Make exceptions for sites that need them."],
+      ["Cookie banners", "Hide supported cookie prompts. Hiding a banner does not accept or reject cookies."],
+      ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of saved sessions and history. Downloaded files remain on disk."],
+      ["Site data", "Review cookies and detected storage by site. Remove one site’s data or clear selected history, cookies and cache across a profile."],
+      ["Site permissions", "Open site controls in the address bar to review cookies and choose Ask, Allow or Block for the camera, microphone, location and notifications."],
+      ["Website notifications", "Ask, allow or block notifications for a site. Silence notifications and new requests while preserving saved permissions."],
+    ],
+  },
+  {
+    id: "performance", title: "Memory and tab sleep", guide: "performance",
+    items: [
+      ["Built-in tab suspender", "Choose a delay from one minute to two hours. Sleeping tabs keep their place and navigation history."],
+      ["Resource preferences", "Pick Balanced, Memory saver or Performance to adjust how readily background pages sleep."],
+      ["Keep awake", "Press Ctrl+Alt+K to exempt a site. Both split panes, playing media and edited forms stay awake during automatic tab sleep."],
+    ],
+  },
+  {
+    id: "notes", title: "Markdown notes", guide: "notes",
+    items: [
+      ["Write beside a page", "Open Notes with Ctrl+Shift+E or start a note with Ctrl+Alt+N. Dock the editor on the left, switch to full view or move and resize a floating panel across tabs."],
+      ["Save a source", "Choose New note from page to capture its title and URL. Type / to format text or [[ to link another note by title."],
+      ["Local files", "Show Notes folder opens the profile’s Markdown files. Recently Deleted keeps notes for 30 days. Private windows cannot open Notes."],
+    ],
+  },
+  {
+    id: "library", title: "Bookmarks, history and downloads", guide: "bookmarks-downloads",
+    items: [
+      ["Shared bookmarks", "Save one page with Ctrl+D or all tabs with Ctrl+Shift+D. Search your bookmarks across spaces, undo a bookmark action and show favorites on the bookmarks bar or new tabs."],
+      ["History", "Search your recent pages with Ctrl+H. Micro keeps up to 250 unique addresses with visit counts and last visit times."],
+      ["Downloads", "Check recent downloads with Ctrl+Shift+J or search the full list with Ctrl+J. Pick a folder or ask each time, reveal a file in its folder and clear the list without deleting files."],
+    ],
+  },
+  {
+    id: "profiles", title: "Profiles and migration", guide: "profiles",
+    items: [
+      ["Local profiles", "Create, rename and switch profiles in one window. Separate accounts, bookmarks, history, tabs, spaces, tasks and notes. The profile menu restores your tabs when you switch."],
+      ["Profile controls", "Customize a profile’s avatar and name. To remove an added profile, switch away first and confirm its name. Downloaded files stay on disk."],
+      ["Browser import", "Bring bookmarks and recent history from Chrome, Chromium, Edge, Brave, Firefox, LibreWolf, Opera, Opera GX, Vivaldi or Zen. Choose the source profile and which data to import."],
+      ["File import and export", "Move bookmarks with HTML and history with CSV. Import skips duplicate links and flattens bookmark folders."],
+      ["Micro backup", "Export one or all profiles as a password-protected .micro file. Restore selected profiles as new ones, including tabs, groups, tasks, wallpaper and preferences. Include saved Markdown notes and pins by selecting Saved notes."],
+    ],
+  },
+  {
+    id: "appearance", title: "Appearance and new tabs", guide: "appearance",
+    items: [
+      ["Themes and palettes", "Choose light, dark or system brightness. Give each space its own window colors and adjust the texture around the edges."],
+      ["Dark websites", "Choose whether Micro darkens light websites when the browser is in dark mode."],
+      ["Typography", "Adjust the interface font and text size independently of page zoom."],
+      ["Wallpapers", "Pick an offline wallpaper, choose a solid color or use your own image. Preview the edge dithering as you adjust it."],
+      ["New tab", "Choose whether to focus the address bar, display today’s blocked requests and show a greeting, wordmark, date, favorites and clock. Pick Modern or Classic and a 12-hour, 24-hour or system time format."],
+      ["Sidebar and icons", "Set the width of the sidebar, show or hide site icons and choose whether to display bookmarks in the sidebar or on the bookmarks bar."],
+    ],
+  },
+  {
+    id: "windows", title: "Windows and shortcuts", guide: "shortcuts",
+    items: [
+      ["Startup and home", "Launch Micro when you sign in to Windows. Set a home page for Alt+Home or leave the address blank to open a new tab."],
+      ["Default browser", "Open Windows Default apps from General settings to route web links from other apps to Micro."],
+      ["Keyboard shortcuts", "Reassign browser actions in Settings → Shortcuts. Navigate tabs in either direction with Ctrl+Tab and Ctrl+Shift+Tab."],
+      ["Interface language", "Choose from 18 languages or match Windows. This changes the browser controls independently of website languages."],
+      ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
+      ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
+      ["About Micro", "Check the app version, WebView2 engine information and license from Settings → About."],
+    ],
+  },
+];
