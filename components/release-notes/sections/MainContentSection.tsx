@@ -1,0 +1,131 @@
+import Link from "next/link";
+import layout from "@/app/(site)/blog/blog.module.css";
+import css from "./Changelog.module.css";
+
+const updates = [
+  {
+    date: "2026-12-22",
+    title: "Choose what moves to your next PC",
+    features: [
+      "Protect a .micro backup with a password. Choose one profile or all profiles, then pick which of seven data categories to include.",
+      "Bring saved Markdown notes and their pins along with your tasks, tabs and settings. Drafts and recently deleted notes stay on the original PC.",
+      "Import bookmarks from HTML and history from CSV, or restore selected profiles from an encrypted file."
+    ],
+    more: [
+      "Choose a separate window palette for each space, set the interface font size and try four new offline wallpapers.",
+      "Use the interface in Arabic, Hindi, Dutch or Polish. Micro now offers 18 interface languages."
+    ],
+    fixes: [
+      "Sleeping tabs regain their site icons when you switch profiles.",
+      "Space labels are easier to distinguish from profile names."
+    ],
+    guide: "/docs/backup", label: "Back up and restore Micro",
+  },
+  {
+    date: "2026-12-21",
+    title: "Notes, Tasks and Time and Focus",
+    features: [
+      "Write Markdown beside a page with Ctrl+Shift+E. Capture a source link, dock Notes on the left or float the editor over another tab.",
+      "Open Tasks with Ctrl+Shift+K. Organize lists and boards, schedule tasks, mark blocked work and see what’s due on a new tab.",
+      "Review time and site visits with Ctrl+Shift+F. Set a daily goal, repeat focus rounds with breaks and block distracting sites during a round.",
+      "Switch local profiles in the same window. Keep accounts, tabs and history separate while sharing language and shortcut preferences."
+    ],
+    more: [
+      "Import bookmarks and recent history from an installed Windows browser.",
+      "Choose whether Micro starts at Windows sign-in and set the page that Alt+Home opens."
+    ],
+    fixes: [
+      "Switching Notes views keeps the editor focused.",
+      "Crowded tab strips keep the active tab in view."
+    ],
+    guide: "/docs/notes", label: "Take notes beside a page",
+  },
+  {
+    date: "2026-12-20",
+    title: "Spaces, search and tab sleep",
+    features: [
+      "Pin sites in a space and give each space a color. Tab groups now show open and closed folder icons.",
+      "Press Tab to complete an address suggestion, or Shift-click a link to preview it.",
+      "Search your history, bookmarks and downloads from their own pages.",
+    ],
+    more: [
+      "Toggle private browsing with Ctrl+Shift+N, mute individual tabs and float a supported video across tabs with Ctrl+Shift+P.",
+      "Choose how many recent tabs stay awake in Performance settings. Micro can keep up to 64 live pages on Windows.",
+      "Drag tabs into split view and keep both pages visible as you move the divider.",
+      "The daily count of blocked requests now survives restarts. You can also hide cookie banners.",
+      "Customize site searches, keyboard shortcuts and the clock on your new tab page.",
+    ],
+    fixes: [
+      "Sleeping tabs keep their navigation history.",
+      "Refused connections now show Micro’s error page.",
+      "Pinned tabs use the same selection behavior as regular tabs.",
+    ],
+    guide: "/docs/performance", label: "How tab sleep works",
+  },
+  {
+    date: "2026-12-19",
+    title: "Two pages in one window",
+    features: [
+      "Select two tabs to open them side by side in split view.",
+      "Resize the vertical sidebar to give page titles more room.",
+      "Continue with your previous tab session when you reopen Micro.",
+    ],
+    more: [],
+    fixes: [
+      "The toolbar follows the focused pane when you switch between pages in a split.",
+      "Restoring a session keeps the previously active tab selected.",
+    ],
+    guide: "/docs/split-view", label: "Set up split view",
+  },
+  {
+    date: "2026-12-17",
+    title: "A more compact window",
+    features: [
+      "The Windows title bar takes up less space, leaving more room for the page.",
+      "Updated the tab controls and settings layout.",
+    ],
+    more: [],
+    fixes: ["Adjusted the spacing of the navigation controls in the toolbar."],
+    guide: "/docs/tabs", label: "Explore tab controls",
+  },
+];
+
+const format = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
+export default function MainContentSection() {
+  return (
+    <main id="main" className="mx-auto w-full max-w-[var(--site-width)] flex-1 px-4 md:px-8 xl:px-14">
+      <div className={layout.frame}>
+        <aside className={layout.rail}>
+          <span className={layout.kicker}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2" />
+            </svg>Changelog
+          </span>
+          <h1>What’s new in MicroBrowser</h1>
+          <p>Follow the Windows development build. The public installer is coming soon.</p>
+          <div className={layout.count}>Latest update <time dateTime={updates[0].date}>{format.format(new Date(updates[0].date))}</time></div>
+          <div className={layout.links}><Link href="/docs">Documentation ↗</Link><Link href="/blog">Blog ↗</Link></div>
+        </aside>
+        <section className={layout.feed} aria-label="Windows development updates">
+          <div className={layout.rule}>Windows updates</div>
+          {updates.map(update => (
+            <article key={update.date} id={"update-" + update.date} className={css.entry}>
+              <time dateTime={update.date}>{format.format(new Date(update.date))}</time>
+              <h2><a href={"#update-" + update.date}>{update.title}</a></h2>
+              <h3>Features</h3>
+              <ul>{update.features.map(line => <li key={line}>{line}</li>)}</ul>
+              {!!update.more.length && <details>
+                <summary><span>Show more changes</span><span>Show fewer changes</span></summary>
+                <ul>{update.more.map(line => <li key={line}>{line}</li>)}</ul>
+              </details>}
+              <h3>Fixes</h3>
+              <ul>{update.fixes.map(line => <li key={line}>{line}</li>)}</ul>
+              <Link className={css.guide} href={update.guide}>{update.label} →</Link>
+            </article>
+          ))}
+        </section>
+      </div>
+    </main>
+  );
+}
