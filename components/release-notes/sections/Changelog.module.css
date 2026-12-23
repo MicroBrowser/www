@@ -5,7 +5,7 @@
 }
 .entry time, .entry summary, .guide { font: 13px/1.5 var(--font-mono, monospace); }
 .entry time { color: var(--color-accent); }
-.entry h2 { margin-top: 8px; font-size: clamp(26px, 2.3vw, 36px); font-weight: 550; line-height: 1.2; letter-spacing: -.04em; }
+.entry h2 { margin-top: 8px; font-size: clamp(26px, 2.3vw, 36px); font-weight: 400; line-height: 1.12; letter-spacing: -.045em; }
 .entry h3 { font-size: 20px; letter-spacing: -.025em; font-weight: 550; margin-top: 26px; }
 .entry ul { margin: 10px 0 0 1.25em; list-style: "–   "; max-width: 79ch; line-height: 1.75; color: color-mix(in srgb,var(--color-ink) 78%,transparent); }
 .entry li + li { margin-top: 6px; }

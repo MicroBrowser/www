@@ -1,14 +1,17 @@
+import FeatureDemo from "./FeatureDemo";
 import Link from "next/link";
 import Image from "next/image";
 
 const features = [
-  ["tabs", "Spaces and pinned tabs", "Switch from work to weekend plans. Each space keeps its own tabs, pinned sites and colors.", "pins"],
+  ["split-view", "Split view", "Drag the divider or use the arrow keys to give a page more room.", "split", "Ctrl+Shift+S"],
+  ["tabs", "Spaces", "Switch between Work, Weekend and Study to see how each space keeps its own tabs.", "spaces"],
+  ["tabs", "Tab management", "Pin a tab to move it to the top. Close a few, then reset the list to try again.", "tabs"],
+  ["pets", "Browser pets", "Choose a companion and tap it to play. In Micro, pets are optional and work offline.", "pets"],
   ["tabs", "Tab folders", "Group related tabs, give the folder a color and collapse it when you’re done. Try the folders below.", "folders"],
-  ["split-view", "Split view", "Compare pages side by side or stack them vertically. Drag the divider to give either page more room.", "split", "Ctrl+Shift+S"],
   ["privacy", "Ads blocked", "Block ad and tracker requests, hide cookie banners and make exceptions for sites you trust.", "setting-ads"],
   ["performance", "Built-in tab suspender", "Let idle pages sleep while your music keeps playing. Pick a delay and keep essential sites awake.", "performance"],
   ["appearance", "Customize your browser", "Choose a theme and font, then personalize new tabs with your own wallpaper, clock and greeting.", "setting-new", "Ctrl+,"],
-];
+] as const;
 
 function Folders() {
   return (
@@ -43,14 +46,15 @@ export default function FeatureGrid() {
           <article key={title} className="group relative flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:border-accent/50">
             <div className="flex-1 p-6 lg:p-8">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="h3-serif group-hover:text-accent"><Link href={"/docs/" + slug} className="after:absolute after:inset-0 after:z-10">{title}</Link></h3>
+                <h3 className="text-2xl tracking-tight group-hover:text-accent"><Link href={"/docs/" + slug} className="hover:underline">{title}</Link></h3>
                 {shortcut && <kbd className="shrink-0 rounded-lg border px-2.5 py-1 font-mono text-xs text-ink/65">{shortcut}</kbd>}
               </div>
               <p className="p2-body mt-2 max-w-[48ch] text-ink/70">{text}</p>
             </div>
             <div className="mx-4 overflow-hidden rounded-t-xl shadow-xl ring-1 ring-ink/10 lg:mx-7">
               <div className={"relative aspect-[1.82] [container-type:inline-size]" + (image === "folders" ? " z-20" : "")}>
-                {image === "folders" ? <Folders /> : ["dark","light"].map(theme => (
+                {image === "split" || image === "spaces" || image === "tabs" || image === "pets"
+                  ? <FeatureDemo name={image} /> : image === "folders" ? <Folders /> : ["dark","light"].map(theme => (
                   <Image key={theme} src={(image === "performance" ? "/previews/" : "/demo/") + image + "-" + theme + ".webp"} alt={title + " in MicroBrowser"}
                     fill unoptimized className={"object-cover object-top preview-" + theme} />
                 ))}

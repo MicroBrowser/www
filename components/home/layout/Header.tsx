@@ -13,8 +13,6 @@ const links = [
   ["/features", "Features"],
   ["/release-notes", "What's New"],
   ["/security", "Security"],
-  ["/#get-involved", "Get involved"],
-  ["/#faq", "FAQ"],
 ];
 
 const resources = [["/docs", "Docs"], ["/blog", "Blog"]];
