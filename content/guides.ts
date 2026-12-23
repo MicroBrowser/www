@@ -26,7 +26,7 @@ export const guides: Guide[] = [
     slug: "tabs", group: "Browsing", title: "Tabs, groups and spaces",
     intro: "A tab holds one web page. A group keeps related tabs in a folder. A space gives you a separate set of tabs for a project.",
     sections: [
-      ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. It stays at the top of that space. Press Ctrl+Alt+S to hide or show the sidebar."],
+      ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to hide or show the sidebar."],
       ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a list on the left. With Auto-hide, moving your pointer to the left edge brings the list back."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
@@ -95,6 +95,7 @@ export const guides: Guide[] = [
       ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
       ["Read the daily total", "The number on a new tab shows how many times Micro blocked an ad or tracker today. One ad can make several requests, so the count may be higher than the number of ads you noticed. It resets at midnight."],
       ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy & security, you can clear data for one site. You may need to sign in again afterward."],
+      ["Site colors", "Open Site controls in the address bar. Follow settings lets Micro use a site’s own dark theme first when automatic darkening is on. Choose Use site colors to leave the page alone or Always darken to force darkening. If images or text look wrong, switch back to Use site colors."],
       ["Site permissions", "Open site controls in the address bar to review cookies and set the camera, microphone, location or notifications to Ask, Allow or Block. In Notifications settings, silence requests without changing saved permissions."],
       ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of history and saved sessions. Close all private windows to end the session. Downloaded files remain on disk."],
       ["Site icons", "Micro gets icons from WebView2. You can hide them under Settings → Tabs."]

@@ -12,7 +12,9 @@ export default function DownloadAction({ className, children, compact, showOptio
   return (
     <>
       <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className={className}>
-        {children}
+        {children ?? <svg aria-hidden="true" viewBox="0 0 21 21" fill="currentColor" className={compact ? "mr-2 size-3.5 shrink-0" : "size-4 shrink-0"}>
+          <path d="M0 0h10v10H0zM11 0h10v10H11zM0 11h10v10H0zM11 11h10v10H11z" />
+        </svg>}
         <span>{compact ? "Download" : "Download for Windows"}</span>
         {showOptions && (
           <span aria-hidden="true" className="ml-1 grid h-6 w-[41px] shrink-0 place-items-center border-l border-current/20">

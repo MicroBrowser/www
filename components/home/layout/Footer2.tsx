@@ -33,6 +33,7 @@ export default function Footer2() {
             <h2 className="text-[14px] font-semibold">Product</h2>
             <ul className="mt-3 flex flex-col gap-1.5 text-sm">
               <li><SectionLink className={linkClass} href="/#features">Features</SectionLink></li>
+              <li><Link className={linkClass} href="/security">Security</Link></li>
               <li><Link className={linkClass} href="/release-notes">Release notes</Link></li>
               <li><Link className={linkClass} href="/blog">Blog</Link></li>
               <li><a className={linkClass} href="/#closing">Download</a></li>

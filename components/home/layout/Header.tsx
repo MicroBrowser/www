@@ -12,11 +12,38 @@ import ThemePicker from "./ThemePicker";
 const links = [
   ["/features", "Features"],
   ["/release-notes", "What's New"],
-  ["/docs", "Docs"],
-  ["/blog", "Blog"],
+  ["/security", "Security"],
   ["/#get-involved", "Get involved"],
   ["/#faq", "FAQ"],
 ];
+
+const resources = [["/docs", "Docs"], ["/blog", "Blog"]];
+
+function Resources() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative" onMouseEnter={() => setOpen(true)}
+      onMouseLeave={event => { if (!event.currentTarget.contains(document.activeElement)) setOpen(false); }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+      onKeyDown={event => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          event.currentTarget.querySelector("button")?.focus();
+        }
+      }}>
+      <button type="button" aria-expanded={open} aria-controls="resources-links"
+        onClick={event => setOpen(event.detail === 0 ? !open : true)}
+        className="flex h-[60px] cursor-pointer items-center gap-1 text-ink/75 hover:text-accent">
+        Resources
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <div id="resources-links" hidden={!open} className="absolute left-1/2 top-full w-44 -translate-x-1/2 rounded-2xl border border-border bg-card p-2 text-foreground shadow-lg">
+        {resources.map(([url, title]) => <Link key={url} href={url} onClick={() => setOpen(false)}
+          className="block rounded-xl px-3 py-2 hover:bg-accent/10 focus-visible:bg-accent/10">{title}</Link>)}
+      </div>
+    </div>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -38,6 +65,7 @@ export default function Header() {
         </Link>
         <div className="hidden items-center gap-5 min-[1120px]:flex xl:gap-7">
           {links.map(([url, title]) => <SectionLink key={url} href={url} aria-current={current(url) ? "page" : undefined} className="flex h-[60px] items-center whitespace-nowrap border-b-2 border-transparent text-ink/75 hover:text-accent aria-[current=page]:border-accent aria-[current=page]:text-ink">{title}</SectionLink>)}
+          <Resources />
         </div>
         <div className="flex items-center shrink-0 gap-1 sm:gap-2">
           <ThemePicker />
@@ -50,7 +78,7 @@ export default function Header() {
               <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
             </summary>
             <div className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-60px)] flex-col overflow-auto gap-5 bg-card px-5 pt-4 pb-6 shadow-lg">
-              {links.map(([url,title]) => <SectionLink key={url} href={url} aria-current={current(url) ? "page" : undefined} onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>{title}</SectionLink>)}
+              {[...links,...resources].map(([url,title]) => <SectionLink key={url} href={url} aria-current={current(url) ? "page" : undefined} onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>{title}</SectionLink>)}
               <a className="min-[480px]:hidden" href="https://github.com/MicroBrowser/Micro">Star on GitHub</a>
             </div>
           </details>
