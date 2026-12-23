@@ -374,7 +374,7 @@ export const posts: Post[] = [
         "If several results share the same title, add a distinctive word from the URL. Try grid instead of the broader CSS."],
       ["Go straight to a site",
         "For a fresh search, type !gh tauri to look for projects on GitHub or !yt freestyle football to find a trick tutorial on YouTube. Typing just !yt opens YouTube itself.",
-        "To add a search you use often, open Settings → Search. Give the site a shortcut and replace the search words in its HTTPS results URL with {query}. Test it with a phrase you know should return a result."]
+        "To add a search you use often, open Settings → Browsing. Give the site a shortcut and replace the search words in its HTTPS results URL with {query}. Test it with a phrase you know should return a result."]
     ]
   },
   {

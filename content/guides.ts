@@ -27,7 +27,11 @@ export const guides: Guide[] = [
     intro: "A tab holds one web page. A group keeps related tabs in a folder. A space gives you a separate set of tabs for a project.",
     sections: [
       ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to hide or show the sidebar."],
-      ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a list on the left. With Auto-hide, moving your pointer to the left edge brings the list back. Swipe left or right on the sidebar with a trackpad or touchscreen to switch spaces."],
+      ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a sidebar. In Settings → Appearance, choose Left or Right under Sidebar position. With Auto-hide, move your pointer to that edge to reveal your tabs. Swipe left or right on the sidebar with a trackpad or touchscreen to switch spaces."],
+      ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Keyboard & Mouse."],
+      ["Follow your reading", "In Settings → Appearance, turn on Show how far you’ve read. The active tab fills with grey as you scroll down the page."],
+      ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. You can hide the player in Settings → Appearance."],
+      ["Change the frame", "Choose Glass in Settings → Appearance on Windows. Frosted adds a stronger tint and Liquid lets more of the desktop show through. Choose Off for a solid frame."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
       ["Switch projects", "Create a space from the space menu. Switch spaces to return to a different set of open pages. Bookmarks are shared across spaces.", "Deleting a space closes its tabs after confirmation. Bookmark any pages you want to keep before you delete it."]
@@ -48,9 +52,9 @@ export const guides: Guide[] = [
     slug: "search", group: "Browsing", title: "Address bar and search",
     intro: "Search with your preferred engine or go straight to a particular website using a shortcut.",
     sections: [
-      ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Search to choose Google, Bing, Brave Search or Startpage instead."],
+      ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Browsing to choose Google, Bing, Brave Search or Startpage instead."],
       ["Try a site shortcut", "Type !yt piano lessons in the address bar and press Enter to search YouTube. Try !w lunar eclipse for Wikipedia or !gh tauri for GitHub."],
-      ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Search, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
+      ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Browsing, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
       ["Find text on a page", "Press Ctrl+F to search within the active page. In split view, click the intended pane first."]
     ]
   },
@@ -61,7 +65,7 @@ export const guides: Guide[] = [
       ["Preview a link", "Shift-click a link to open Peek. Choose Open as tab to keep reading, open it in split view to compare or press Esc to dismiss it."],
       ["Float a video", "Press Ctrl+Shift+P while a supported video plays on the main page. To let the video follow you when you switch tabs, enable automatic floating video in General settings. The source tab stays awake."],
       ["Control playback", "In the floating player, Space pauses or resumes and M toggles sound. The left and right arrows skip ten seconds on seekable videos. Use Back to tab to return. To mute an ordinary tab, click its speaker."],
-      ["Inspect an element", "Right-click text, a picture or a link on a website and choose Inspect to open the developer tools at that element. If a site shows its own menu, press Ctrl+Shift+I to open Web Inspector for the active page. You can reassign the shortcut in Settings → Shortcuts."],
+      ["Inspect an element", "Right-click text, a picture or a link on a website and choose Inspect to open the developer tools at that element. If a site shows its own menu, press Ctrl+Shift+I to open Web Inspector for the active page. You can reassign the shortcut in Settings → Keyboard & Mouse."],
       ["Save or share a page", "Press Ctrl+Alt+E to save the visible part of the page as a JPEG in Downloads. Press Ctrl+Shift+C to copy the current address."]
     ]
   },
@@ -91,14 +95,14 @@ export const guides: Guide[] = [
     slug: "privacy", group: "Preferences", title: "Privacy and blocking",
     intro: "Control which requests Micro blocks on Windows and remove browsing data for a single site or across sites.",
     sections: [
-      ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. In Settings → Privacy & security, you can block ads and trackers separately. Ads that come from the website itself may still appear."],
+      ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. In Settings → Privacy, you can block ads and trackers separately. Ads that come from the website itself may still appear."],
       ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
       ["Read the daily total", "The number on a new tab shows how many times Micro blocked an ad or tracker today. One ad can make several requests, so the count may be higher than the number of ads you noticed. It resets at midnight."],
-      ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy & security, you can clear data for one site. You may need to sign in again afterward."],
+      ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy, you can clear data for one site. You may need to sign in again afterward."],
       ["Site colors", "Open Site controls in the address bar. Follow settings lets Micro use a site’s own dark theme first when automatic darkening is on. Choose Use site colors to leave the page alone or Always darken to force darkening. If images or text look wrong, switch back to Use site colors."],
       ["Site permissions", "Open site controls in the address bar to review cookies and set the camera, microphone, location or notifications to Ask, Allow or Block. In Notifications settings, silence requests without changing saved permissions."],
       ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of history and saved sessions. Close all private windows to end the session. Downloaded files remain on disk."],
-      ["Site icons", "In Settings → Tabs, set Favicons to Site icons, Letters or Off. Letters use the first character of each website’s hostname and skip www."]
+      ["Site icons", "In Settings → Appearance, set Favicons to Site icons, Letters or Off. Letters use the first character of each website’s hostname and skip www."]
     ]
   },
   {
@@ -117,11 +121,11 @@ export const guides: Guide[] = [
     intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
     sections: [
       ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. With Auto selected, enter gh rust for GitHub or search YouTube for jazz. Choose Search to open results."],
-      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Choosing a provider manually treats the entire field as search text."],
+      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Browsing. Choosing a provider manually treats the entire field as search text."],
       ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
       ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
       ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
-      ["Change the keys", "Open Settings → Shortcuts and select a companion action to record a different key combination."]
+      ["Change the keys", "Open Settings → Keyboard & Mouse and select a companion action to record a different key combination."]
     ]
   },
   {
@@ -158,7 +162,7 @@ export const guides: Guide[] = [
     intro: "These are the Windows defaults. If you’ve reassigned a key, the binding shown in Settings takes precedence.",
     sections: [
       ["Default shortcuts", "Hold down the first key while you press the next one. For example, Ctrl+T means hold Ctrl, tap T and then release both keys. This opens a new tab."],
-      ["Reassign a shortcut", "Open Settings → Shortcuts. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
+      ["Reassign a shortcut", "Open Settings → Keyboard & Mouse. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
     ]
   },
 ];

@@ -2,7 +2,7 @@ export const groups = [
   {
     id: "tabs", title: "Tabs, folders and spaces", guide: "tabs",
     items: [
-      ["Tab layouts", "Keep tabs across the top or in a resizable sidebar. Hide the sidebar with Ctrl+Alt+S and move to the left edge to reveal it."],
+      ["Tab layouts", "Keep tabs across the top or in a resizable sidebar on either side. Hide it with Ctrl+Alt+S and move to that edge to reveal it."],
       ["Spaces", "Give work, hobbies and personal browsing separate tabs, pins and color palettes. Switch spaces without closing a project."],
       ["Tab folders", "Ctrl-click several tabs and choose Add tabs to group. Name, color, collapse or reopen a folder. Ungroup it to keep the pages open."],
       ["Pinned tabs", "Keep everyday sites above your other tabs. Show unread counts when a page includes a count in its title."],
@@ -121,7 +121,10 @@ export const groups = [
       ["Typography", "Adjust the interface font and text size independently of page zoom."],
       ["Wallpapers", "Pick an offline wallpaper, choose a solid color or use your own image. Preview the edge dithering as you adjust it."],
       ["New tab", "Choose whether to focus the address bar, display today’s blocked requests and show a greeting, wordmark, date, favorites and clock. Pick Modern or Classic and a 12-hour, 24-hour or system time format."],
-      ["Sidebar and icons", "Set the width of the sidebar, show or hide site icons and choose whether to display bookmarks in the sidebar or on the bookmarks bar."],
+      ["Sidebar and icons", "Choose a left or right sidebar, adjust its width and switch between site icons and letters. Swipe horizontally over the sidebar to switch spaces."],
+      ["Glass", "Choose Frosted or Liquid on Windows to see a blurred desktop through the frame, or keep it solid."],
+      ["Tab indicators", "Follow your reading progress on the active tab. Hold Ctrl to see which number takes you to each tab."],
+      ["Background playback", "Pause or resume supported media from the sidebar, or click the title to jump to its tab."],
     ],
   },
   {
@@ -129,7 +132,7 @@ export const groups = [
     items: [
       ["Startup and home", "Launch Micro when you sign in to Windows. Set a home page for Alt+Home or leave the address blank to open a new tab."],
       ["Default browser", "Open Windows Default apps from General settings to route web links from other apps to Micro."],
-      ["Keyboard shortcuts", "Reassign browser actions in Settings → Shortcuts. Navigate tabs in either direction with Ctrl+Tab and Ctrl+Shift+Tab."],
+      ["Keyboard shortcuts", "Reassign browser actions in Settings → Keyboard & Mouse. Navigate tabs in either direction with Ctrl+Tab and Ctrl+Shift+Tab."],
       ["Interface language", "Choose from 18 languages or match Windows. This changes the browser controls independently of website languages."],
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
