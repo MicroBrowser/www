@@ -61,6 +61,7 @@ export const guides: Guide[] = [
       ["Preview a link", "Shift-click a link to open Peek. Choose Open as tab to keep reading, open it in split view to compare or press Esc to dismiss it."],
       ["Float a video", "Press Ctrl+Shift+P while a supported video plays on the main page. To let the video follow you when you switch tabs, enable automatic floating video in General settings. The source tab stays awake."],
       ["Control playback", "In the floating player, Space pauses or resumes and M toggles sound. The left and right arrows skip ten seconds on seekable videos. Use Back to tab to return. To mute an ordinary tab, click its speaker."],
+      ["Inspect an element", "Right-click text, a picture or a link on a website and choose Inspect to open the developer tools at that element. If a site shows its own menu, press Ctrl+Shift+I to open Web Inspector for the active page. You can reassign the shortcut in Settings → Shortcuts."],
       ["Save or share a page", "Press Ctrl+Alt+E to save the visible part of the page as a JPEG in Downloads. Press Ctrl+Shift+C to copy the current address."]
     ]
   },

@@ -19,7 +19,7 @@ export const groups = [
       ["Tab audio", "Click the speaker to mute one tab or mute several selected tabs together."],
       ["Find and zoom", "Find text with Ctrl+F. Change the page zoom, reset it with Ctrl+0 or set a default for new pages."],
       ["Capture and share", "Save the visible page as a JPEG with Ctrl+Alt+E or copy its link with Ctrl+Shift+C."],
-      ["Developer tools", "Open Web Inspector with Ctrl+Shift+I. Reload without cache with Ctrl+Shift+R."],
+      ["Developer tools", "Right-click a page element or link and choose Inspect, or press Ctrl+Shift+I to open Web Inspector. Reload without cache with Ctrl+Shift+R."],
     ],
   },
   {
