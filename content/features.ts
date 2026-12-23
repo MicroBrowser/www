@@ -41,9 +41,9 @@ export const groups = [
       ["Task views", "Check the Inbox for unfiled tasks, Today for overdue work and Upcoming for future deadlines. Review completed work separately."],
       ["Task cleanup", "Complete tasks, review discarded items in Trash and confirm before emptying it."],
       ["Focus sessions", "Set a session length, choose repeating breaks and take a longer break after four rounds. Follow your daily goal on the new tab page."],
-      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Features → Time and Focus."],
+      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Time and Focus."],
       ["Website time", "Press Ctrl+Shift+F to review time and visits by site. Choose a time range, filter sites and set how long records stay on this device."],
-      ["Optional tools", "Turn off Pets, Notes, Tasks or Time and Focus in Settings → Features without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
+      ["Optional tools", "Turn off Pets, Notes, Tasks or Time and Focus on their own Settings pages without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
     ],
   },
   {
@@ -102,9 +102,9 @@ export const groups = [
   {
     id: "pets", title: "Browser and desktop pets", guide: "pets",
     items: [
-      ["Pet catalog", "Preview 13 free companions in Settings → Features → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
+      ["Pet catalog", "Preview 13 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
       ["Movement", "Choose a size, turn off animation or let your pet follow the cursor. Drag and flick to send it toward an edge."],
-      ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click it to return to the browser."],
+      ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click for Pet settings or Hide pet."],
     ],
   },
   {

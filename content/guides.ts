@@ -17,7 +17,7 @@ export const guides: Guide[] = [
       ["Get Micro", "Micro is a web browser for Windows. The public installer is still on the way. If you already have a test build, try the steps below."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
-      ["Choose your tools", "Open Settings → Features to turn on Pets, Time and Focus, Notes or Tasks. Select Pets to choose a companion, or Time and Focus to set a timer and manage blocked sites."],
+      ["Choose your tools", "Choose a companion in Settings → Pets. Under Features in the Settings sidebar, open Notes, Tasks or Time and Focus to configure each tool."],
       ["Find a setting", "Click the gear to open Settings, or press Ctrl+,. Type a word like “zoom” in the search box. In these guides, Settings → Appearance means open Settings and then choose Appearance."]
     ]
   },
@@ -29,12 +29,23 @@ export const guides: Guide[] = [
       ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to collapse or expand the sidebar."],
       ["Choose a layout", "Open Settings → Appearance → Layout. Choose Left, Top or Right. With a sidebar on either side, swipe horizontally over it to switch spaces.", "Choose Hide completely or Show icons only to decide what happens when you collapse the sidebar. If the sidebar is hidden, hover over its edge to show it temporarily without moving the page. Click the edge handle or the button above the icons to keep it open."],
       ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Shortcuts."],
-      ["Follow your reading", "In Settings → Appearance, turn on Show how far you’ve read. The active tab fills with grey as you scroll down the page."],
+      ["Follow your reading", "The active tab fills with grey as you scroll. This is on by default for new profiles. Change Show how far you’ve read in Settings → Appearance."],
       ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. You can hide the player in Settings → Appearance."],
       ["Change the frame", "On Windows 11 22H2 or later, open Settings → Appearance → Glass. Frosted adds a stronger tint. Liquid shows more of the blurred windows behind your tabs and frame. Webpages stay opaque. For a solid frame, choose Off. If the blur is missing, check Windows Settings → Accessibility → Visual effects → Transparency effects."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
+      ["Nest a group", "When creating or editing a group, choose a Parent group from the same space. A parent can contain tabs and several subgroups. Choose Top level to move a subgroup out. Closing a parent closes its tabs and all tabs in its subgroups. Ungroup tabs keeps the pages open and promotes the subgroups." ],
       ["Switch projects", "Create a space from the space menu. Switch spaces to return to a different set of open pages. Bookmarks are shared across spaces.", "Deleting a space closes its tabs after confirmation. Bookmark any pages you want to keep before you delete it."]
+    ]
+  },
+  {
+    slug: "overlays", group: "Browsing", title: "Overlays and floating controls",
+    intro: "Some controls follow you between tabs. Others stay with the page you are editing.",
+    sections: [
+      ["Focus timer", "Start a round in Time and switch tabs. The countdown appears at the bottom of the window. Select it to return to Time. A notification temporarily takes its place. Open search or return to the Time tab to put it out of view. End the session to remove it."],
+      ["Floating video and Peek", "Press Ctrl+Shift+P on a supported video to keep it in a floating player. Choose Back to tab to return. Shift-click a link to preview it in Peek. Press Esc to close the preview."],
+      ["Page tools", "Ctrl+Shift+H highlights elements to hide or move. Ctrl+Shift+U opens the restore list. Ctrl+Shift+Y opens the site style editor. Esc leaves the tool. Saved page changes stay in place."],
+      ["Add and search", "With a single pane, use Add to choose a second pane. The menu closes when you make a choice. Click a pet to open search. Press Esc to dismiss it. In Desktop mode the pet can move outside the browser, while its search opens in Micro."]
     ]
   },
   {
@@ -116,10 +127,10 @@ export const guides: Guide[] = [
     slug: "pets", group: "Preferences", title: "Browser and desktop pets",
     intro: "In the Windows development build, choose a free offline companion or leave pets off. You can preview the catalog before enabling a pet.",
     sections: [
-      ["Choose a character", "Open Settings → Features → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
+      ["Choose a character", "Open Settings → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
       ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],
       ["Move or pause", "Turn on Animate companion to use Follow cursor. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
-      ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click it to return to the browser. Turn off Enable browser companion to hide it completely."],
+      ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click your pet and choose Pet settings or Hide pet. Turn off Desktop mode in Pets to return it to the browser."],
       ["Keep clicks for reactions", "Turn off Click your pet to search if you prefer a companion without a search panel. Searching external sites requires a connection."]
     ]
   },
@@ -127,11 +138,11 @@ export const guides: Guide[] = [
     slug: "companion-search", group: "Preferences", title: "Companion search and voice",
     intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
     sections: [
-      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Features → Pets. Click it or press Ctrl+Alt+P. With Auto selected, enter gh rust for GitHub or search YouTube for jazz. Choose Search to open results."],
-      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Choosing a provider manually treats the entire field as search text."],
+      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. Slide through the provider row or type yt jazz for YouTube or gh rust for GitHub. The matching provider lights up. Press Enter or the arrow to open results in a new tab. The bubble confirms where the search went."],
+      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Select a different provider to replace a typed shortcut. Select it again to return to automatic search."],
       ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
       ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
-      ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Features → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
+      ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
       ["Change the keys", "Open Settings → Shortcuts and select a companion action to record a different key combination."]
     ]
   },
