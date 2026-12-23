@@ -1,18 +1,20 @@
 import Link from "next/link";
-import BrowserDemo from "./BrowserDemo";
+import FeatureDemo from "./FeatureDemo";
+import Highlights from "./Highlights";
 import HowItWorksScrollState from "./HowItWorksScrollState";
 import { SpacesPreview } from "./BrowserPreview";
 
 const steps = [
   ["tabs", "Switch contexts without closing a tab", "Move from your workday to a weekend project in one click. Each space keeps its own tabs and pins, so Monday’s research is right where you left it."],
-  ["search", "Find a page from any tab", "Press Ctrl+L in Micro to search over the page you’re reading. Jump to an open tab, revisit a page from history or open a bookmark. Try typing Harvard in the preview."],
+  ["split-view", "Compare two pages without switching", "Keep a guide beside your itinerary or a source beside your draft. Drag the divider to make more room for either page."],
+  ["performance", "Keep your tabs. Let idle pages sleep.", "Keep every route and hotel you found. Micro can put idle tabs to sleep while music, edited forms and both sides of a split stay awake."],
 ];
 
 export default function HowItWorksSection() {
   return (
     <section id="how-it-works" className="mx-auto mt-10 mb-20 max-w-[1240px] px-5 md:mt-14 md:mb-32">
       <HowItWorksScrollState />
-      <h2 className="h2-display text-center">Make room for what you’re doing.</h2>
+      <h2 id="features" className="h2-display text-center">Make room for what you’re doing.</h2>
       <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_2fr]">
         <ol className="sticky top-[17vh] hidden flex-col gap-6 self-start lg:flex">
           {steps.map(([slug,title,detail], i) => (
@@ -34,13 +36,16 @@ export default function HowItWorksSection() {
                 <p className="p2-body mt-3 text-ink/65">{detail}</p>
               </div>
               <div className="[container-type:inline-size]">
-                {slug === "tabs" ? <SpacesPreview /> : <div className="relative aspect-[1.6] overflow-hidden rounded-[2cqw] shadow-xl ring-1 ring-ink/10"><BrowserDemo searchPreview /></div>}
+                {slug === "tabs" ? <SpacesPreview /> : slug === "split-view"
+                  ? <div className="relative aspect-[1.82] overflow-hidden rounded-2xl"><FeatureDemo name="split" /></div>
+                  : <Highlights video={false} />}
               </div>
-              <Link className="mt-6 inline-block text-sm text-accent hover:underline" href={"/docs/"+slug}>Explore {["tabs and spaces","search"][i]} →</Link>
+              <Link className="mt-6 inline-block text-sm text-accent hover:underline" href={"/docs/"+slug}>Explore {["tabs and spaces","split view","tab sleep"][i]} →</Link>
             </div>
           ))}
         </div>
       </div>
+      <div className="mt-8 text-center"><Link className="inline-block rounded-full bg-ink px-6 py-3 text-base text-background" href="/features">Explore all features</Link></div>
     </section>
   );
 }

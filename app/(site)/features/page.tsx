@@ -1,3 +1,5 @@
+import FeatureDemo from "@/components/home/sections/FeatureDemo";
+import Highlights from "@/components/home/sections/Highlights";
 import FeatureNav from "./FeatureNav";
 import Link from "next/link";
 import { posts, postPath } from "@/content/posts";
@@ -28,6 +30,10 @@ export default function Features() {
                 <h2>{title}</h2>
                 {guide && <Link aria-label={"Guide to "+title} href={"/docs/"+guide}>Read guide ↗</Link>}
               </div>
+              {id === "pages" && <div className="mx-auto max-w-lg"><Highlights video /></div>}
+              {(id === "tabs" || id === "pets") && <div className="relative mx-auto aspect-[1.82] max-w-lg overflow-hidden rounded-xl [container-type:inline-size]">
+                <FeatureDemo name={id} />
+              </div>}
               <dl>
                 {items.map(([name,detail]) => (
                   <div key={name}>

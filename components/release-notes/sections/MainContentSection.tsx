@@ -130,7 +130,7 @@ export default function MainContentSection() {
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
           {updates.map(update => (
-            <article key={update.date} id={"update-" + update.date} className={css.entry}>
+            <article key={update.date} id={"update-" + update.date} className={layout.entry + " " + css.entry}>
               <time dateTime={update.date}>{format.format(new Date(update.date))}</time>
               <h2><a href={"#update-" + update.date}>{update.title}</a></h2>
               <h3>Features</h3>

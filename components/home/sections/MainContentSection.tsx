@@ -1,7 +1,5 @@
-import Highlights from "./Highlights";
 import GetInvolved from "./GetInvolved";
 import FeatureFAQ from "./FeatureFAQ";
-import FeatureGrid from "./FeatureGrid";
 import DownloadArea from "./DownloadArea";
 import HeroSection from "./HeroSection";
 import BenchmarksSection from "./BenchmarksSection";
@@ -13,8 +11,6 @@ export default function MainContentSection() {
       <HeroSection />
       <div aria-hidden="true" className="relative z-10 -mt-1 h-2 bg-background" />
       <HowItWorksSection />
-      <Highlights />
-      <FeatureGrid />
       <BenchmarksSection />
       <GetInvolved />
       <FeatureFAQ />

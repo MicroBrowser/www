@@ -1,30 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
 const pages = ["Trail guide", "Packing list", "Cabin options", "Train times", "Weekend map"];
-const stories = [
-  ["Tab sleep", "Keep your tabs. Let idle pages sleep.", "Keep every route and hotel you found. Micro puts idle pages to sleep after a delay you choose, while music, forms you have edited and both sides of a split stay awake.", "performance"],
-  ["Floating video", "Follow the lesson into your notes.", "Switch from a tutorial to your notes and keep the video in view. Turn on automatic floating in General settings or press Ctrl+Shift+P while a supported video plays. Press Space to pause and use the arrow keys to skip ten seconds.", "page-tools"],
-];
-
-export default function Highlights() {
+export default function Highlights({video}: {video:boolean}) {
   const [awake, setAwake] = useState(0);
   const [floating, setFloating] = useState(true);
   return (
-    <section aria-label="Tab sleep and floating video" className="mx-auto mb-28 max-w-[1240px] space-y-20 px-5 md:space-y-32">
-      {stories.map(([label,title,copy,slug], i) => (
-        <article key={slug} className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <div className={i ? "lg:order-last" : ""}>
-            <span className="rounded-lg border bg-card px-3 py-1.5 text-sm">{label}</span>
-            <h2 className="mt-7 text-4xl leading-[1.05] tracking-[-.05em] md:text-5xl">{title}</h2>
-            <p className="mt-5 leading-relaxed text-ink/70">{copy}</p>
-            <Link className="mt-6 inline-block font-medium hover:text-accent" href={"/docs/"+slug}>How {label.toLowerCase()} works →</Link>
-          </div>
           <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[28px] bg-cover bg-center text-white [container-type:inline-size]"
-            style={{backgroundImage:"url(/demo/"+(i ? "cedars":"fjord")+".jpg)"}}>
-            {!i ? <div className="w-[84%]">
+            style={{backgroundImage:"url(/demo/"+(video ? "cedars":"fjord")+".jpg)"}}>
+            {!video ? <div className="w-[84%]">
               <div className="grid grid-cols-[42%_1fr] rounded-[3cqw] bg-neutral-950 p-[2cqw] text-[3cqw] shadow-xl">
                 <div className="space-y-[1cqw] py-[1cqw] pr-[2cqw]">
                   {pages.map((name,n)=><button key={name} aria-pressed={awake===n} onClick={()=>setAwake(n)}
@@ -49,8 +34,5 @@ export default function Highlights() {
               </button>
             </>}
           </div>
-        </article>
-      ))}
-    </section>
   );
 }
