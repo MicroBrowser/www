@@ -1,14 +1,12 @@
 import Link from "next/link";
-import FeatureDemo from "./FeatureDemo";
-import Highlights from "./Highlights";
 import HowItWorksScrollState from "./HowItWorksScrollState";
-import { SpacesPreview } from "./BrowserPreview";
+import { BrowserPreview } from "./BrowserPreview";
 
 const steps = [
   ["tabs", "Switch contexts without closing a tab", "Move from your workday to a weekend project in one click. Each space keeps its own tabs and pins, so Monday’s research is right where you left it."],
-  ["split-view", "Compare two pages without switching", "Keep a guide beside your itinerary or a source beside your draft. Drag the divider to make more room for either page."],
-  ["performance", "Keep your tabs. Let idle pages sleep.", "Keep every route and hotel you found. Micro can put idle tabs to sleep while music, edited forms and both sides of a split stay awake."],
-];
+  ["split-view", "Compare two pages without switching", "Read a source beside your draft or compare two products in one window. Drag the divider to give either page more room."],
+  ["performance", "Keep your tabs. Let idle pages sleep.", "Choose how long Micro waits before putting idle tabs to sleep. Music, edited forms and both sides of a split stay awake."],
+] as const;
 
 export default function HowItWorksSection() {
   return (
@@ -35,10 +33,8 @@ export default function HowItWorksSection() {
                 <h3 className="h3-serif mt-2">{title}</h3>
                 <p className="p2-body mt-3 text-ink/65">{detail}</p>
               </div>
-              <div className="[container-type:inline-size]">
-                {slug === "tabs" ? <SpacesPreview /> : slug === "split-view"
-                  ? <div className="relative aspect-[1.82] overflow-hidden rounded-2xl"><FeatureDemo name="split" /></div>
-                  : <Highlights video={false} />}
+              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-ink/10 sm:rounded-2xl">
+                <BrowserPreview name={slug} sizes="(min-width: 1240px) 774px, (min-width: 1024px) 63vw, calc(100vw - 40px)" />
               </div>
               <Link className="mt-6 inline-block text-sm text-accent hover:underline" href={"/docs/"+slug}>Explore {["tabs and spaces","split view","tab sleep"][i]} →</Link>
             </div>

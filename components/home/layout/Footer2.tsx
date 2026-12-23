@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SectionLink from "./SectionLink";
+import ThemePicker from "./ThemePicker";
 import Image from "next/image";
 import Size19pxIcon from "@/components/icons/Size19pxIcon";
 
@@ -60,15 +61,10 @@ export default function Footer2() {
 
         <div className="mt-12 flex flex-col gap-5 border-t border-ink/10 pt-6 text-[13px] text-ink/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 MicroBrowser</p>
-          <p className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-4">
             <span>Windows release in development</span>
-            <span aria-hidden="true" className="grid size-7 place-items-center rounded-full border border-ink/20 text-ink/75">
-              <svg viewBox="0 0 48 48" aria-hidden="true" className="size-[18px]" fill="none">
-                <circle cx="24" cy="24" r="18" stroke="currentColor" strokeWidth="1.7" />
-                <path d="M6.5 24h35M24 6c5 5 7.5 11 7.5 18S29 37 24 42M24 6c-5 5-7.5 11-7.5 18S19 37 24 42M10 13.5h28M10 34.5h28" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-            </span>
-          </p>
+            <ThemePicker />
+          </div>
         </div>
       </div>
     </footer>

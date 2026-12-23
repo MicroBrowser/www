@@ -7,7 +7,6 @@ import SectionLink from "./SectionLink";
 import Image from "next/image";
 import GithubIcon from "@/components/icons/Size19pxIcon";
 import DownloadAction from "./DownloadAction";
-import ThemePicker from "./ThemePicker";
 
 const links = [
   ["/features", "Features"],
@@ -59,7 +58,6 @@ export default function Header() {
           <Resources />
         </div>
         <div className="flex items-center shrink-0 gap-1 sm:gap-2">
-          <ThemePicker />
           <a href="https://github.com/MicroBrowser/Micro" aria-label="Star Micro on GitHub" className="hidden h-10 items-center gap-1.5 rounded-full px-2 hover:text-accent min-[480px]:flex">
             <GithubIcon /><span className="sr-only">Star</span>
           </a>
