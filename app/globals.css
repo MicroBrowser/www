@@ -179,8 +179,8 @@
   --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
   --color-background: light-dark(#f6f7fb, #000);
   --color-foreground: light-dark(#000000d9, #ededed);
-  --color-hero: light-dark(#2f55f0, #090909);
-  --color-hero-deep: light-dark(#1d3ed1, #000);
+  --color-hero: light-dark(#2f55f0, #162765);
+  --color-hero-deep: light-dark(#1d3ed1, #080f31);
   --color-hero-light: light-dark(#dfe7ff, #252525);
   --color-card: light-dark(#fff, #111);
 
@@ -217,7 +217,7 @@
     pointer-events: none;
   }
   .hero-sky {
-    background: linear-gradient(155deg, light-dark(#f6f8ff,#000) 3%, light-dark(#e0e9ff,var(--color-hero-deep)) 33%, light-dark(#b6caff,var(--color-hero)) 83%);
+    background: linear-gradient(155deg, light-dark(#f6f8ff,#091435) 3%, light-dark(#e0e9ff,var(--color-hero-deep)) 33%, light-dark(#b6caff,var(--color-hero)) 83%);
   }
   .hero-sky::before, .hero-sky::after {
     content: "";
@@ -237,11 +237,6 @@
       radial-gradient(ellipse 52% 60% at 105% 85%, transparent 50%, #8980ff73 92%, transparent 100%);
     animation: sky-wave 14s ease-in-out infinite alternate;
   }
-  :root:not([data-theme="light"]) .hero-sky {
-    background: radial-gradient(ellipse at 50% 65%, #242424, #000 72%);
-  }
-  :root:not([data-theme="light"]) .hero-sky::before,
-  :root:not([data-theme="light"]) .hero-sky::after { content:none; }
   .hero-grain {
     background: url("/grain.svg") repeat;
     opacity: .105;
