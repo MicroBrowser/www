@@ -4,6 +4,24 @@ import css from "./Changelog.module.css";
 
 const updates = [
   {
+    "date": "2026-12-23",
+    "title": "Optional companions and smoother browsing in development",
+    "features": [
+      "Try 13 bundled pets in Settings → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
+      "Choose search providers, type a query or dictate locally. Review the text before sending it. Wake phrase listening is optional and session-only."
+    ],
+    "more": [
+      "Edit four companion shortcuts and manage recent and frequent searches independently.",
+      "Keep the pet still or turn it off. Pets are disabled by default."
+    ],
+    "fixes": [
+      "Micro skips redundant shell resize requests and leaves webpage scrollbar painting to the browser runtime.",
+      "Tab selection updates immediately while hover transitions respect reduced motion."
+    ],
+    "guide": "/docs/pets",
+    "label": "Choose a companion"
+  },
+  {
     date: "2026-12-22",
     title: "Choose what moves to your next PC",
     features: [

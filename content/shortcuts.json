@@ -138,5 +138,21 @@
   [
     "Swap split panes",
     "Ctrl+Shift+X"
+  ],
+  [
+    "Companion search",
+    "Ctrl+Alt+P"
+  ],
+  [
+    "Companion microphone",
+    "Ctrl+Shift+M"
+  ],
+  [
+    "Companion search history",
+    "Ctrl+Alt+H"
+  ],
+  [
+    "Companion listening controls",
+    "Ctrl+Alt+M"
   ]
 ]

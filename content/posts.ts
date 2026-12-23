@@ -4,12 +4,274 @@ export type Post = {
   description: string;
   date: string;
   category: string;
-  image: "new-tab" | "search" | "performance" | "notes" | "focus" | "setting-new" | "setting-bookmarks" | "setting-ads" | "split";
+  image: "pets" | "desktop" | "quiet" | "voice" | "history" | "scroll" | "tabs" | "resize" | "new-tab" | "search" | "performance" | "notes" | "focus" | "setting-new" | "setting-bookmarks" | "setting-ads" | "split";
   guide: string;
   sections: [string, ...string[]][];
 };
 
 export const posts: Post[] = [
+  {
+    "slug": "meet-the-pets",
+    "title": "Meet the 13 companions in MicroBrowser",
+    "description": "Try a fox, a pixel frog or a miniature CRT monitor. Each has its own way of saying hello.",
+    "date": "2026-12-23",
+    "category": "Design",
+    "image": "pets",
+    "guide": "pets",
+    "sections": [
+      [
+        "Start with a movement",
+        "Give two characters the same job and watch the difference. Bit takes deliberate, blocky steps. Rusty trots with a waving tail. Dot, a tiny CRT monitor, squashes down like a spring. We wanted each character to be recognizable even at 24 pixels."
+      ],
+      [
+        "A casting call in Settings",
+        "In the Windows development build, open Settings → Pets. Search for fox to compare Rusty and Volt. Try Classic desktop to meet Dot and Mac, the floppy disk. Select a portrait, switch to Full body and try Walk. Use this pet confirms your choice.",
+        "Maple, Mochi, Orbit, Pip, Fern, Jelly, Wisp and Sunny round out the cast. Try Sleep on a few before you decide. Some of the best differences are in how little they move."
+      ],
+      [
+        "Keep the one you like",
+        "The whole catalog comes with Micro. Artwork and reactions work offline, and the companion starts switched off. For a still portrait, choose Original and turn off Animate companion."
+      ]
+    ]
+  },
+  {
+    "slug": "the-desktop-pet",
+    "title": "Give a companion room on the Windows desktop",
+    "description": "Move a pet outside the browser, try a gentle toss and bring it back when you want a clear desktop.",
+    "date": "2026-12-23",
+    "category": "Windows",
+    "image": "desktop",
+    "guide": "pets",
+    "sections": [
+      [
+        "Switch to your sketchbook",
+        "Imagine following a drawing lesson in MicroBrowser and switching to a sketchbook app to try the next stroke. A pet inside the browser disappears behind the canvas. Desktop mode lets the same character stay in view while Micro remains open."
+      ],
+      [
+        "Find a quiet corner",
+        "Open Settings → Pets and turn on Desktop mode. Drag the pet slowly toward a clear edge and release it gently to place it. Repeat the gesture with a quick flick and watch how it travels toward the boundary.",
+        "Try Follow cursor as you move between tools. If you keep reaching for the same group of buttons, switch following off and drag the character away from them."
+      ],
+      [
+        "Bring it home",
+        "Right-click the desktop companion to return it to the browser. Closing Micro ends the desktop session. There’s no separate pet app to find and quit."
+      ]
+    ]
+  },
+  {
+    "slug": "a-quieter-pet",
+    "title": "A companion that gives you room to read",
+    "description": "Three adjustments for long articles, shared screens and moments when you want a still page.",
+    "date": "2026-12-23",
+    "category": "Accessibility",
+    "image": "quiet",
+    "guide": "pets",
+    "sections": [
+      [
+        "How much movement feels right?",
+        "A little hop feels different on a new tab and halfway through a dense paragraph. MicroBrowser separates movement from the choice of character, so you can keep a favorite face in the browser while making the page around it quieter."
+      ],
+      [
+        "Try one change at a time",
+        "Start by switching off Follow cursor in Settings → Pets. Move your pointer along a few lines of text. If you still find your attention drifting, turn off Animate companion. Compare Original with Full body to choose the simpler silhouette.",
+        "Try 24 px on a small display, then compare it with 30 or 36 px at your usual reading distance. You can keep a different body style for each pet."
+      ],
+      [
+        "Before you share a screen",
+        "To show a colleague only the page, turn off Enable browser companion. Returning a desktop pet to the browser changes where it lives and leaves it enabled."
+      ]
+    ]
+  },
+  {
+    "slug": "search-from-a-pet",
+    "title": "Three ways to choose where a search goes",
+    "description": "Use a prefix, a provider menu or a spoken phrase to send your query to the right site.",
+    "date": "2026-12-23",
+    "category": "Search",
+    "image": "search",
+    "guide": "companion-search",
+    "sections": [
+      [
+        "From code to a demonstration",
+        "Suppose you’re learning how a sorting algorithm works. You want an implementation first and a visual explanation second. Enable a pet and Click your pet to search under Settings → Pets. Click the pet or press Ctrl+Alt+P."
+      ],
+      [
+        "Try the automatic route",
+        "With Auto selected and the default shortcuts available, type gh merge sort. Review the terms and submit. Next time, try search YouTube for merge sort animation. Choose a video from the results.",
+        "Already know the destination? Pick it from the provider menu and type only the topic. This helps when the first word of a query is also one of your shortcuts."
+      ],
+      [
+        "Trim the menu",
+        "Open Search providers in the companion settings. Start with Select all and uncheck sites you rarely use. You can keep a longer set of shortcuts in the address bar for occasional searches."
+      ]
+    ]
+  },
+  {
+    "slug": "voice-with-a-review-step",
+    "title": "What happens after you press the microphone",
+    "description": "Dictate a query on Windows, correct a misheard name and decide when to send it.",
+    "date": "2026-12-23",
+    "category": "Privacy",
+    "image": "voice",
+    "guide": "companion-search",
+    "sections": [
+      [
+        "The correction is part of the search",
+        "Try saying “search GitHub for SQLite” and look closely at the last word. A recognizer might hear ordinary words where you meant a project name. MicroBrowser leaves the transcription in the search field so you can correct it."
+      ],
+      [
+        "One request at a time",
+        "With the companion, search and Voice input enabled, use the microphone or press Ctrl+Shift+M. Micro uses local Windows speech recognition. Check the text and destination before choosing Search. The website receives your query when you submit it, and loading results requires a connection."
+      ],
+      [
+        "When both hands are busy",
+        "Open listening controls with Ctrl+Alt+M. Optional “Hey Micro” listening keeps the microphone active for this session and can use more memory and battery. Say the phrase, pause, then dictate. The wake phrase pauses while the panel is open.",
+        "Click to speak is the recommended default. Switching profiles, entering private browsing or closing Micro stops session listening."
+      ]
+    ]
+  },
+  {
+    "slug": "two-search-lists",
+    "title": "Why clearing recent searches can leave a suggestion",
+    "description": "Learn how the companion remembers recent queries and frequent choices, and clear either list independently.",
+    "date": "2026-12-23",
+    "category": "Privacy",
+    "image": "history",
+    "guide": "companion-search",
+    "sections": [
+      [
+        "A list and a pattern",
+        "You might search for a train timetable every morning and look up a birthday present once. Recency puts the gift near the top. Frequency favors the timetable. MicroBrowser keeps those signals separate."
+      ],
+      [
+        "Inspect your current profile",
+        "Open companion history with Ctrl+Alt+H. Each profile can keep up to 50 recent and 50 frequent entries separately. Repeat visits can also influence which providers the panel suggests. Removing a provider from the menu keeps it out of those suggestions."
+      ],
+      [
+        "Start fresh",
+        "In Settings → Pets, clear the records for Save companion search history and Suggest frequent searches. Turn off both options to stop recording future queries in those lists. Private browsing skips these companion records.",
+        "Pages you opened can still appear in normal browser history. Manage that history separately, and check the search provider’s account controls if you signed in on the destination site."
+      ]
+    ]
+  },
+  {
+    "slug": "scrolling-7500-pixels",
+    "title": "What changed over 7,500 pixels of scrolling",
+    "description": "The page kept drawing at the same pace. A trace showed how much work went away between frames.",
+    "date": "2026-12-23",
+    "category": "Engineering",
+    "image": "scroll",
+    "guide": "rendering",
+    "sections": [
+      [
+        "The test page",
+        "We built a reading list with 120 entries, a sticky heading and a thumbnail beside each entry. Then we scrolled 7,500 pixels in two seconds. Serving the page locally let us run the same motion without waiting for an ad, image server or network connection."
+      ],
+      [
+        "Where the paint went",
+        "MicroBrowser used to draw a custom scrollbar on every page. We removed those rules and let the site and WebView2 handle the scrollbar. In two separate diagnostic pairs, the median count of paint events fell from 122 to 13. Raster tasks, which turn drawing instructions into pixels, fell from about 160 to 38. Both versions delivered 120 animation callbacks."
+      ],
+      [
+        "What you might notice",
+        "The scrollbar can now look wider or follow a site’s own design. In six untraced Windows release comparisons, total CPU time for the scroll fell from 1,070 to 773 milliseconds. The browser process alone used more CPU, even as the full process group used less. A busy feed with live video may behave differently."
+      ]
+    ]
+  },
+  {
+    "slug": "a-faster-tab-switch",
+    "title": "The cost of fading a tab highlight",
+    "description": "A tiny color transition kept the browser painting after the next page was already on screen.",
+    "date": "2026-12-23",
+    "category": "Engineering",
+    "image": "tabs",
+    "guide": "tabs",
+    "sections": [
+      [
+        "A small rectangle with a long tail",
+        "Switch between a reference and a draft ten times. Each switch changes two labels. One becomes active and the other loses its highlight. If both fade over several frames, the browser can still be painting the previous selection as you make the next one."
+      ],
+      [
+        "Keep the useful cue",
+        "MicroBrowser now applies the selected state immediately. A pointer hovering over a tab still gets a color transition when motion preferences allow it. This also gives the keyboard user a clear indication of which tab is active."
+      ],
+      [
+        "Ten switches, two warm pages",
+        "We selected two already loaded tabs through Windows accessibility controls. The test waited for each visible page to run two animation callbacks. Across six paired release runs, median switch time moved from 129 to 116 milliseconds. CPU in the GPU process for ten switches fell from 969 to 414 milliseconds.",
+        "The builds also differed in scrollbar and background painting. The comparison measures the combination. Opening a new page involves different work, which is why we measured navigation separately."
+      ]
+    ]
+  },
+  {
+    "slug": "after-restore",
+    "title": "When a cheaper resize means a slower window",
+    "description": "How we check that a browser is doing useful work while you drag a window edge.",
+    "date": "2026-12-23",
+    "category": "Engineering",
+    "image": "resize",
+    "guide": "rendering",
+    "sections": [
+      [
+        "The misleading number",
+        "A stalled page can consume surprisingly little CPU. If the window moves but the page stops responding, a chart of processor time alone can make the stalled version look excellent. We needed a second question. Did the page keep up?"
+      ],
+      [
+        "Two trips through the same sizes",
+        "We minimized MicroBrowser, restored an animated page and moved the window through the same sequence of sizes twice. The first pass requested 60 changes a second, the next 30. We checked that the page became hidden, resumed its animation and returned to the starting viewport dimensions."
+      ],
+      [
+        "What held steady",
+        "In six paired release runs, the median 95th-percentile animation interval stayed near 17 milliseconds at both speeds. Rapid resizing used about 4% less GPU-process CPU, with 126 sampled callbacks versus 133 previously. Slower resizing used about 12% less.",
+        "Separate traces counted a median of four GPU output surface reshapes per build during rapid resizing. That leaves a useful open question about how to reduce allocation during a drag. A lower CPU figure alone cannot answer it."
+      ]
+    ]
+  },
+  {
+    "slug": "measuring-browser-work",
+    "title": "What a 28% CPU reduction actually covers",
+    "description": "Read the workload, the slower result and the limits behind one MicroBrowser performance number.",
+    "date": "2026-12-23",
+    "category": "Engineering",
+    "image": "performance",
+    "guide": "rendering",
+    "sections": [
+      [
+        "A small browsing session",
+        "We warmed two local pages in a Windows release build, switched tabs ten times, scrolled a reading list and followed three article links. We alternated which build launched first, set aside a warm-up for each and collected six pairs. The baseline already included the earlier resize improvements."
+      ],
+      [
+        "Add first, then compare",
+        "For each run we added the CPU time across the three activities. The median fell from 4,797 to 3,445 milliseconds across Micro and its child processes. The combined total fell in every pair. CPU milliseconds add up across cores. They measure processor work. We time the wait for a page separately."
+      ],
+      [
+        "The result that went the other way",
+        "Article navigation alone used about 9% more CPU at the median. The page readiness measure moved from 53.5 to 54 milliseconds. That cost would be easy to miss if we published only the combined figure.",
+        "These are local measurements on one Windows PC. They don’t predict a battery-life increase, a speedup on every website or a reduction in video memory."
+      ]
+    ]
+  },
+  {
+    "slug": "the-scrollbar-we-left-out",
+    "title": "The scrollbar we decided to leave out",
+    "description": "An experiment inspired by Zephium improved scrolling and made the rest of our test more expensive.",
+    "date": "2026-12-23",
+    "category": "Engineering",
+    "image": "setting-new",
+    "guide": "rendering",
+    "sections": [
+      [
+        "A promising idea",
+        "Zephium uses a native overlay scrollbar on Windows. We tried that option in MicroBrowser alongside changes to how overlapping windows paint and the order in which the browser resizes its views. An overlay can sit on top of content and leave more room for the page."
+      ],
+      [
+        "Expand the test",
+        "In our first six release pairs, scrolling CPU time dropped by about 29%. Then we included switching tabs and following links. The median CPU cost of the combined session rose about 15%. Several changes traveled together in that experiment, so we couldn’t assign the increase to the scrollbar alone."
+      ],
+      [
+        "What we kept",
+        "We removed the trial settings and let WebView2 choose its default scrollbar. We also stopped drawing a custom thumb over every site and limited tab color transitions to hover. The smaller change performed better across the complete local workload. The practical lesson is to test the actions on either side of the one you’re tuning."
+      ]
+    ]
+  },
   {
     slug: "take-notes-beside-a-source", title: "Keep your source beside your notes",
     description: "Capture a link, compare sources across tabs and leave yourself a trail you can follow when you sit down to write.",

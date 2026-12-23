@@ -4,6 +4,7 @@ const questions = [
   ["Will sleeping a tab interrupt music or a form?", "Automatic tab sleep skips playing media, edited forms and both visible split panes. For a dashboard you need running in the background, use Ctrl+Alt+K to keep the site awake."],
   ["Does Micro block every ad?", "Micro blocks requests to known advertising domains. Ads delivered directly by the site may still appear. You can control trackers and cookie banners separately in Privacy settings."],
   ["Can I move my setup to another PC?", "Choose Encrypted backup in General settings. Select the profiles and data you want, including saved notes. Use your backup password to restore the file. Copy downloads separately. You’ll need to sign in to websites again."],
+  ["Can I use a pet without turning on the microphone?", "Yes. In the Windows development build, open Settings → Pets and choose a companion. All 13 characters and their reactions work offline. Leave listening off and type your searches, or turn off companion search entirely. Opening web results requires a connection."],
   ["Which platforms does Micro support?", "Micro is being developed for Windows using WebView2. The public installer is still in preparation."],
 ];
 

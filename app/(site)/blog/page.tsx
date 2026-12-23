@@ -6,7 +6,7 @@ import StructuredData from "@/components/StructuredData";
 import css from "./blog.module.css";
 
 export const metadata = pageMetadata("/blog", "MicroBrowser Blog - Windows browser tips and workflows",
-  "Practical guides to organizing tabs, searching the web and managing memory in MicroBrowser for Windows.");
+  "Explore browser pets, voice search, tab workflows and engineering experiments in MicroBrowser for Windows.");
 
 export default function Blog() {
   return (

@@ -100,6 +100,39 @@ export const guides: Guide[] = [
     ]
   },
   {
+    slug: "pets", group: "Preferences", title: "Browser and desktop pets",
+    intro: "In the Windows development build, choose a free offline companion or leave pets off. You can preview the catalog before enabling a pet.",
+    sections: [
+      ["Choose a character", "Open Settings → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
+      ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],
+      ["Move or pause", "Turn on Animate companion to use Follow cursor. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
+      ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click it to return to the browser. Turn off Enable browser companion to hide it completely."],
+      ["Keep clicks for reactions", "Turn off Click your pet to search if you prefer a companion without a search panel. Searching external sites requires a connection."]
+    ]
+  },
+  {
+    slug: "companion-search", group: "Preferences", title: "Companion search and voice",
+    intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
+    sections: [
+      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. With Auto selected, enter gh rust for GitHub or search YouTube for jazz. Choose Search to open results."],
+      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Choosing a provider manually treats the entire field as search text."],
+      ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
+      ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
+      ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
+      ["Change the keys", "Open Settings → Shortcuts and select a companion action to record a different key combination."]
+    ]
+  },
+  {
+    slug: "rendering", group: "Preferences", title: "Scrolling and window performance",
+    intro: "Narrow down a slowdown by checking one page, one window action and one setting at a time.",
+    sections: [
+      ["Scroll a familiar page", "Micro uses the web runtime’s scrollbar by default. Its width and appearance may vary by site. Compare the same page at the same zoom before changing settings."],
+      ["Check a restored window", "Minimize Micro, restore it and drag a window edge. Check whether the page follows the frame and reaches the right size when you stop. For split view, check both panes."],
+      ["Separate sleep from resizing", "A sleeping tab marked Zz needs to wake when selected. Repeat the action on an already visible page to isolate the delay. Include your Windows version, display scale and tab layout when reporting a problem."],
+      ["Interpret measurements", "GPU-process CPU measures processor time spent by the graphics process. Hardware utilization and video memory are separate measurements. Compare frame intervals and the amount of work completed alongside CPU."]
+    ]
+  },
+  {
     slug: "performance", group: "Preferences", title: "Tab sleep",
     intro: "Micro can pause pages you haven’t used in a while. They stay in your tab list so you can pick up where you left off.",
     sections: [

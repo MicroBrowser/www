@@ -3,6 +3,14 @@ import { BrowserPreview } from "@/components/home/sections/BrowserPreview";
 import type { Post } from "@/content/posts";
 
 export default function PostCover({ name, sizes, priority }: { name: Post["image"]; sizes: string; priority?: boolean }) {
+  const art = {
+    pets: "Rusty, Maple and Mochi", desktop: "Rusty at the edge of a window", quiet: "Maple the cat",
+    voice: "Mochi and a voice waveform", history: "Rusty beside a clock",
+    scroll: "Scroll paints fell from 122 to 13", tabs: "Tab switching GPU-process CPU fell from 969 to 414 ms",
+    resize: "Rapid resize GPU-process CPU fell from 1,070 to 1,023 ms",
+  };
+  if (name in art) return <Image alt={art[name as keyof typeof art]} src={"/stories/" + name + ".svg"}
+    width={1000} height={550} unoptimized priority={priority} className="h-auto w-full" />;
   if (name === "new-tab" || name === "search" || name === "performance")
     return <BrowserPreview name={name} sizes={sizes} priority={priority} />;
 

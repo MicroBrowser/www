@@ -57,6 +57,13 @@ export const groups = [
     ],
   },
   {
+    id: "rendering", title: "Scrolling and window performance", guide: "rendering",
+    items: [
+      ["Native scrolling", "Use the runtime’s scrollbar and keep a site’s own styling. Micro skips extra paint work behind a loaded page."],
+      ["Window resizing", "Micro groups rapid window changes and applies the latest size to the visible pages, including both sides of a split."],
+    ],
+  },
+  {
     id: "performance", title: "Memory and tab sleep", guide: "performance",
     items: [
       ["Built-in tab suspender", "Choose a delay from one minute to two hours. Sleeping tabs keep their place and navigation history."],
@@ -88,6 +95,22 @@ export const groups = [
       ["Browser import", "Bring bookmarks and recent history from Chrome, Chromium, Edge, Brave, Firefox, LibreWolf, Opera, Opera GX, Vivaldi or Zen. Choose the source profile and which data to import."],
       ["File import and export", "Move bookmarks with HTML and history with CSV. Import skips duplicate links and flattens bookmark folders."],
       ["Micro backup", "Export one or all profiles as a password-protected .micro file. Restore selected profiles as new ones, including tabs, groups, tasks, wallpaper and preferences. Include saved Markdown notes and pins by selecting Saved notes."],
+    ],
+  },
+  {
+    id: "pets", title: "Browser and desktop pets", guide: "pets",
+    items: [
+      ["Pet catalog", "Preview 13 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
+      ["Movement", "Choose a size, turn off animation or let your pet follow the cursor. Drag and flick to send it toward an edge."],
+      ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click it to return to the browser."],
+    ],
+  },
+  {
+    id: "companion-search", title: "Companion search", guide: "companion-search",
+    items: [
+      ["Search providers", "Click your pet or use Ctrl+Alt+P. Choose which of your search sites appear in the panel."],
+      ["Voice input", "Press Ctrl+Shift+M to dictate with Windows and review the words before searching. Optional wake phrase listening lasts for one session."],
+      ["Search records", "Control recent history and frequent suggestions independently for each profile. Private browsing skips both lists."],
     ],
   },
   {

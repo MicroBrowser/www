@@ -17,7 +17,7 @@ export default function Features() {
         <aside className={layout.rail + " " + styles.index}>
           <Link href="/#features" className={layout.kicker}>← MicroBrowser for Windows</Link>
           <h1>All features</h1>
-          <p>Keep each project in its own space. Compare two pages, take notes beside a source and come back to the same tabs tomorrow.</p>
+          <p>Explore the Windows development build. Compare pages, organize a project or try an optional desktop companion.</p>
           <FeatureNav entries={[...groups.map(({id,title}): [string,string] => [id,title]), ["faq", "Frequently asked questions"]]} />
         </aside>
         <div className={layout.feed}>
