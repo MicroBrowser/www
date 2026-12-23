@@ -11,6 +11,7 @@ import ThemePicker from "./ThemePicker";
 
 const links = [
   ["/features", "Features"],
+  ["/#benchmarks", "Compare"],
   ["/release-notes", "What's New"],
   ["/security", "Security"],
 ];

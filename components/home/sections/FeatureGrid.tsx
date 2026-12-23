@@ -1,16 +1,17 @@
+import Gallery from "./Gallery";
 import FeatureDemo from "./FeatureDemo";
 import Link from "next/link";
 import Image from "next/image";
 
 const features = [
-  ["split-view", "Split view", "Drag the divider or use the arrow keys to give a page more room.", "split", "Ctrl+Shift+S"],
-  ["tabs", "Spaces", "Switch between Work, Weekend and Study to see how each space keeps its own tabs.", "spaces"],
-  ["tabs", "Tab management", "Pin a tab to move it to the top. Close a few, then reset the list to try again.", "tabs"],
-  ["pets", "Browser pets", "Choose a companion and tap it to play. In Micro, pets are optional and work offline.", "pets"],
-  ["tabs", "Tab folders", "Group related tabs, give the folder a color and collapse it when you’re done. Try the folders below.", "folders"],
-  ["privacy", "Ads blocked", "Block ad and tracker requests, hide cookie banners and make exceptions for sites you trust.", "setting-ads"],
-  ["performance", "Built-in tab suspender", "Let idle pages sleep while your music keeps playing. Pick a delay and keep essential sites awake.", "performance"],
-  ["appearance", "Customize your browser", "Choose a theme and font, then personalize new tabs with your own wallpaper, clock and greeting.", "setting-new", "Ctrl+,"],
+  ["split-view", "Compare without switching", "Keep the itinerary beside the guide. Drag the divider to give either page more room.", "split", "Ctrl+Shift+S"],
+  ["tabs", "Leave work open for Monday", "Switch to Weekend. Your work tabs stay together, exactly where you left them.", "spaces"],
+  ["tabs", "Keep essentials in reach", "Pin your train times so they stay put while you work through the rest of the trip.", "tabs"],
+  ["pets", "Meet your desk companion", "Pick a pet and tap to play. In Micro, your companion can roam the desktop, even offline.", "pets"],
+  ["tabs", "Clear the clutter", "Fold a whole project into one row. Open a folder below to bring its pages back.", "folders"],
+  ["privacy", "Read with fewer distractions", "Block known ad and tracker requests and make exceptions for sites you trust.", "setting-ads"],
+  ["performance", "Give idle tabs a break", "Let idle pages sleep while your music keeps playing. Pick a delay and keep essential sites awake.", "performance"],
+  ["appearance", "Make a new tab yours", "Choose a theme and font, then personalize new tabs with your own wallpaper, clock and greeting.", "setting-new", "Ctrl+,"],
 ] as const;
 
 function Folders() {
@@ -39,11 +40,11 @@ function Folders() {
 export default function FeatureGrid() {
   return (
     <section id="features" className="mx-auto w-full max-w-[var(--site-width)] px-4 pb-16 md:px-8 xl:px-14">
-      <h2 className="h2-display text-center text-balance">Built for how you actually browse</h2>
-      <p className="mx-auto mt-5 max-w-[54ch] text-center text-lg leading-7 text-ink/70">Start a space for a project, keep its sources in folders and compare pages side by side in one Windows browser.</p>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-16 lg:gap-6">
+      <h2 className="h2-display text-center text-balance">Try Micro before you install it</h2>
+      <p className="mx-auto mt-5 max-w-[54ch] text-center text-lg leading-7 text-ink/70">Resize two pages, switch projects or give a browser pet a little attention. Try it all right here.</p>
+      <Gallery>
         {features.map(([slug, title, text, image, shortcut]) => (
-          <article key={title} className="group relative flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:border-accent/50">
+          <article key={title} className="group relative flex w-[min(88vw,460px)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:border-accent/50">
             <div className="flex-1 p-6 lg:p-8">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-2xl tracking-tight group-hover:text-accent"><Link href={"/docs/" + slug} className="hover:underline">{title}</Link></h3>
@@ -62,7 +63,7 @@ export default function FeatureGrid() {
             </div>
           </article>
         ))}
-      </div>
+      </Gallery>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t pt-8"><p className="max-w-[48ch] text-ink/75">Take notes beside a page, plan tasks and set aside time to focus. See what else Micro can do.</p><Link href="/features" className="inline-flex w-full items-center justify-center gap-4 rounded-full sm:w-auto bg-ink px-7 py-3 font-medium text-background hover:opacity-80">Explore all features <span aria-hidden="true">→</span></Link></div>
     </section>
   );

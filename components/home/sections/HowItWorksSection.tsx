@@ -1,12 +1,11 @@
 import Link from "next/link";
 import BrowserDemo from "./BrowserDemo";
 import HowItWorksScrollState from "./HowItWorksScrollState";
-import { BrowserPreview, SpacesPreview } from "./BrowserPreview";
+import { SpacesPreview } from "./BrowserPreview";
 
 const steps = [
   ["tabs", "Switch contexts without closing a tab", "Move from your workday to a weekend project in one click. Each space keeps its own tabs and pins, so Monday’s research is right where you left it."],
   ["search", "Find a page from any tab", "Press Ctrl+L in Micro to search over the page you’re reading. Jump to an open tab, revisit a page from history or open a bookmark. Try typing Harvard in the preview."],
-  ["performance", "Keep your tabs. Let idle pages sleep.", "Micro’s built-in tab suspender puts idle pages to sleep to free up memory. Choose how long it waits and which sites always stay awake."]
 ];
 
 export default function HowItWorksSection() {
@@ -35,9 +34,9 @@ export default function HowItWorksSection() {
                 <p className="p2-body mt-3 text-ink/65">{detail}</p>
               </div>
               <div className="[container-type:inline-size]">
-                {slug === "tabs" ? <SpacesPreview /> : slug === "search" ? <div className="relative aspect-[1.6] overflow-hidden rounded-[2cqw] shadow-xl ring-1 ring-ink/10"><BrowserDemo searchPreview /></div> : <div className="aspect-[1.6] overflow-hidden rounded-[2cqw] shadow-xl ring-1 ring-black/10"><BrowserPreview name="performance" sizes="(min-width:1024px) 780px, 95vw" /></div>}
+                {slug === "tabs" ? <SpacesPreview /> : <div className="relative aspect-[1.6] overflow-hidden rounded-[2cqw] shadow-xl ring-1 ring-ink/10"><BrowserDemo searchPreview /></div>}
               </div>
-              <Link className="mt-6 inline-block text-sm text-accent hover:underline" href={"/docs/"+slug}>Explore {["tabs and spaces","search","tab sleep"][i]} →</Link>
+              <Link className="mt-6 inline-block text-sm text-accent hover:underline" href={"/docs/"+slug}>Explore {["tabs and spaces","search"][i]} →</Link>
             </div>
           ))}
         </div>
