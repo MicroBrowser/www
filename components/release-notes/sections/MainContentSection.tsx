@@ -9,7 +9,7 @@ const updates = [
     "features": [
       "Scroll pinned tabs independently in horizontal and vertical layouts. Faded edges show when more pins are available.",
       "Choose how Micro handles dark mode for each website from Site controls.",
-      "Try 13 bundled pets in Settings → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
+      "Try 13 bundled pets in Settings → Features → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
       "Choose search providers, type a query or dictate locally. Review the text before sending it. Wake phrase listening is optional and session-only."
     ],
     "more": [

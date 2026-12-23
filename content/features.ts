@@ -39,9 +39,9 @@ export const groups = [
       ["Task views", "Check the Inbox for unfiled tasks, Today for overdue work and Upcoming for future deadlines. Review completed work separately."],
       ["Task cleanup", "Complete tasks, review discarded items in Trash and confirm before emptying it."],
       ["Focus sessions", "Set a session length, choose repeating breaks and take a longer break after four rounds. Follow your daily goal on the new tab page."],
-      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Time and Focus."],
+      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Features → Time and Focus."],
       ["Website time", "Press Ctrl+Shift+F to review time and visits by site. Choose a time range, filter sites and set how long records stay on this device."],
-      ["Optional tools", "Turn off Notes, Tasks or Time and Focus in Settings → Features without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
+      ["Optional tools", "Turn off Pets, Notes, Tasks or Time and Focus in Settings → Features without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
     ],
   },
   {
@@ -100,7 +100,7 @@ export const groups = [
   {
     id: "pets", title: "Browser and desktop pets", guide: "pets",
     items: [
-      ["Pet catalog", "Preview 13 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
+      ["Pet catalog", "Preview 13 free companions in Settings → Features → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
       ["Movement", "Choose a size, turn off animation or let your pet follow the cursor. Drag and flick to send it toward an edge."],
       ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click it to return to the browser."],
     ],
@@ -116,7 +116,7 @@ export const groups = [
   {
     id: "appearance", title: "Appearance and new tabs", guide: "appearance",
     items: [
-      ["Themes and palettes", "Choose light, dark or system brightness. Give each space its own window colors and adjust the texture around the edges."],
+      ["Themes and palettes", "Choose Light, Dark or System in Settings → Appearance → Theme. Give each space its own window colors and adjust the texture around the edges."],
       ["Dark websites", "Choose whether Micro darkens light websites when the browser is in dark mode."],
       ["Typography", "Adjust the interface font and text size independently of page zoom."],
       ["Wallpapers", "Pick an offline wallpaper, choose a solid color or use your own image. Preview the edge dithering as you adjust it."],
@@ -132,7 +132,7 @@ export const groups = [
     items: [
       ["Startup and home", "Launch Micro when you sign in to Windows. Set a home page for Alt+Home or leave the address blank to open a new tab."],
       ["Default browser", "Open Windows Default apps from General settings to route web links from other apps to Micro."],
-      ["Keyboard shortcuts", "Reassign browser actions in Settings → Keyboard & Mouse. Navigate tabs in either direction with Ctrl+Tab and Ctrl+Shift+Tab."],
+      ["Keyboard shortcuts", "Reassign browser actions in Settings → Shortcuts. Navigate tabs in either direction with Ctrl+Tab and Ctrl+Shift+Tab."],
       ["Interface language", "Choose from 18 languages or match Windows. This changes the browser controls independently of website languages."],
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],

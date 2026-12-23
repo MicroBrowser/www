@@ -17,7 +17,7 @@ export const guides: Guide[] = [
       ["Get Micro", "Micro is a web browser for Windows. The public installer is still on the way. If you already have a test build, try the steps below."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
-      ["Choose your tools", "Open Settings and choose Features. Turn on Notes to write beside a page, Tasks to keep a to-do list or Time and Focus to set a timer. You can open these tools from the browser menu."],
+      ["Choose your tools", "Open Settings → Features to turn on Pets, Time and Focus, Notes or Tasks. Select Pets to choose a companion, or Time and Focus to set a timer and manage blocked sites."],
       ["Find a setting", "Click the gear to open Settings, or press Ctrl+,. Type a word like “zoom” in the search box. In these guides, Settings → Appearance means open Settings and then choose Appearance."]
     ]
   },
@@ -28,7 +28,7 @@ export const guides: Guide[] = [
     sections: [
       ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to collapse or expand the sidebar."],
       ["Choose a layout", "Open Settings → Appearance → Layout. Choose Left, Top or Right. With a sidebar on either side, swipe horizontally over it to switch spaces.", "Choose Hide completely or Show icons only to decide what happens when you collapse the sidebar. If the sidebar is hidden, hover over its edge to show it temporarily without moving the page. Click the edge handle or the button above the icons to keep it open."],
-      ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Keyboard & Mouse."],
+      ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Shortcuts."],
       ["Follow your reading", "In Settings → Appearance, turn on Show how far you’ve read. The active tab fills with grey as you scroll down the page."],
       ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. You can hide the player in Settings → Appearance."],
       ["Change the frame", "On Windows 11 22H2 or later, open Settings → Appearance → Glass. Frosted adds a stronger tint. Liquid shows more of the blurred windows behind your tabs and frame. Webpages stay opaque. For a solid frame, choose Off. If the blur is missing, check Windows Settings → Accessibility → Visual effects → Transparency effects."],
@@ -54,9 +54,9 @@ export const guides: Guide[] = [
     slug: "search", group: "Browsing", title: "Address bar and search",
     intro: "Search with your preferred engine or go straight to a particular website using a shortcut.",
     sections: [
-      ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Browsing to choose Google, Bing, Brave Search or Startpage instead."],
+      ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Search to choose Google, Bing, Brave Search or Startpage instead."],
       ["Try a site shortcut", "Type !yt piano lessons in the address bar and press Enter to search YouTube. Try !w lunar eclipse for Wikipedia or !gh tauri for GitHub."],
-      ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Browsing, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
+      ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Search, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
       ["Find text on a page", "Press Ctrl+F to search within the active page. In split view, click the intended pane first."]
     ]
   },
@@ -65,7 +65,7 @@ export const guides: Guide[] = [
     intro: "Check a link, keep a video in view or capture what’s on screen.",
     sections: [
       ["Preview a link", "Shift-click a link to open Peek. Choose Open as tab to keep reading, open it in split view to compare or press Esc to dismiss it."],
-      ["Float a video", "Press Ctrl+Shift+P while a supported video plays on the main page. To let the video follow you when you switch tabs, enable automatic floating video in General settings. The source tab stays awake."],
+      ["Float a video", "Press Ctrl+Shift+P while a supported video plays on the main page. To let the video follow you when you switch tabs, enable automatic floating video in Settings → Tabs. The source tab stays awake."],
       ["Control playback", "In the floating player, Space pauses or resumes and M toggles sound. The left and right arrows skip ten seconds on seekable videos. Use Back to tab to return. To mute an ordinary tab, click its speaker."],
       ["Edit site style", "On a website, press Ctrl+Shift+Y or right-click the tab strip and choose Edit site style. Enter CSS to preview it in the active tab. Turn off Live preview to compare with the original page. Save with Ctrl+S to apply your CSS across pages on this site, including after a restart. Cancel or press Esc to discard the draft."],
       ["Reset a site style", "Open Edit site style, choose Reset and confirm. Other websites, profiles and hidden or moved elements stay unchanged. Subdomains, different ports and HTTP and HTTPS sites have separate styles. Private styles last for the private session. Only use CSS you trust. Styles can load external resources. Put CSS directly in the editor because @import is unsupported."],
@@ -91,7 +91,7 @@ export const guides: Guide[] = [
     slug: "appearance", group: "Preferences", title: "Appearance and new tabs",
     intro: "Choose a theme, adjust the size of pages and decide what appears when you open a tab.",
     sections: [
-      ["Window colors", "Open Settings → Appearance to change the font and text size of Micro’s menus. Choose Light or Dark, or pick System to match Windows. You can give each space its own color and choose whether light websites also darken at night."],
+      ["Window colors", "Open Settings → Appearance → Theme. Choose Light, Dark or System to match Windows, then pick a browser palette. Font and text size are also in Appearance. You can give each space its own color and choose whether light websites also darken at night."],
       ["Page zoom", "If the words on a website are too small, hold Ctrl and press the plus key. Use the minus key to make them smaller. Press Ctrl+0 to go back to your usual size."],
       ["Clock and greeting", "Open Settings → New tab to customize the greeting and time. With the clock enabled, choose Modern or Classic and a 12-hour, 24-hour or system format. Turn Show date on or off."],
       ["Wallpaper", "Under New tab background, choose the built-in wallpaper, a solid color or a custom image. Pick a color or choose a local wallpaper, then open a new tab to preview it."],
@@ -116,7 +116,7 @@ export const guides: Guide[] = [
     slug: "pets", group: "Preferences", title: "Browser and desktop pets",
     intro: "In the Windows development build, choose a free offline companion or leave pets off. You can preview the catalog before enabling a pet.",
     sections: [
-      ["Choose a character", "Open Settings → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
+      ["Choose a character", "Open Settings → Features → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
       ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],
       ["Move or pause", "Turn on Animate companion to use Follow cursor. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
       ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click it to return to the browser. Turn off Enable browser companion to hide it completely."],
@@ -127,12 +127,12 @@ export const guides: Guide[] = [
     slug: "companion-search", group: "Preferences", title: "Companion search and voice",
     intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
     sections: [
-      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. With Auto selected, enter gh rust for GitHub or search YouTube for jazz. Choose Search to open results."],
-      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Browsing. Choosing a provider manually treats the entire field as search text."],
+      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Features → Pets. Click it or press Ctrl+Alt+P. With Auto selected, enter gh rust for GitHub or search YouTube for jazz. Choose Search to open results."],
+      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Choosing a provider manually treats the entire field as search text."],
       ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
       ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
-      ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
-      ["Change the keys", "Open Settings → Keyboard & Mouse and select a companion action to record a different key combination."]
+      ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Features → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],
+      ["Change the keys", "Open Settings → Shortcuts and select a companion action to record a different key combination."]
     ]
   },
   {
@@ -169,7 +169,7 @@ export const guides: Guide[] = [
     intro: "These are the Windows defaults. If you’ve reassigned a key, the binding shown in Settings takes precedence.",
     sections: [
       ["Default shortcuts", "Hold down the first key while you press the next one. For example, Ctrl+T means hold Ctrl, tap T and then release both keys. This opens a new tab."],
-      ["Reassign a shortcut", "Open Settings → Keyboard & Mouse. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
+      ["Reassign a shortcut", "Open Settings → Shortcuts. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
     ]
   },
 ];

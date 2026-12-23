@@ -25,7 +25,7 @@ export const posts: Post[] = [
       ],
       [
         "A casting call in Settings",
-        "In the Windows development build, open Settings → Pets. Search for fox to compare Rusty and Volt. Try Classic desktop to meet Dot and Mac, the floppy disk. Select a portrait, switch to Full body and try Walk. Use this pet confirms your choice.",
+        "In the Windows development build, open Settings → Features → Pets. Search for fox to compare Rusty and Volt. Try Classic desktop to meet Dot and Mac, the floppy disk. Select a portrait, switch to Full body and try Walk. Use this pet confirms your choice.",
         "Maple, Mochi, Orbit, Pip, Fern, Jelly, Wisp and Sunny round out the cast. Try Sleep on a few before you decide. Some of the best differences are in how little they move."
       ],
       [
@@ -49,7 +49,7 @@ export const posts: Post[] = [
       ],
       [
         "Find a quiet corner",
-        "Open Settings → Pets and turn on Desktop mode. Drag the pet slowly toward a clear edge and release it gently to place it. Repeat the gesture with a quick flick and watch how it travels toward the boundary.",
+        "Open Settings → Features → Pets and turn on Desktop mode. Drag the pet slowly toward a clear edge and release it gently to place it. Repeat the gesture with a quick flick and watch how it travels toward the boundary.",
         "Try Follow cursor as you move between tools. If you keep reaching for the same group of buttons, switch following off and drag the character away from them."
       ],
       [
@@ -73,7 +73,7 @@ export const posts: Post[] = [
       ],
       [
         "Try one change at a time",
-        "Start by switching off Follow cursor in Settings → Pets. Move your pointer along a few lines of text. If you still find your attention drifting, turn off Animate companion. Compare Original with Full body to choose the simpler silhouette.",
+        "Start by switching off Follow cursor in Settings → Features → Pets. Move your pointer along a few lines of text. If you still find your attention drifting, turn off Animate companion. Compare Original with Full body to choose the simpler silhouette.",
         "Try 24 px on a small display, then compare it with 30 or 36 px at your usual reading distance. You can keep a different body style for each pet."
       ],
       [
@@ -93,7 +93,7 @@ export const posts: Post[] = [
     "sections": [
       [
         "From code to a demonstration",
-        "Suppose you’re learning how a sorting algorithm works. You want an implementation first and a visual explanation second. Enable a pet and Click your pet to search under Settings → Pets. Click the pet or press Ctrl+Alt+P."
+        "Suppose you’re learning how a sorting algorithm works. You want an implementation first and a visual explanation second. Enable a pet and Click your pet to search under Settings → Features → Pets. Click the pet or press Ctrl+Alt+P."
       ],
       [
         "Try the automatic route",
@@ -149,7 +149,7 @@ export const posts: Post[] = [
       ],
       [
         "Start fresh",
-        "In Settings → Pets, clear the records for Save companion search history and Suggest frequent searches. Turn off both options to stop recording future queries in those lists. Private browsing skips these companion records.",
+        "In Settings → Features → Pets, clear the records for Save companion search history and Suggest frequent searches. Turn off both options to stop recording future queries in those lists. Private browsing skips these companion records.",
         "Pages you opened can still appear in normal browser history. Manage that history separately, and check the search provider’s account controls if you signed in on the destination site."
       ]
     ]
@@ -300,7 +300,7 @@ export const posts: Post[] = [
     date: "2026-12-22", category: "Workflows", image: "focus", guide: "tasks",
     sections: [
       ["Give the session a finish line", "You’re comparing three venues for a community screening. You’ve opened a dozen tabs, but the decision comes down to capacity, cost and accessibility. Press Ctrl+Shift+K and make a task called Shortlist two venues. Add a subtask for each question.", "If you’re waiting for a venue to answer, mark that task as blocked. Give the follow-up a date and time. The next time you open a tab, the due summary can remind you to check the reply."],
-      ["Make a short blocklist", "In Settings → Time and Focus, choose a session length and add the sites most likely to interrupt the comparison. The rule covers subdomains, so check whether a site also hosts a tool you need. Start a focus round and leave your venue pages open."],
+      ["Make a short blocklist", "In Settings → Features → Time and Focus, choose a session length and add the sites most likely to interrupt the comparison. The rule covers subdomains, so check whether a site also hosts a tool you need. Start a focus round and leave your venue pages open."],
       ["Use the break to decide", "When the timer ends, write down which question remains. If you still need another round, enable repeating breaks. Micro offers a longer break after every fourth round."],
       ["Check where the time went", "If you’ve enabled website time, press Ctrl+Shift+F and filter the report by site. A site you opened repeatedly for a few seconds might deserve a place on the next blocklist. Time is recorded locally while Micro is in front. You can change the retention period or turn tracking off."]
     ]
@@ -374,7 +374,7 @@ export const posts: Post[] = [
         "If several results share the same title, add a distinctive word from the URL. Try grid instead of the broader CSS."],
       ["Go straight to a site",
         "For a fresh search, type !gh tauri to look for projects on GitHub or !yt freestyle football to find a trick tutorial on YouTube. Typing just !yt opens YouTube itself.",
-        "To add a search you use often, open Settings → Browsing. Give the site a shortcut and replace the search words in its HTTPS results URL with {query}. Test it with a phrase you know should return a result."]
+        "To add a search you use often, open Settings → Search. Give the site a shortcut and replace the search words in its HTTPS results URL with {query}. Test it with a phrase you know should return a result."]
     ]
   },
   {
