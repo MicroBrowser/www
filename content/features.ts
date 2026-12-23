@@ -2,7 +2,7 @@ export const groups = [
   {
     id: "tabs", title: "Tabs, folders and spaces", guide: "tabs",
     items: [
-      ["Tab layouts", "Keep tabs across the top or in a resizable sidebar on either side. Hide it with Ctrl+Alt+S and move to that edge to reveal it."],
+      ["Tab layouts", "Choose Left, Top or Right in Settings → Appearance. Press Ctrl+Alt+S to hide the sidebar or keep just the icons. Press it again to expand."],
       ["Spaces", "Give work, hobbies and personal browsing separate tabs, pins and color palettes. Switch spaces without closing a project."],
       ["Tab folders", "Ctrl-click several tabs and choose Add tabs to group. Name, color, collapse or reopen a folder. Ungroup it to keep the pages open."],
       ["Pinned tabs", "Keep everyday sites above your other tabs. Show unread counts when a page includes a count in its title."],
