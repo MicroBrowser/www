@@ -27,7 +27,7 @@ export const guides: Guide[] = [
     intro: "A tab holds one web page. A group keeps related tabs in a folder. A space gives you a separate set of tabs for a project.",
     sections: [
       ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to hide or show the sidebar."],
-      ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a list on the left. With Auto-hide, moving your pointer to the left edge brings the list back."],
+      ["Choose a layout", "Open Settings → Tabs → Tab layout. Choose Horizontal for tabs across the top or Vertical for a list on the left. With Auto-hide, moving your pointer to the left edge brings the list back. Swipe left or right on the sidebar with a trackpad or touchscreen to switch spaces."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
       ["Switch projects", "Create a space from the space menu. Switch spaces to return to a different set of open pages. Bookmarks are shared across spaces.", "Deleting a space closes its tabs after confirmation. Bookmark any pages you want to keep before you delete it."]
@@ -98,7 +98,7 @@ export const guides: Guide[] = [
       ["Site colors", "Open Site controls in the address bar. Follow settings lets Micro use a site’s own dark theme first when automatic darkening is on. Choose Use site colors to leave the page alone or Always darken to force darkening. If images or text look wrong, switch back to Use site colors."],
       ["Site permissions", "Open site controls in the address bar to review cookies and set the camera, microphone, location or notifications to Ask, Allow or Block. In Notifications settings, silence requests without changing saved permissions."],
       ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of history and saved sessions. Close all private windows to end the session. Downloaded files remain on disk."],
-      ["Site icons", "Micro gets icons from WebView2. You can hide them under Settings → Tabs."]
+      ["Site icons", "In Settings → Tabs, set Favicons to Site icons, Letters or Off. Letters use the first character of each website’s hostname and skip www."]
     ]
   },
   {
