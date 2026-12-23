@@ -43,6 +43,7 @@ export const guides: Guide[] = [
     sections: [
       ["Preview a link", "Shift-click a link to peek at the destination. Keep it in a tab or move it into split view to read both pages together."],
       ["Pair two pages", "Open two tabs in the same space, such as a recipe and a shopping list.\nClick the first tab. Hold Ctrl and click the second one.\nRight-click either selected tab and choose Open in Split View. You should now see both pages in one window."],
+      ["Bring in an open tab", "When a webpage is paired with a new tab, look below the search bar for “Or bring in an open tab”. Choose a site icon to put that tab in the empty pane. The list shows pages in the same space and tab group with the same pin status. If there are no matches, you can still search or type an address."],
       ["Navigate one pane", "Click the page you want to use. The outline shows which side is selected. Back, Reload and the address bar now work on that side."],
       ["Change the arrangement", "Drag the line between the pages to change their size. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X to swap positions."],
       ["Leave split view", "Right-click a paired tab and choose Arrange Split View → Unsplit tabs. Both pages stay open. You can also press Ctrl+Shift+S."]
