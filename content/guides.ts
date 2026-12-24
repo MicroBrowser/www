@@ -31,6 +31,9 @@ export const guides: Guide[] = [
       ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Shortcuts."],
       ["Follow your reading", "The active tab fills with grey as you scroll. This is on by default for new profiles. Change Show how far you’ve read in Settings → Appearance."],
       ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. You can hide the player in Settings → Appearance."],
+      ["Use warmer colors", "In Settings → Appearance → Night light, choose On now or Scheduled. Set the warmth and local start and end times. A schedule from 21:00 to 07:00 ends the next morning. Choose Off to remove the tint."],
+      ["Get help", "Open the profile menu and choose Help. Replay the Micro tour, review shortcuts or copy basic diagnostics before reporting a problem. Diagnostics include the version, engine, layout, language and theme."],
+      ["Choose what happens when you quit", "Open Settings → General to start fresh or continue where you left off. Choose when Micro asks for confirmation, including Ctrl+Q, closing a window with multiple tabs, closing the last tab and closing a group."],
       ["Change the frame", "On Windows 11 22H2 or later, open Settings → Appearance → Glass. Frosted adds a stronger tint. Liquid shows more of the blurred windows behind your tabs and frame. Webpages stay opaque. For a solid frame, choose Off. If the blur is missing, check Windows Settings → Accessibility → Visual effects → Transparency effects."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
@@ -89,6 +92,7 @@ export const guides: Guide[] = [
       ["Saved positions", "Micro remembers your changes in this profile across reloads and restarts. Moves are offsets from the original layout. The same site and page path share changes even when query parameters or fragments change. A site redesign can affect which elements match. Private changes disappear when you end the private session."],
       ["Restore hidden or moved elements", "Press Ctrl+Shift+U to see your changes. Click an element or choose Restore in the list. If you hid an element after moving it, you can restore its visibility and position separately. Restore all resets this page. Press Esc to finish. Change either shortcut in Settings → Shortcuts."],
       ["Inspect an element", "Right-click text, a picture or a link on a website and choose Inspect to open the developer tools at that element. If a site shows its own menu, press Ctrl+Shift+I to open Web Inspector for the active page. You can reassign the shortcut in Settings → Shortcuts."],
+      ["Inspect a failed load", "Right-click the error page, choose Inspect and open Network. Retry the page to capture a new request."],
       ["Save or share a page", "Press Ctrl+Alt+E to save the visible part of the page as a JPEG in Downloads. Press Ctrl+Shift+C to copy the current address."]
     ]
   },
@@ -99,6 +103,7 @@ export const guides: Guide[] = [
       ["Save a page", "Press Ctrl+D to bookmark the active page. Press it again to remove the bookmark. You can also right-click a tab and choose Bookmark tab. Search by title or URL in the bookmarks manager."],
       ["Find saved pages", "Press Ctrl+Shift+O to open the bookmarks manager or Ctrl+H for browsing history. To bookmark all tabs together, press Ctrl+Shift+D."],
       ["Show favorites", "Press Ctrl+Shift+B to show or hide bookmarks. With top tabs, the bar sits below the address bar. With vertical tabs, expand the sidebar to see your saved pages. You can change each layout separately in Settings → Tabs. The new tab page has its own switch in Settings → New tab."],
+      ["Track a transfer", "During a download, hover over the progress ring beside the bookmark button to see received bytes. The ring shows a combined percentage when every active file has a known size. Click it to open Downloads."],
       ["Find a download", "Open the browser menu and choose Downloads, or press Ctrl+J.\nFind the file and choose Show in folder to see where Windows saved it.\nTo change where future files go, open Settings → General → Downloads and pick a folder or ask each time.", "Clearing the download list leaves the files on your computer."]
     ]
   },
