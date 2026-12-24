@@ -9,7 +9,7 @@ const rows = [
   ["Tab layout", ["Vertical or horizontal", "/docs/tabs"], ["Vertical or horizontal", chrome+"2391819"], ["Vertical tabs", edge+"vertical-tabs"], ["Vertical tabs", firefox+"use-sidebar-access-tools-and-vertical-tabs"], ["Vertical tabs","https://brave.com/blog/vertical-tabs/"]],
   ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Split view", chrome+"16971124"], ["Split screen", edge+"split-screen"], ["Split View", firefox+"split-view-firefox"], ["Split view","https://brave.com/whats-new/split-view-drag-and-drop/"]],
   ["Inactive tabs", ["Timed sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], ["Sleeping tabs", edge+"sleeping-tabs"], ["Unload tabs", firefox+"unload-tabs-reduce-memory-usage-firefox"], ["Unverified",""]],
-  ["Floating video", ["Auto or shortcut", "/docs/page-tools"], ["Google Meet¹", "https://support.google.com/meet/answer/13665919"], ["Media controls", edge+"media-control-center"], ["Picture-in-Picture", firefox+"turn-picture-picture-mode"], ["Unverified",""]],
+  ["Floating video", ["Auto or shortcut", "/docs/page-tools"], ["Google Meet", "https://support.google.com/meet/answer/13665919"], ["Media controls", edge+"media-control-center"], ["Picture-in-Picture", firefox+"turn-picture-picture-mode"], ["Unverified",""]],
 ] as const;
 
 // Recorded launches in order. Columns are navigation ms, peak MiB and mean CPU %.
@@ -51,8 +51,6 @@ export default function BenchmarksSection() {
           </tr>)}</tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-ink/70">Lower is better for these three measurements. Dashes mark missing results. Chrome and Firefox were unavailable, and Edge did not finish. Feature links open each browser’s documentation.</p>
-      <p className="mt-3 text-sm text-ink/65">¹ Google Meet is one documented example of picture-in-picture in Chrome.</p>
       <details id="method" className="my-6 border-y py-5 text-sm leading-relaxed [&_a]:underline">
         <summary className="cursor-pointer font-medium">Method, individual runs and vendor reports</summary>
         <div className="mt-4 max-w-3xl space-y-4 text-ink/75">

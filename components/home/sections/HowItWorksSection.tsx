@@ -12,7 +12,7 @@ export default function HowItWorksSection() {
   return (
     <section id="how-it-works" className="mx-auto mt-10 mb-20 max-w-[1240px] px-5 md:mt-14 md:mb-32">
       <HowItWorksScrollState />
-      <h2 id="features" className="h2-display text-center">Make room for what you’re doing.</h2>
+      <h2 className="h2-display text-center">Make room for what you’re doing.</h2>
       <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_2fr]">
         <ol className="sticky top-[17vh] hidden flex-col gap-6 self-start lg:flex">
           {steps.map(([slug,title,detail], i) => (
@@ -41,7 +41,6 @@ export default function HowItWorksSection() {
           ))}
         </div>
       </div>
-      <div className="mt-8 text-center"><Link className="inline-block rounded-full bg-ink px-6 py-3 text-base text-background" href="/features">Explore all features</Link></div>
     </section>
   );
 }
