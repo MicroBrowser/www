@@ -1,6 +1,6 @@
 const questions = [
   ["What is MicroBrowser?", "Micro is a free, open-source browser for Windows. It uses Microsoft Edge WebView2 to display websites. You can put tabs across the top or along either side and open two pages side by side."],
-  ["Can I download Micro today?", "The Windows installer is still in development. Open Download for Windows to check releases or get the source code and build instructions."],
+  ["Can I download Micro today?", "The Windows installer is still in development. Download for Windows opens the GitHub releases page. To build Micro yourself, follow the instructions in the repository."],
   ["Can I bring my bookmarks and history with me?", "Yes. Open Settings, then Backup & transfer, and choose Import. Select a browser profile or import bookmarks from an HTML file and history from a CSV file. You’ll need to sign in to websites again."],
   ["Can I keep work and personal accounts separate?", "Yes. Create a profile for each account to keep sign-ins, history and bookmarks separate. If you just want to set aside a project without signing out, use a Space to group its tabs and pins."],
   ["Does Micro block ads and trackers?", "Yes. Micro blocks requests to known ad and tracker domains by default. Ads served directly by the page can still appear, and you can make exceptions for individual sites."],

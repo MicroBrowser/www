@@ -16,7 +16,7 @@ export default function HeroSection() {
         A little browser for a lot of the web.
       </h1>
       <div className="relative mt-[26px] flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight min-[721px]:mt-8">
-        <DownloadButton showOptions className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-ink pl-5 text-background shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4" />
+        <DownloadButton className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-ink px-5 text-background shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4" />
         <a href="https://github.com/MicroBrowser/Micro" className="inline-flex min-h-12 px-5 max-w-full items-center justify-center gap-2.5 rounded-full border border-ink/25 bg-ink/10 max-[486px]:bg-background/50 backdrop-blur-sm transition-colors hover:bg-ink/20 focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
           <GithubIcon /> Star on GitHub <RepoStars />
         </a>
