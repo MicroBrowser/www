@@ -1,5 +1,21 @@
 [
   [
+    "Companion search",
+    "Ctrl+Alt+P"
+  ],
+  [
+    "Companion microphone",
+    "Ctrl+Shift+M"
+  ],
+  [
+    "Companion search history",
+    "Ctrl+Alt+H"
+  ],
+  [
+    "Companion listening controls",
+    "Ctrl+Alt+M"
+  ],
+  [
     "Capture visible page",
     "Ctrl+Alt+E"
   ],
@@ -100,6 +116,10 @@
     "Ctrl+9"
   ],
   [
+    "Search open tabs",
+    "Ctrl+Shift+A"
+  ],
+  [
     "Next tab",
     "Ctrl+Tab"
   ],
@@ -194,21 +214,5 @@
   [
     "Swap split panes",
     "Ctrl+Shift+X"
-  ],
-  [
-    "Companion search",
-    "Ctrl+Alt+P"
-  ],
-  [
-    "Companion microphone",
-    "Ctrl+Shift+M"
-  ],
-  [
-    "Companion search history",
-    "Ctrl+Alt+H"
-  ],
-  [
-    "Companion listening controls",
-    "Ctrl+Alt+M"
   ]
 ]

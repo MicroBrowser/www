@@ -4,12 +4,32 @@ import css from "./Changelog.module.css";
 
 const updates = [
   {
+    date: "2026-12-24",
+    title: "Find open tabs across spaces and organize notes in folders",
+    features: [
+      "Press Ctrl+Shift+A to search open tabs by title, address or space. Use Ctrl+1 through Ctrl+8 for the first eight tabs and Ctrl+9 for the last.",
+      "Create folders inside Notes, move a note between projects and filter by tag or status. Saved notes in encrypted backups include the folder structure.",
+      "Choose when to confirm a close in Settings → General. Don’t ask me again changes only the warning you confirm."
+    ],
+    more: [
+      "Reorder toolbar buttons, import a local font and schedule Night light in Appearance.",
+      "Set a daily focus target and adjust breaks. Reading counts unless you enable idle detection on Windows.",
+      "Try Smart top tabs, automatic Picture in Picture and optional clean-up in Settings → Tabs. Review downloads by file type or date."
+    ],
+    fixes: [
+      "Dropping one split tab onto its partner swaps both the tabs and their pages.",
+      "Cancel keeps your close warning enabled. A repeated window close request keeps a single dialog open."
+    ],
+    guide: "/docs/tabs",
+    label: "Find and organize tabs"
+  },
+  {
     "date": "2026-12-23",
     "title": "Pinned tabs, site colors and optional companions",
     "features": [
       "Scroll pinned tabs independently in horizontal and vertical layouts. Faded edges show when more pins are available.",
       "Choose how Micro handles dark mode for each website from Site controls.",
-      "Try 13 bundled pets in Settings → Features → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
+      "Try 13 bundled pets in Settings → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
       "Choose search providers, type a query or dictate locally. Review the text before sending it. Wake phrase listening is optional and session-only."
     ],
     "more": [

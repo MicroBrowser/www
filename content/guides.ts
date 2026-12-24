@@ -15,6 +15,7 @@ export const guides: Guide[] = [
     intro: "New to Micro? Start by opening a page, then learn how to keep two pages side by side or bring your bookmarks with you.",
     sections: [
       ["Get Micro", "Micro is a web browser for Windows. The public installer is still on the way. If you already have a test build, try the steps below."],
+      ["First launch", "Skip setup to start browsing immediately, or continue to choose a search engine and sites to pin. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
       ["Choose your tools", "Choose a companion in Settings → Pets. Under Features in the Settings sidebar, open Notes, Tasks or Time and Focus to configure each tool."],
@@ -28,12 +29,16 @@ export const guides: Guide[] = [
     sections: [
       ["Keep tools handy", "If you open the same site every morning, right-click its tab and choose Pin. Pinned tabs stay in place while you scroll through other tabs. When both kinds are open, pins can take up to 40% of the tab area. Scroll over the pins to see more. A faded edge shows where more pins are hidden. Press Ctrl+Alt+S to collapse or expand the sidebar."],
       ["Choose a layout", "Open Settings → Appearance → Layout. Choose Left, Top or Right. With a sidebar on either side, swipe horizontally over it to switch spaces.", "Choose Hide completely or Show icons only to decide what happens when you collapse the sidebar. If the sidebar is hidden, hover over its edge to show it temporarily without moving the page. Click the edge handle or the button above the icons to keep it open."],
-      ["Jump to a tab", "Hold Ctrl to see tab numbers. Ctrl+1 through Ctrl+8 select the first eight tabs in your space. Ctrl+9 takes you to the last tab. Change these shortcuts in Settings → Shortcuts."],
+      ["Jump to a tab", "Hold Ctrl to see the available shortcuts. Ctrl+1 through Ctrl+8 switch immediately to those positions in the current space. Ctrl+9 goes to the last tab, even with 40 tabs open. Ctrl+0 resets page zoom. Turn off the number hints in Settings → Appearance without changing the shortcuts."],
+      ["Find a tab in another space", "Press Ctrl+Shift+A and type part of the title, address or space name. Use the arrow keys and Enter to switch, or Esc to leave the search. For example, type “flights” to find a booking page without remembering its position. Search covers open tabs across spaces in this session."],
+      ["Select several tabs", "Ctrl-click individual tabs or Shift-click to extend a selection across visible tabs. With focus in the tab strip, press Ctrl+A to select all tabs in this space, including tabs in folded groups. Press Esc in the strip to return to the active tab."],
+      ["Choose how top tabs behave", "In Settings → Tabs, Standard keeps titles visible. Smart opens related tabs beside their source and folds eligible sleeping tabs to icons. Use the tab count beside the plus button to search the current space."],
+      ["Clean up old tabs", "Settings → Tabs → Clean up starts at Never. Choose a delay or set your own. Micro counts unused time in this session and protects pinned, grouped, split and playing tabs. To review before closing, leave automatic closing off and enable Suggest a clean-up for tabs unused for a day."],
       ["Follow your reading", "The active tab fills with grey as you scroll. This is on by default for new profiles. Change Show how far you’ve read in Settings → Appearance."],
-      ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. You can hide the player in Settings → Appearance."],
+      ["Control background media", "With vertical tabs, use the player at the foot of the sidebar to pause or resume a supported video or audio track. Select its title to go to the tab. Hide the player in Settings → Appearance. Automatic Picture in Picture starts on for supported video. In Settings → Tabs → Media you can turn it off or opt in to showing playback across profiles."],
       ["Use warmer colors", "In Settings → Appearance → Night light, choose On now or Scheduled. Set the warmth and local start and end times. A schedule from 21:00 to 07:00 ends the next morning. Choose Off to remove the tint."],
       ["Get help", "Open the profile menu and choose Help. Replay the Micro tour, review shortcuts or copy basic diagnostics before reporting a problem. Diagnostics include the version, engine, layout, language and theme."],
-      ["Choose what happens when you quit", "Open Settings → General to start fresh or continue where you left off. Choose when Micro asks for confirmation, including Ctrl+Q, closing a window with multiple tabs, closing the last tab and closing a group."],
+      ["Choose what happens when you quit", "Open Settings → General to start fresh or continue where you left off. Micro asks before closing a window with multiple tabs, the last tab in a profile or a group. The separate Ctrl+Q warning starts off.", "Confirming with Don’t ask me again clears only that warning. Cancel leaves it enabled. Turn it back on under Ask before closing. Private browsing does not offer to remember a choice."],
       ["Change the frame", "On Windows 11 22H2 or later, open Settings → Appearance → Glass. Frosted adds a stronger tint. Liquid shows more of the blurred windows behind your tabs and frame. Webpages stay opaque. For a solid frame, choose Off. If the blur is missing, check Windows Settings → Accessibility → Visual effects → Transparency effects."],
       ["Move and close tabs", "Drag a tab to reorder it. Press Ctrl+Tab to move forward or Ctrl+Shift+Tab to go back. Middle-click a tab to close it, or use Ctrl+W on the active tab."],
       ["Group related pages", "Hold Ctrl and click the tabs you want to put together.\nRight-click one of them and choose Add tabs to group.\nGive the group a name like “Trip ideas”. Click the folder to hide or show its pages without closing them.", "Use the three dots beside a folder to rename it, change its color or ungroup its tabs. Ungrouping leaves your pages open."],
@@ -63,7 +68,7 @@ export const guides: Guide[] = [
       ["Find the Add button", "Add is available on new tabs and pages while there is only one pane. Check Settings → Appearance → Show the Add button for split view if it’s missing. Notes and Tasks appear when enabled in Settings."],
       ["Bring in an open tab", "In Settings → New tab → Content, turn on “Show open tabs in split view”. It’s off by default. When a webpage is paired with a new tab, choose a row under “Or bring in an open tab” below the search bar. The list shows pages in the same space and tab group with the same pin status. If there are no matches, you can still search or type an address."],
       ["Navigate one pane", "Click the page you want to use. The outline shows which side is selected. Back, Reload and the address bar now work on that side."],
-      ["Change the arrangement", "Drag the divider or focus it and press an arrow key to resize. Double-click it or press Enter to return to an even split. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X to swap positions."],
+      ["Change the arrangement", "Drag the divider or focus it and press an arrow key to resize. Double-click it or press Enter to return to an even split. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X or drag one member of the split onto its partner to swap the tabs and their pages."],
       ["Leave split view", "Right-click a paired tab and choose Arrange Split View → Unsplit tabs. Both pages stay open. You can also press Ctrl+Shift+S."]
     ]
   },
@@ -72,6 +77,7 @@ export const guides: Guide[] = [
     intro: "Search with your preferred engine or go straight to a particular website using a shortcut.",
     sections: [
       ["Choose a search engine", "Click the address bar and type a question or website address. Press Enter to go there. To search from any page, press Ctrl+L. If a matching tab appears, click it to go back to that page.", "Micro uses DuckDuckGo by default. Open Settings → Search to choose Google, Bing, Brave Search or Startpage instead."],
+      ["Complete a search or address", "Press Tab to accept a completion from open tabs, bookmarks or history. Turn off Autocomplete searches and addresses in Settings → Search if you prefer to type the whole address."],
       ["Try a site shortcut", "Type !yt piano lessons in the address bar and press Enter to search YouTube. Try !w lunar eclipse for Wikipedia or !gh tauri for GitHub."],
       ["Add your own site", "To add a shortcut for a site you search often, search that site for a unique word like yellowbird. Copy the results page address. In Settings → Search, enter a name and a short keyword. Paste the address and replace yellowbird with {query}. Save the shortcut, then try it from the address bar."],
       ["Find text on a page", "Press Ctrl+F to search within the active page. In split view, click the intended pane first."]
@@ -102,8 +108,9 @@ export const guides: Guide[] = [
     sections: [
       ["Save a page", "Press Ctrl+D to bookmark the active page. Press it again to remove the bookmark. You can also right-click a tab and choose Bookmark tab. Search by title or URL in the bookmarks manager."],
       ["Find saved pages", "Press Ctrl+Shift+O to open the bookmarks manager or Ctrl+H for browsing history. To bookmark all tabs together, press Ctrl+Shift+D."],
-      ["Show favorites", "Press Ctrl+Shift+B to show or hide bookmarks. With top tabs, the bar sits below the address bar. With vertical tabs, expand the sidebar to see your saved pages. You can change each layout separately in Settings → Tabs. The new tab page has its own switch in Settings → New tab."],
+      ["Show bookmarks", "Press Ctrl+Shift+B to show or hide bookmarks. Top tabs put them below the address bar. An expanded sidebar puts them below pinned tabs. Set each layout separately in Settings → Appearance. Bookmarks on new tabs have their own switch in Settings → New tab."],
       ["Track a transfer", "During a download, hover over the progress ring beside the bookmark button to see received bytes. The ring shows a combined percentage when every active file has a known size. Click it to open Downloads."],
+      ["Filter downloads", "Press Ctrl+Shift+J for recent downloads. Use the filter to narrow the list by file type or date. Hover over a download to copy its source link."],
       ["Find a download", "Open the browser menu and choose Downloads, or press Ctrl+J.\nFind the file and choose Show in folder to see where Windows saved it.\nTo change where future files go, open Settings → General → Downloads and pick a folder or ask each time.", "Clearing the download list leaves the files on your computer."]
     ]
   },
@@ -113,7 +120,9 @@ export const guides: Guide[] = [
     intro: "Choose a theme, adjust the size of pages and decide what appears when you open a tab.",
     sections: [
       ["Window colors", "Open Settings → Appearance → Theme. Choose Light, Dark or System to match Windows, then pick a browser palette. Font and text size are also in Appearance. You can give each space its own color and choose whether light websites also darken at night."],
-      ["Page zoom", "If the words on a website are too small, hold Ctrl and press the plus key. Use the minus key to make them smaller. Press Ctrl+0 to go back to your usual size."],
+      ["Page zoom", "Press Ctrl++ or Ctrl+- to resize a page. With top tabs, open the zoom indicator beside the address bar. With a sidebar, move to the top of the page to reveal the controls. Choose Reset or press Ctrl+0 to return to your default zoom."],
+      ["Import a font", "Open Settings → Appearance → Browser font. Choose Import font at the bottom, select a local file and check the preview. Choose Use font or replace the saved font. Remove font clears the imported copy."],
+      ["Arrange toolbar buttons", "In Settings → Appearance, find Toolbar buttons. Drag visible buttons left or right in the preview. Select a button to show or hide it. Look beside the address bar with top tabs or at the foot of a sidebar. Restore defaults puts the buttons back."],
       ["Clock and greeting", "Open Settings → New tab to customize the greeting and time. With the clock enabled, choose Modern or Classic and a 12-hour, 24-hour or system format. Turn Show date on or off."],
       ["Wallpaper", "Under New tab background, choose the built-in wallpaper, a solid color or a custom image. Pick a color or choose a local wallpaper, then open a new tab to preview it."],
       ["Start over", "Use the reset option in Settings → General to restore preferences while keeping your bookmarks and wallpaper image."]
@@ -148,7 +157,7 @@ export const guides: Guide[] = [
     slug: "companion-search", group: "Preferences", title: "Companion search and voice",
     intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
     sections: [
-      ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. Slide through the provider row or type yt jazz for YouTube or gh rust for GitHub. The matching provider lights up. Press Enter or the arrow to open results in a new tab. The bubble confirms where the search went."],
+      ["Start with typing", "Enable a companion and Click your pet to search in Settings → Pets. Click the pet or press Ctrl+Alt+P. Type y to narrow the providers, then choose YouTube or finish typing yt and press Space. Type your query and press Enter to open the results. You can also pick a provider from the row before typing."],
       ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. Filter by name or shortcut to select or clear just the matching sites. If no site is available, enable at least one here and check its shortcut in Settings → Search. Select a different provider to replace a typed shortcut. Select it again to return to automatic search."],
       ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
       ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
@@ -189,7 +198,7 @@ export const guides: Guide[] = [
     slug: "shortcuts", group: "Reference", title: "Keyboard shortcuts",
     intro: "These are the Windows defaults. If you’ve reassigned a key, the binding shown in Settings takes precedence.",
     sections: [
-      ["Default shortcuts", "Hold down the first key while you press the next one. For example, Ctrl+T means hold Ctrl, tap T and then release both keys. This opens a new tab."],
+      ["Default shortcuts", "Hold Ctrl and tap T to open a new tab. To switch, press Ctrl+1 through Ctrl+8 or Ctrl+9 for the last tab. Press Ctrl+Shift+A to search across spaces. These are the default bindings. Your saved keys appear in Settings → Shortcuts."],
       ["Reassign a shortcut", "Open Settings → Shortcuts. Select the binding for an action and press the new combination. Use Ctrl or Alt with a letter, number, comma, Tab or left or right arrow. If another action already uses the combination, choose a different one. Press Escape to cancel.", "Select Restore default shortcuts to reset all bindings."]
     ]
   },

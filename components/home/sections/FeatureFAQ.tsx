@@ -1,10 +1,12 @@
 const questions = [
   ["What’s the difference between a folder, a space and a profile?", "A folder groups tabs in one space. A space gives a project its own sidebar and pins while sharing bookmarks and sign-ins. Use a separate profile when you need different accounts, history or tasks."],
-  ["Can I import my current browser?", "Yes. In Settings → General, open Import or restore. Choose a detected browser profile or import bookmarks from HTML and history from CSV. Passwords and sign-ins stay in your old browser."],
+  ["How do I find one page among dozens of tabs?", "Press Ctrl+Shift+A and type part of the title, website address or space name. Use the arrows and Enter to open a match. Ctrl+1 through Ctrl+8 jump to the first eight tabs. Ctrl+9 always takes you to the last one."],
+  ["Where are my notes stored?", "Micro saves Markdown on this device. Organize notes in nested folders and filter by status or tag. To move the organization with the notes, include Saved notes in a password-protected Micro backup."],
+  ["Can I import my current browser?", "Yes. Open Settings → Backup & transfer → Import. Choose a detected browser profile or import bookmarks from HTML and history from CSV. Passwords and sign-ins stay in your old browser."],
   ["Will sleeping a tab interrupt music or a form?", "Automatic tab sleep skips playing media, edited forms and both visible split panes. For a dashboard you need running in the background, use Ctrl+Alt+K to keep the site awake."],
   ["Does Micro block every ad?", "Micro blocks requests to known advertising domains. Ads delivered directly by the site may still appear. You can control trackers and cookie banners separately in Privacy settings."],
-  ["Can I move my setup to another PC?", "Choose Encrypted backup in General settings. Select the profiles and data you want, including saved notes. Use your backup password to restore the file. Copy downloads separately. You’ll need to sign in to websites again."],
-  ["Can I use a pet without turning on the microphone?", "Yes. In the Windows development build, open Settings → Features → Pets and choose a companion. All 13 characters and their reactions work offline. Leave listening off and type your searches, or turn off companion search entirely. Opening web results requires a connection."],
+  ["Can I move my setup to another PC?", "Choose Settings → Backup & transfer → Export → Encrypted backup. Select the profiles and data you want, including saved notes. Use your backup password to restore the file. Copy downloads separately. You’ll need to sign in to websites again."],
+  ["Can I use a pet without turning on the microphone?", "Yes. In the Windows development build, open Settings → Pets and choose a companion. All 13 characters and their reactions work offline. Leave listening off and type your searches, or turn off companion search entirely. Opening web results requires a connection."],
   ["Which platforms does Micro support?", "Micro is being developed for Windows using WebView2. The public installer is still in preparation."],
 ];
 

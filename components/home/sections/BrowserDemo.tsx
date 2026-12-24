@@ -83,7 +83,7 @@ export function SpaceDemo({ index }: { index: number }) {
   </div>;
 }
 
-const urls = ["microbrowser.vercel.app", "ycombinator.com", "culturedcode.com", "cs50.harvard.edu", "nps.gov/yose"];
+const urls = ["microbrowser.app", "ycombinator.com", "culturedcode.com", "cs50.harvard.edu", "nps.gov/yose"];
 
 function SearchDemo({ tabs, close, visit }: { tabs: Tab[]; close: () => void; visit: (id: number) => void }) {
   const [query, setQuery] = useState("");

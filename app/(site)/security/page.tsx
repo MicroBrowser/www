@@ -55,6 +55,7 @@ export default function Security() {
             <h3>Private sessions</h3>
             <p>Press Ctrl+Shift+N to open a private session. Pages you visit there stay out of saved sessions and history. Files you download remain on disk.</p>
             <h3>Moving to a new PC</h3>
+            <p>Micro saves notes as Markdown on this device. Each profile has a separate local file for folders, tags and statuses. Micro does not upload or sync notes. <Link href="/docs/notes">Learn how Notes works</Link>.</p>
             <p>Choose the profiles and data you want to include in an encrypted .micro backup. Keep the password separate from the file. <Link href="/docs/backup">Read the backup guide</Link>.</p>
           </section>
           <section id="faq" className={layout.entry}>

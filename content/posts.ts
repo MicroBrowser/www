@@ -11,6 +11,17 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "find-one-page-in-forty-tabs", title: "Finding one page among forty tabs",
+    description: "Use a position when you know it, a title when you remember it and a space when you need the whole project.",
+    date: "2026-12-24", category: "Guides", image: "tabs", guide: "tabs",
+    sections: [
+      ["Start with what you remember", "You opened a train timetable yesterday. Today you have forty tabs and the page is somewhere in the middle. Press Ctrl+Shift+A and type the station name. Micro matches open page titles, addresses and space names. Use the arrow keys and Enter to open the match."],
+      ["Keep the shortcuts predictable", "Ctrl+1 through Ctrl+8 take you straight to the first eight tabs in the current space. Ctrl+9 goes to the last one. With forty tabs open that means tab forty. Ctrl+0 still resets page zoom."],
+      ["Give a project a home", "Ctrl-click the train timetable, hotel and map. Right-click your selection and choose Add tabs to group. Call it Weekend. Fold the group while you work. The pages are still searchable."],
+      ["Close only what you mean to", "When focus is in the tab strip, Ctrl+A selects the whole space. A folded group can contain tabs you cannot see. Press Esc to return to one tab before closing anything. To remove a folder and leave its pages open, choose Ungroup tabs."]
+    ]
+  },
+  {
     "slug": "meet-the-pets",
     "title": "Meet the 13 companions in MicroBrowser",
     "description": "Try a fox, a pixel frog or a miniature CRT monitor. Each has its own way of saying hello.",
@@ -280,7 +291,7 @@ export const posts: Post[] = [
       ["Start with the source", "Suppose you’re writing about a proposed bus route. You have a city map, a draft timetable and a public meeting agenda open. By tomorrow, you’ll want to know which document promised a bus every fifteen minutes.", "On the timetable page, choose New note from page. Micro adds its title and URL. Write down the proposed frequency, the hours it applies to and the date printed on the document. Now you have a claim you can check."],
       ["Read on the right, write on the left", "Press Ctrl+Shift+E to open Notes beside the page. Type / to see formatting options. Give the morning and evening schedules their own headings so exceptions are easy to spot.", "When the map needs more room, switch to Floating preview. Drag the note away from the route and resize it. It stays with you when you switch to the agenda. Full view gives you room to draft without leaving the page."],
       ["Connect the documents", "Start a new note with Ctrl+Alt+N for the meeting. Type [[ and select the timetable note by title. Add the question you want to ask about weekend service. Now the meeting note points back to the evidence."],
-      ["Keep a copy", "Choose Show Notes folder to find the Markdown files for this profile. To move them to another PC, select Saved notes when you export an encrypted backup. If you accidentally delete a note, check Recently Deleted within 30 days."]
+      ["Keep a copy", "Choose Show local files to find the Markdown files for this profile. To move them to another PC, select Saved notes when you export an encrypted backup. If you accidentally delete a note, check Recently Deleted within 30 days."]
     ]
   },
   {

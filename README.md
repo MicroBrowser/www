@@ -1,6 +1,6 @@
 # MicroBrowser
 
-The Next.js website for [MicroBrowser](https://microbrowser.vercel.app), a desktop browser for Windows.
+The Next.js website for [MicroBrowser](https://microbrowser.app), a desktop browser for Windows.
 
 ## Brand and design
 
@@ -24,4 +24,4 @@ Edit the public guides in content/guides.ts and content/workspace-guides.ts. The
 
 ## Publishing posts
 
-Add the newest post first in content/posts.ts. Use a unique URL slug, the publication date in YYYY-MM-DD format, an existing preview and a related guide slug. The build generates the index, article pages, RSS feed and sitemap. Set SITE_URL at build time if the canonical domain changes from https://microbrowser.vercel.app.
+Add the newest post first in content/posts.ts. Use a unique URL slug, the publication date in YYYY-MM-DD format, an existing preview and a related guide slug. The build generates the index, article pages, RSS feed and sitemap. Set SITE_URL at build time if the canonical domain changes from https://microbrowser.app.

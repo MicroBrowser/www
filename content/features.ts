@@ -6,21 +6,24 @@ export const groups = [
       ["Spaces", "Give work, hobbies and personal browsing separate tabs, pins and color palettes. Switch spaces without closing a project."],
       ["Tab folders", "Ctrl-click several tabs and choose Add tabs to group. Name, color, collapse or reopen a folder. Ungroup it to keep the pages open."],
       ["Pinned tabs", "Keep everyday sites above your other tabs. Show unread counts when a page includes a count in its title."],
-      ["Tab management", "Drag to reorder, duplicate or reload a tab, select multiple tabs for bulk actions, middle-click to close and press Ctrl+Shift+T to reopen a closed tab."],
+      ["Find an open tab", "Press Ctrl+Shift+A to find a title, address or space. Use the arrows and Enter to open a match, even in another space."],
+      ["Tab selection", "Ctrl-click to pick individual tabs, Shift-click a range or press Ctrl+A with the tab strip focused to select the whole space. Ctrl+Shift+T reopens a closed tab."],
+      ["Smart top tabs", "Open related tabs beside their source, fold sleeping pages to icons and use the tab count to find an open page. Turn on Smart in Settings → Tabs."],
+      ["Tab clean-up", "Review tabs you haven’t used for a day or set an automatic closing interval. Both options start off. Sleeping a tab leaves it open."],
       ["Session restore", "Reopen your previous session at startup. Restored pages can load as you return to them."],
     ],
   },
   {
     id: "pages", title: "Split view and page tools", guide: "split-view",
     items: [
-      ["Split view", "Pair the current tab with a previous tab in the same group and pin state with Ctrl+Shift+S, or drag a tab into a split. Stack pages, resize them, swap sides with Ctrl+Shift+X or move the pair together."],
+      ["Split view", "Pair the current tab with a previous tab in the same group and pin state with Ctrl+Shift+S, or drag a tab into a split. Stack pages, resize them, swap sides by dropping one partner onto the other or pressing Ctrl+Shift+X or move the pair together."],
       ["Hide or move elements", "Press Ctrl+Shift+H to hide distractions or drag an element into place. Micro remembers your changes on that page. Press Ctrl+Shift+U to restore them."],
       ["Site customizations", "Find a website in Settings to restore a single change, edit its CSS or reset every page on the site."],
       ["Site styles", "Press Ctrl+Shift+Y to preview your own CSS and save it for the site in this profile."],
       ["Peek", "Shift-click a link to preview it. Open the preview as a tab or in split view, or press Esc to close it."],
       ["Floating video", "Press Ctrl+Shift+P on a supported video or let it float when you switch tabs. Play, pause, mute, seek and return to the original tab."],
       ["Tab audio", "Click the speaker to mute one tab or mute several selected tabs together."],
-      ["Find and zoom", "Find text with Ctrl+F. Change the page zoom, reset it with Ctrl+0 or set a default for new pages."],
+      ["Find and zoom", "Find text with Ctrl+F. Use the zoom controls in the top bar or hover at the top of a sidebar layout. Change the page zoom, reset it with Ctrl+0 or set a default for new pages."],
       ["Capture and share", "Save the visible page as a JPEG with Ctrl+Alt+E or copy its link with Ctrl+Shift+C."],
       ["Developer tools", "Right-click a page element or link and choose Inspect, or press Ctrl+Shift+I to open Web Inspector. Reload without cache with Ctrl+Shift+R."],
     ],
@@ -28,6 +31,7 @@ export const groups = [
   {
     id: "search", title: "Search and navigation", guide: "search",
     items: [
+      ["Autocomplete", "Use Tab to complete a suggestion from open tabs, bookmarks or history. Control this in Settings → Search."],
       ["Address overlay", "Press Ctrl+L over a page to find an open tab, bookmark or history entry. Use Tab to complete a suggestion."],
       ["Search engines", "Choose DuckDuckGo, Google, Bing, Brave Search or Startpage, or add a custom HTTPS search provider."],
       ["Site search", "Start a query with !yt, !gh or !w to search YouTube, GitHub or Wikipedia. Add your own keywords and search URLs."],
@@ -41,7 +45,7 @@ export const groups = [
       ["Planning", "Switch between lists and boards, search tasks, mark blocked work, set due dates and optional times, and check what’s due on a new tab."],
       ["Task views", "Check the Inbox for unfiled tasks, Today for overdue work and Upcoming for future deadlines. Review completed work separately."],
       ["Task cleanup", "Complete tasks, review discarded items in Trash and confirm before emptying it."],
-      ["Focus sessions", "Set a session length, choose repeating breaks and take a longer break after four rounds. Follow your daily goal on the new tab page."],
+      ["Focus sessions", "Choose a daily target, set short and long breaks and follow the countdown across tabs. Reading time counts by default. On Windows you can pause credit after five minutes of inactivity."],
       ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Time and Focus."],
       ["Website time", "Press Ctrl+Shift+F to review time and visits by site. Choose a time range, filter sites and set how long records stay on this device."],
       ["Optional tools", "Turn off Pets, Notes, Tasks or Time and Focus on their own Settings pages without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
@@ -77,9 +81,10 @@ export const groups = [
   {
     id: "notes", title: "Markdown notes", guide: "notes",
     items: [
-      ["Write beside a page", "Open Notes with Ctrl+Shift+E or start a note with Ctrl+Alt+N. Dock the editor on the left, switch to full view or move and resize a floating panel across tabs."],
+      ["Write beside a page", "Open Notes with Ctrl+Shift+E or start a note with Ctrl+Alt+N. Dock the editor on either side, switch to full view or move and resize a floating panel across tabs."],
       ["Save a source", "Choose New note from page to capture its title and URL. Type / to format text or [[ to link another note by title."],
-      ["Local files", "Show Notes folder opens the profile’s Markdown files. Recently Deleted keeps notes for 30 days. Private windows cannot open Notes."],
+      ["Folders, tags and status", "Open one folder at a time, move notes between projects and filter by tags or status. Use Back to go up a level."],
+      ["Local files", "Show local files opens the profile’s Markdown files. Notes and their organization stay on your device. Recently Deleted keeps notes for 30 days."],
     ],
   },
   {
@@ -87,7 +92,7 @@ export const groups = [
     items: [
       ["Shared bookmarks", "Save one page with Ctrl+D or all tabs with Ctrl+Shift+D. Search your bookmarks across spaces, undo a bookmark action and show favorites on the bookmarks bar or new tabs."],
       ["History", "Search your recent pages with Ctrl+H. Micro keeps up to 250 unique addresses with visit counts and last visit times."],
-      ["Downloads", "Check recent downloads with Ctrl+Shift+J or search the full list with Ctrl+J. Pick a folder or ask each time, reveal a file in its folder and clear the list without deleting files."],
+      ["Downloads", "Filter recent downloads by file type or date with Ctrl+Shift+J or search the full list with Ctrl+J. Pick a folder or ask each time, reveal a file in its folder and clear the list without deleting files."],
     ],
   },
   {
@@ -97,7 +102,7 @@ export const groups = [
       ["Profile controls", "Customize a profile’s avatar and name. To remove an added profile, switch away first and confirm its name. Downloaded files stay on disk."],
       ["Browser import", "Bring bookmarks and recent history from Chrome, Chromium, Edge, Brave, Firefox, LibreWolf, Opera, Opera GX, Vivaldi or Zen. Choose the source profile and which data to import."],
       ["File import and export", "Move bookmarks with HTML and history with CSV. Import skips duplicate links and flattens bookmark folders."],
-      ["Micro backup", "Export one or all profiles as a password-protected .micro file. Restore selected profiles as new ones, including tabs, groups, tasks, wallpaper and preferences. Include saved Markdown notes and pins by selecting Saved notes."],
+      ["Micro backup", "Export one or all profiles as a password-protected .micro file. Restore selected profiles as new ones, including tabs, groups, tasks, wallpaper and preferences. Include saved Markdown notes, pins, folders, tags and statuses by selecting Saved notes."],
     ],
   },
   {
@@ -121,13 +126,15 @@ export const groups = [
     items: [
       ["Themes and palettes", "Choose Light, Dark or System in Settings → Appearance → Theme. Give each space its own window colors and adjust the texture around the edges."],
       ["Dark websites", "Choose whether Micro darkens light websites when the browser is in dark mode."],
-      ["Typography", "Adjust the interface font and text size independently of page zoom."],
+      ["Typography", "Choose a browser font or preview and import one from your device. Adjust interface text separately from page zoom."],
+      ["Toolbar buttons", "Reorder bookmarks, history, downloads, find and settings by dragging the preview. Hide the controls you rarely use."],
+      ["Night light", "Choose a warmer tint now or schedule it for local evenings, even across midnight."],
       ["Wallpapers", "Pick an offline wallpaper, choose a solid color or use your own image. Preview the edge dithering as you adjust it."],
       ["New tab", "Choose whether to focus the address bar, display today’s blocked requests and show a greeting, wordmark, date, favorites and clock. Pick Modern or Classic and a 12-hour, 24-hour or system time format."],
       ["Sidebar and icons", "Choose a left or right sidebar, adjust its width and switch between site icons and letters. Swipe horizontally over the sidebar to switch spaces."],
       ["Glass", "Choose Frosted or Liquid on Windows to see a blurred desktop through the frame, or keep it solid."],
-      ["Tab indicators", "Follow your reading progress on the active tab. Hold Ctrl to see which number takes you to each tab."],
-      ["Background playback", "Pause or resume supported media from the sidebar, or click the title to jump to its tab."],
+      ["Tab indicators", "See your reading progress and hold Ctrl for shortcut hints. Ctrl+1 through Ctrl+8 select the first eight tabs. Ctrl+9 selects the last."],
+      ["Background playback", "Pause or resume supported media from the sidebar, or click the title to jump to its tab. Sharing playback across profiles is optional."],
     ],
   },
   {
@@ -139,7 +146,8 @@ export const groups = [
       ["Interface language", "Choose from 18 languages or match Windows. This changes the browser controls independently of website languages."],
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
-      ["About Micro", "Check the app version, WebView2 engine information and license from Settings → About."],
+      ["Close warnings", "Choose separate warnings for a group, your last tab, a window with several tabs and quitting by keyboard."],
+      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Signed updates require a configured release build."],
     ],
   },
 ];

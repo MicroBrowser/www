@@ -1,7 +1,7 @@
 import { postImage } from "./post-image";
 import type { Metadata } from "next";
 
-export const site = new URL(process.env.SITE_URL || "https://microbrowser.vercel.app");
+export const site = new URL(process.env.SITE_URL || "https://microbrowser.app");
 export const absolute = (path: string) => new URL(path, site).href;
 
 export function pageMetadata(path: string, title: string, description: string, article?: { image: string; date: string; category: string }): Metadata {
