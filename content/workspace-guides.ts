@@ -15,21 +15,21 @@ export const setupGuides: Guide[] = [
     slug: "import", group: "Getting started", title: "Import bookmarks and history",
     intro: "Bring saved pages and recent visits from another Windows browser into the right Micro profile.",
     sections: [
-      ["Choose the destination", "Switch to the Micro profile where you want the saved pages to appear. Close your old browser. In Micro, open Settings → Import & export → Import."],
+      ["Choose the destination", "Switch to the Micro profile where you want the saved pages to appear. Close your old browser. In Micro, open Settings → Backup & transfer → Import."],
       ["Pick a browser", "Choose Brave, Chrome, Chromium, Edge, Firefox, LibreWolf, Opera, Opera GX, Vivaldi or Zen when detected. Select the source profile, check Bookmarks or History, then choose Import.", "Passwords, cookies and sign-ins stay in the previous browser. Sign in again on the websites you use."],
       ["Use HTML or CSV", "If the browser is missing, export its bookmarks as HTML or its history as CSV. Select HTML or CSV in Micro and choose the file. History accepts Micro’s own export or a log with date,title,url columns and ISO dates."],
       ["Check the results", "Press Ctrl+Shift+O for bookmarks and Ctrl+H for history. Micro flattens imported bookmark folders and skips duplicate or unsupported links. Existing history stays in place. Recent imports fill the remaining slots up to 250 unique addresses."],
-      ["Export a readable copy", "Choose Settings → Import & export → Export → Unencrypted files to save bookmarks as HTML or history as CSV. Anyone with those files can read them. For a move between Micro installations, choose Encrypted backup instead."]
+      ["Export a readable copy", "Choose Settings → Backup & transfer → Export → Unencrypted files to save bookmarks as HTML or history as CSV. Anyone with those files can read them. For a move between Micro installations, choose Encrypted backup instead."]
     ]
   },
   {
     slug: "backup", group: "Getting started", title: "Back up and restore Micro",
     intro: "Move one profile or several to another Windows PC with a password-protected .micro file.",
     sections: [
-      ["Choose what to back up", "Save any notes you’re still writing.\nOpen Settings → Import & export → Export → Encrypted backup. Choose one profile or all of them.\nUnder What to back up, leave all seven boxes checked to include everything available. To take just your notes, select only Saved notes.", "Profile names are always included. Leaving history out also removes the list of pages you could go back or forward to in each tab. The files must fit within 64 MB before encryption."],
+      ["Choose what to back up", "Save any notes you’re still writing.\nOpen Settings → Backup & transfer → Export → Encrypted backup. Choose one profile or all of them.\nUnder What to back up, leave all seven boxes checked to include everything available. To take just your notes, select only Saved notes.", "Profile names are always included. Leaving history out also removes the list of pages you could go back or forward to in each tab. The files must fit within 64 MB before encryption."],
       ["Save the file", "Choose a password of at least 12 characters and export the .micro file. Store the password separately. Micro cannot recover a lost backup password."],
-      ["Restore on another PC", "On the new PC, open Settings → Import & export → Import.\nChoose Micro and select the .micro file you saved.\nEnter your backup password and click Unlock.\nChoose the profiles to bring over and click Restore. Micro creates new profiles and adds a number to any duplicate names."],
-      ["What stays behind", "Sign-ins, cookies, site storage, private tabs and downloaded files stay on the original PC. Hidden elements, moved elements and custom site CSS also stay on that PC. Unsaved drafts and recently deleted notes are excluded. Restore any deleted notes you need before exporting."]
+      ["Restore on another PC", "On the new PC, open Settings → Backup & transfer → Import.\nChoose Micro and select the .micro file you saved.\nEnter your backup password and click Unlock.\nChoose the profiles to bring over and click Restore. Micro creates new profiles and adds a number to any duplicate names."],
+      ["What stays behind", "Sign-ins, cookies, site storage, private tabs and downloaded files stay on the original PC. To move hidden elements, moved elements and custom CSS, select Site customizations in the encrypted backup and approve trusted websites individually after unlocking. This option is off by default. Unsaved drafts and recently deleted notes are excluded. Restore any deleted notes you need before exporting."]
     ]
   }
 ];
