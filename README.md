@@ -1,27 +1,30 @@
-# MicroBrowser
+<div align="center">
+  <img src="./public/micro-logo.png" width="96" alt="" />
+  <h1>Micro Browser Website</h1>
+  <a href="https://microbrowser.app">microbrowser.app</a> ·
+  <a href="https://microbrowser.app/features">Features</a> ·
+  <a href="https://microbrowser.app/docs">Docs</a> ·
+  <a href="https://microbrowser.app/blog">Blog</a> ·
+  <a href="https://microbrowser.app/release-notes">What's new</a>
+</div>
 
-The Next.js website for [MicroBrowser](https://microbrowser.app), a desktop browser for Windows.
+This repository powers the website for [Micro](https://github.com/MicroBrowser/Micro), a desktop browser for Windows. It includes the homepage, interactive feature demos, user guides, release notes and blog.
 
-## Brand and design
+The site uses [Next.js](https://nextjs.org/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) and [Tailwind CSS](https://tailwindcss.com/).
 
-See the [website design guide](brand/README.md) for visual references, layout decisions, typography, colors and review checks.
+## Run locally
 
-## Development
+With a current Node.js LTS release and npm installed, run these commands from the repository root.
 
-Run `npm ci` and `npm run dev`, then open [localhost:3398](http://localhost:3398).
+```sh
+npm ci
+npm run dev
+```
 
-## Production
+Open [localhost:3398](http://localhost:3398).
 
-Run `npm run build` followed by `npm start` to preview the production build.
+## Contribute
 
-## Documentation
+Start with the [contribution guide](CONTRIBUTING.md) for setup, content locations and pull requests. The [design guide](brand/README.md) covers layout, typography, colors and screenshots.
 
-Edit guides in content/guides.ts and key bindings in content/shortcuts.json. The static /docs routes and search index use this content. Edit the Features catalog in content/features.ts. Check shortcuts against src/browser/shortcuts.ts in Micro.
-
-The homepage uses light and dark MicroBrowser screenshots from `public/previews` and `public/demo`. Refresh both versions together with sample data only. Interactive demos live on the Features page.
-
-Edit the public guides in content/guides.ts and content/workspace-guides.ts. The [browser learning repository](https://github.com/MicroBrowser/browser-internals-learning) contains browser fundamentals, implementation guides and the interactive Canvas.
-
-## Publishing posts
-
-Add the newest post first in content/posts.ts. Use a unique URL slug, the publication date in YYYY-MM-DD format, an existing preview and a related guide slug. The build generates the index, article pages, RSS feed and sitemap. Set SITE_URL at build time if the canonical domain changes from https://microbrowser.app.
+For a look inside the browser engine, visit [Browser Internals Learning](https://github.com/MicroBrowser/browser-internals-learning).
