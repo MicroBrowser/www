@@ -169,20 +169,20 @@
 
 @theme static {
   --color-border: light-dark(#0000001a, #ffffff24);
-  --color-ink: light-dark(#10131b, #f6f7ff);
-  --color-accent: light-dark(#2143cd, #a2b5ff);
-  --color-highlight: light-dark(#e6ebff, #233054);
-  --color-glow: light-dark(#315cf54d, #315cf55c);
-  --color-hero-pale: light-dark(#eef2ff, #1d2743);
+  --color-ink: light-dark(#10131b, #fafafa);
+  --color-accent: light-dark(#2143cd, #91b7ff);
+  --color-highlight: light-dark(#e6ebff, #222);
+  --color-glow: light-dark(#315cf54d, #ffffff12);
+  --color-hero-pale: light-dark(#eef2ff, #171717);
   --font-sans: "Geist", "Geist Fallback", Helvetica, sans-serif;
   --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
-  --color-background: light-dark(#f6f7fb, #101218);
-  --color-foreground: light-dark(#000000d9, #edf0f9);
+  --color-background: light-dark(#f6f7fb, #000);
+  --color-foreground: light-dark(#000000d9, #ededed);
   --color-hero: light-dark(#2f55f0, #162765);
   --color-hero-deep: light-dark(#1d3ed1, #080f31);
-  --color-hero-light: light-dark(#dfe7ff, #243565);
-  --color-card: light-dark(#fff, #191c25);
+  --color-hero-light: light-dark(#dfe7ff, #252525);
+  --color-card: light-dark(#fff, #111);
 
 }
 
@@ -207,17 +207,6 @@
 }
 
 @layer components {
-  body > header[data-overlay="false"] {
-    background: color-mix(in srgb, var(--color-background) 94%, transparent);
-    backdrop-filter: blur(16px);
-  }
-  body > header[data-overlay="true"] {
-    color: var(--color-ink);
-  }
-  body:has(#hero) > header details > div {
-    --color-ink: var(--color-foreground);
-    color: var(--color-foreground);
-  }
   .hero-curve {
     transform: translateY(calc((1 - var(--reveal, 0)) * 100%));
     position: absolute;

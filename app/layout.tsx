@@ -12,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html data-scroll-behavior="smooth" className="h-full antialiased" lang="en">
+    <html data-scroll-behavior="smooth" className="h-full antialiased" lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("micro-theme")==="light")document.documentElement.dataset.theme="light"}catch{}` }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

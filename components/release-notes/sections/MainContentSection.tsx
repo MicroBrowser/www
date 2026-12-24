@@ -4,6 +4,46 @@ import css from "./Changelog.module.css";
 
 const updates = [
   {
+    date: "2026-12-24",
+    title: "Find open tabs across spaces and organize notes in folders",
+    features: [
+      "Press Ctrl+Shift+A to search open tabs by title, address or space. Use Ctrl+1 through Ctrl+8 for the first eight tabs and Ctrl+9 for the last.",
+      "Create folders inside Notes, move a note between projects and filter by tag or status. Saved notes in encrypted backups include the folder structure.",
+      "Choose when to confirm a close in Settings → General. Don’t ask me again changes only the warning you confirm."
+    ],
+    more: [
+      "Reorder toolbar buttons, import a local font and schedule Night light in Appearance.",
+      "Set a daily focus target and adjust breaks. Reading counts unless you enable idle detection on Windows.",
+      "Try Smart top tabs, automatic Picture in Picture and optional clean-up in Settings → Tabs. Review downloads by file type or date."
+    ],
+    fixes: [
+      "Dropping one split tab onto its partner swaps both the tabs and their pages.",
+      "Cancel keeps your close warning enabled. A repeated window close request keeps a single dialog open."
+    ],
+    guide: "/docs/tabs",
+    label: "Find and organize tabs"
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Pinned tabs, site colors and optional companions",
+    "features": [
+      "Scroll pinned tabs independently in horizontal and vertical layouts. Faded edges show when more pins are available.",
+      "Choose how Micro handles dark mode for each website from Site controls.",
+      "Try 13 bundled pets in Settings → Pets. Preview reactions, pick a body style and move a companion to the Windows desktop.",
+      "Choose search providers, type a query or dictate locally. Review the text before sending it. Wake phrase listening is optional and session-only."
+    ],
+    "more": [
+      "Edit four companion shortcuts and manage recent and frequent searches independently.",
+      "Keep the pet still or turn it off. Pets are disabled by default."
+    ],
+    "fixes": [
+      "Micro skips redundant shell resize requests and leaves webpage scrollbar painting to the browser runtime.",
+      "Tab selection updates immediately while hover transitions respect reduced motion."
+    ],
+    "guide": "/docs/pets",
+    "label": "Choose a companion"
+  },
+  {
     date: "2026-12-22",
     title: "Choose what moves to your next PC",
     features: [
@@ -102,15 +142,15 @@ export default function MainContentSection() {
               <path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2" />
             </svg>Changelog
           </span>
-          <h1>What’s new in MicroBrowser</h1>
+          <h1>What’s new</h1>
           <p>Follow the Windows development build. The public installer is coming soon.</p>
           <div className={layout.count}>Latest update <time dateTime={updates[0].date}>{format.format(new Date(updates[0].date))}</time></div>
           <div className={layout.links}><Link href="/docs">Documentation ↗</Link><Link href="/blog">Blog ↗</Link></div>
         </aside>
-        <section className={layout.feed} aria-label="Windows development updates">
+        <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
           {updates.map(update => (
-            <article key={update.date} id={"update-" + update.date} className={css.entry}>
+            <article key={update.date} id={"update-" + update.date} className={layout.entry + " " + css.entry}>
               <time dateTime={update.date}>{format.format(new Date(update.date))}</time>
               <h2><a href={"#update-" + update.date}>{update.title}</a></h2>
               <h3>Features</h3>

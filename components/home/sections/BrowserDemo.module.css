@@ -1,8 +1,8 @@
 .browser, .card {
-  --tone: light-dark(#e7eafe, #252945);
+  --tone: light-dark(#e7eafe, #101010);
   --tile: light-dark(#1015260e, #ffffff12);
   --chosen: light-dark(#ffffffeb, #ffffff24);
-  color: light-dark(#181b2c, #f6f7ff);
+  color: light-dark(#181b2c, #fafafa);
   background: var(--tone);
 }
 .browser {
@@ -23,7 +23,7 @@
 .card {
   container-type: inline-size;
   aspect-ratio: 1 / 2.12;
-  background: linear-gradient(155deg, var(--tone), light-dark(#fcebef, #413854));
+  background: linear-gradient(155deg, var(--tone), light-dark(#fcebef, #191919));
 }
 .card:has([data-space="1"]) {
   background: linear-gradient(155deg, light-dark(#ffe5ca,#382b28), light-dark(#f9edf8,#342c45));
@@ -182,7 +182,7 @@
 .address svg { width:6cqw; flex:none; }
 .address kbd, .field button { margin-left:auto; white-space:nowrap; font:inherit; opacity:.75; border:1px solid #8885; border-radius:.32em; padding:.08em .36em; }
 .shade { position:absolute; inset:0; display:grid; place-items:center; z-index:4; background:#0005; backdrop-filter:blur(3px); }
-.search { background:light-dark(white,#27272a); color:light-dark(#202124,#fafafa); width:54cqw; padding:1.15cqw; border-radius:1.6cqw; box-shadow:0 1cqw 6cqw #0004; border:1px solid #8883; font-size:1.55cqw; }
+.search { background:light-dark(white,#171717); color:light-dark(#202124,#fafafa); width:54cqw; padding:1.15cqw; border-radius:1.6cqw; box-shadow:0 1cqw 6cqw #0004; border:1px solid #8883; font-size:1.55cqw; }
 .field, .result, .search p { gap:1cqw; padding:0 1.05cqw; height:4.5cqw; width:100%; border-radius:.8cqw; }
 .field { background:var(--tile); margin-bottom:.6cqw; }
 .field:focus-within { box-shadow:inset 0 0 0 1px #748ef8; }

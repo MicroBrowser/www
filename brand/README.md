@@ -1,6 +1,6 @@
 # MicroBrowser website design
 
-**A little browser for a lot of the web.** MicroBrowser is a desktop browser for Windows. Show how someone can get back to a task, compare pages or keep a project together. Let the browser demo carry the detail.
+**A little browser for a lot of the web.** MicroBrowser is a desktop browser for Windows. Show how someone can get back to a task, compare pages or keep a project together. Show the browser in use with real screenshots.
 
 | Dark · default | Light |
 | --- | --- |
@@ -30,8 +30,8 @@ The installer is pending. Keep that status visible near the closing action. When
 ## Review checklist
 
 - Run `npm run build` and `npx tsc --noEmit` in the website checkout.
-- Check 320, 390, 768, 1024, 1440 and 1920 px. Check the transition to full navigation at 1120 px and the two-column contribution section at 1024 px. At 320 px check code wrapping and the menu.
-- Switch themes on the same page. Verify the demo, text, code, navigation and menu together. Reload and follow a deep link.
+- Check 320, 390, 768, 1024, 1440 and 1920 px. Check the transition to full navigation at 940 px and the two-column contribution section at 1024 px. At 320 px check code wrapping and the menu.
+- Switch themes on the same page. Verify the screenshots, text, code, navigation and menu together. Reload and follow a deep link.
 - Use Tab, Shift+Tab and Enter to reach navigation, demo controls, FAQ rows and calls to action. Check that focused items clear the fixed header.
 - Check reduced motion, 200% zoom, long headings and empty search results. Verify that an animation never gates access to content.
 - Refresh the reference images after a deliberate redesign. Use a 1360 × 820 CSS viewport, sample data and reduced motion. Store references here, outside the public website.

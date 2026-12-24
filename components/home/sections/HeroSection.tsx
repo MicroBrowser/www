@@ -1,7 +1,7 @@
 import GithubIcon from "@/components/icons/Size19pxIcon";
 import HeroCurve from "./HeroCurve";
 import DownloadButton from "../layout/DownloadButton";
-import BrowserDemo from "./BrowserDemo";
+import { BrowserPreview } from "./BrowserPreview";
 
 export default function HeroSection() {
   return (
@@ -21,10 +21,8 @@ export default function HeroSection() {
         </a>
       </div>
       <div className="relative -mb-[1vw] lg:-mb-[4vw] mt-[36px] w-full max-w-[568px] md:mt-[48px] md:max-w-[680px] lg:mt-[3.2vw] lg:w-[77.4vw] lg:max-w-[1200px]">
-        <div className="relative isolate w-full" style={{ aspectRatio: "1280 / 800" }}>
-          <div className="absolute inset-0 overflow-hidden rounded-[1.4%/2.2%] [container-type:inline-size] bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_18px_50px_rgb(0_0_0/0.22)]">
-            <BrowserDemo />
-          </div>
+        <div className="overflow-hidden rounded-[1.4%/2.2%] bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_18px_50px_rgb(0_0_0/0.22)]">
+          <BrowserPreview priority sizes="(min-width: 1550px) 1200px, (min-width: 1024px) 77.4vw, (min-width: 768px) 680px, (min-width: 600px) 568px, calc(100vw - 32px)" />
         </div>
       </div>
       <HeroCurve />

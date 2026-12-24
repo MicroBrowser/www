@@ -1,11 +1,39 @@
 [
   [
+    "Companion search",
+    "Ctrl+Alt+P"
+  ],
+  [
+    "Companion microphone",
+    "Ctrl+Shift+M"
+  ],
+  [
+    "Companion search history",
+    "Ctrl+Alt+H"
+  ],
+  [
+    "Companion listening controls",
+    "Ctrl+Alt+M"
+  ],
+  [
     "Capture visible page",
     "Ctrl+Alt+E"
   ],
   [
     "Web Inspector",
     "Ctrl+Shift+I"
+  ],
+  [
+    "Hide or move page elements",
+    "Ctrl+Shift+H"
+  ],
+  [
+    "Edit site style",
+    "Ctrl+Shift+Y"
+  ],
+  [
+    "Restore hidden or moved elements",
+    "Ctrl+Shift+U"
   ],
   [
     "Keep this site awake",
@@ -40,12 +68,56 @@
     "Ctrl+T"
   ],
   [
+    "Quit Micro",
+    "Ctrl+Q"
+  ],
+  [
     "Close tab",
     "Ctrl+W"
   ],
   [
     "Reopen closed tab",
     "Ctrl+Shift+T"
+  ],
+  [
+    "Tab 1",
+    "Ctrl+1"
+  ],
+  [
+    "Tab 2",
+    "Ctrl+2"
+  ],
+  [
+    "Tab 3",
+    "Ctrl+3"
+  ],
+  [
+    "Tab 4",
+    "Ctrl+4"
+  ],
+  [
+    "Tab 5",
+    "Ctrl+5"
+  ],
+  [
+    "Tab 6",
+    "Ctrl+6"
+  ],
+  [
+    "Tab 7",
+    "Ctrl+7"
+  ],
+  [
+    "Tab 8",
+    "Ctrl+8"
+  ],
+  [
+    "Last tab",
+    "Ctrl+9"
+  ],
+  [
+    "Search open tabs",
+    "Ctrl+Shift+A"
   ],
   [
     "Next tab",
@@ -106,6 +178,10 @@
   [
     "Bookmarks manager",
     "Ctrl+Shift+O"
+  ],
+  [
+    "Toggle bookmarks bar",
+    "Ctrl+Shift+B"
   ],
   [
     "Bookmark all tabs",

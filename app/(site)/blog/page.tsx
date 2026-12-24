@@ -6,7 +6,7 @@ import StructuredData from "@/components/StructuredData";
 import css from "./blog.module.css";
 
 export const metadata = pageMetadata("/blog", "MicroBrowser Blog - Windows browser tips and workflows",
-  "Practical guides to organizing tabs, searching the web and managing memory in MicroBrowser for Windows.");
+  "Explore browser pets, voice search, tab workflows and engineering experiments in MicroBrowser for Windows.");
 
 export default function Blog() {
   return (
@@ -17,8 +17,8 @@ export default function Blog() {
         <span className={css.kicker}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 5h6M5 8h6M5 11h4"/></svg>Blog
         </span>
-        <h1>Browser tips and project updates</h1>
-        <p>Explore everyday ways to use Micro and see how we’re building it for Windows.</p>
+        <h1>Micro blog</h1>
+        <p>Browser tips, project updates and a look at how we’re building Micro for Windows.</p>
         <div className={css.links}>
           <a href="https://github.com/MicroBrowser">GitHub ↗</a>
           <a href="/blog/feed.xml"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 3a14 14 0 0 1 14 14M3 9a8 8 0 0 1 8 8M3 17h.1"/></svg>RSS</a>

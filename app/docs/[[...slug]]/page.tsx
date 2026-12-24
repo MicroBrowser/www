@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideSidebar from "../GuideSidebar";
+import ThemePicker from "@/components/home/layout/ThemePicker";
 import { CopyGuide, Outline } from "../ArticleTools";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -68,6 +69,9 @@ export default async function GuidePage(props: Props) {
         <nav aria-label="Adjacent guides" className="mt-12 flex justify-between gap-3 border-t pt-6 text-sm font-medium text-accent">
           {[position - 1, position + 1].map((n, i) => guides[n] ? <Link key={n} className="hover:underline last:ml-auto first:ml-0" href={guideUrl(guides[n].slug)}>{!i && "← "}{guides[n].title}{!!i && " →"}</Link> : <span key={n} />)}
         </nav>
+        <footer className="mt-8 flex items-center justify-end gap-3 text-sm text-ink/70">
+          Theme <ThemePicker />
+        </footer>
       </article>
       <Outline sections={outline} />
     </main>
