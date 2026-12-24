@@ -3,11 +3,11 @@
 import { useLayoutEffect, useState } from "react";
 
 export default function ThemePicker() {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   useLayoutEffect(() => {
     function sync() {
       try {
-        const saved = localStorage.getItem("micro-theme") === "light";
+        const saved = localStorage.getItem("micro-theme") !== "dark";
         document.documentElement.dataset.theme = saved ? "light" : "dark";
         setLight(saved);
       } catch {

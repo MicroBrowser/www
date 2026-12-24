@@ -43,11 +43,11 @@ function Resources() {
   );
 }
 
-export default function Header() {
+export default function Header({ stars }: { stars: React.ReactNode }) {
   const pathname = usePathname();
   const current = (url: string) => pathname === url || pathname.startsWith(url + "/");
   return (
-    <header className="fixed left-1/2 top-3 z-50 w-[calc(100%-1rem)] max-w-[1120px] -translate-x-1/2">
+    <header className="fixed left-1/2 top-3 z-50 w-full max-w-[var(--site-width)] px-4 md:px-8 xl:px-14 -translate-x-1/2">
       <nav aria-label="Primary" className="flex h-13 items-center justify-between gap-2 rounded-[18px] border border-border bg-background px-2 text-[15px] font-medium tracking-[-.02em] text-ink shadow-sm sm:gap-4 sm:px-5">
         <Link href="/" aria-label="MicroBrowser home" className="flex items-center gap-2.5 justify-self-start text-[17px] font-semibold tracking-tight">
           <Image src="/icon-512.png" width={32} height={32} loading="eager" className="size-8" alt="" />
@@ -58,17 +58,17 @@ export default function Header() {
           <Resources />
         </div>
         <div className="flex items-center shrink-0 gap-1 sm:gap-2">
-          <a href="https://github.com/MicroBrowser/Micro" aria-label="Star Micro on GitHub" className="hidden h-10 items-center gap-1.5 rounded-full px-2 hover:text-accent min-[480px]:flex">
-            <GithubIcon /><span className="sr-only">Star</span>
+          <a href="https://github.com/MicroBrowser/Micro" title="Star Micro on GitHub" className="hidden h-10 items-center gap-1.5 rounded-full px-2 hover:text-accent min-[480px]:flex">
+            <GithubIcon /><span className="sr-only">Star Micro on GitHub</span>{stars}
           </a>
           <DownloadAction compact className="inline-flex h-9 cursor-pointer items-center rounded-full bg-ink px-4 max-[420px]:size-9 max-[420px]:justify-center max-[420px]:px-0 max-[420px]:[&_span]:sr-only max-[420px]:[&_svg]:mr-0 text-sm font-medium text-background hover:opacity-90" />
           <details className="min-[940px]:hidden">
             <summary aria-label="Site menu" className="grid size-10 cursor-pointer list-none place-items-center">
               <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
             </summary>
-            <div className="absolute inset-x-0 top-full mt-2 rounded-2xl border flex max-h-[calc(100dvh-84px)] flex-col overflow-auto gap-5 bg-card px-5 pt-4 pb-6 shadow-lg">
+            <div className="absolute inset-x-4 md:inset-x-8 top-full mt-2 rounded-2xl border flex max-h-[calc(100dvh-84px)] flex-col overflow-auto gap-5 bg-card px-5 pt-4 pb-6 shadow-lg">
               {[...links,...resources].map(([url,title]) => <SectionLink key={url} href={url} aria-current={current(url) ? "page" : undefined} onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>{title}</SectionLink>)}
-              <a className="min-[480px]:hidden" href="https://github.com/MicroBrowser/Micro">Star on GitHub</a>
+              <a className="min-[480px]:hidden" href="https://github.com/MicroBrowser/Micro">Star on GitHub {stars}</a>
             </div>
           </details>
         </div>

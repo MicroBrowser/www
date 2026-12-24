@@ -155,8 +155,7 @@ body:has(.docs-shell) {
   .guide-sidebar nav .guide-search { grid-column:1 / -1; }
 }
 
-#guide-list a[aria-current] { box-shadow:inset 2px 0 var(--color-accent),inset 0 -1px color-mix(in srgb,var(--color-accent) 40%, transparent); color:var(--color-accent); }
-.guide-outline a[aria-current] { color:var(--color-accent); border-color:currentColor; box-shadow:inset 1px 0 currentColor; font-weight:550; }
+.guide-outline a[aria-current] { font-weight:550; }
 .guide-title { border-bottom:1px solid var(--line); padding-bottom:16px; }
 .guide-section:target h2 a { color:var(--color-accent); }
 

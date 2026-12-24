@@ -1,13 +1,12 @@
 const questions = [
-  ["What’s the difference between a folder, a space and a profile?", "A folder groups tabs in one space. A space gives a project its own sidebar and pins while sharing bookmarks and sign-ins. Use a separate profile when you need different accounts, history or tasks."],
-  ["How do I find one page among dozens of tabs?", "Press Ctrl+Shift+A and type part of the title, website address or space name. Use the arrows and Enter to open a match. Ctrl+1 through Ctrl+8 jump to the first eight tabs. Ctrl+9 always takes you to the last one."],
-  ["Where are my notes stored?", "Micro saves Markdown on this device. Organize notes in nested folders and filter by status or tag. To move the organization with the notes, include Saved notes in a password-protected Micro backup."],
-  ["Can I import my current browser?", "Yes. Open Settings → Backup & transfer → Import. Choose a detected browser profile or import bookmarks from HTML and history from CSV. Passwords and sign-ins stay in your old browser."],
-  ["Will sleeping a tab interrupt music or a form?", "Automatic tab sleep skips playing media, edited forms and both visible split panes. For a dashboard you need running in the background, use Ctrl+Alt+K to keep the site awake."],
-  ["Does Micro block every ad?", "Micro blocks requests to known advertising domains. Ads delivered directly by the site may still appear. You can control trackers and cookie banners separately in Privacy settings."],
-  ["Can I move my setup to another PC?", "Choose Settings → Backup & transfer → Export → Encrypted backup. Select the profiles and data you want, including saved notes. Use your backup password to restore the file. Copy downloads separately. You’ll need to sign in to websites again."],
-  ["Can I use a pet without turning on the microphone?", "Yes. In the Windows development build, open Settings → Pets and choose a companion. All 13 characters and their reactions work offline. Leave listening off and type your searches, or turn off companion search entirely. Opening web results requires a connection."],
-  ["Which platforms does Micro support?", "Micro is being developed for Windows using WebView2. The public installer is still in preparation."],
+  ["What is MicroBrowser?", "Micro is a free, open-source browser for Windows. It uses Microsoft Edge WebView2 to display websites. You can put tabs across the top or along either side and open two pages side by side."],
+  ["Can I download Micro today?", "The Windows installer is still in development. Open Download for Windows to check releases or get the source code and build instructions."],
+  ["Can I bring my bookmarks and history with me?", "Yes. Open Settings, then Backup & transfer, and choose Import. Select a browser profile or import bookmarks from an HTML file and history from a CSV file. You’ll need to sign in to websites again."],
+  ["Can I keep work and personal accounts separate?", "Yes. Create a profile for each account to keep sign-ins, history and bookmarks separate. If you just want to set aside a project without signing out, use a Space to group its tabs and pins."],
+  ["Does Micro block ads and trackers?", "Yes. Micro blocks requests to known ad and tracker domains by default. Ads served directly by the page can still appear, and you can make exceptions for individual sites."],
+  ["What data does Micro collect?", "Micro saves your history, bookmarks and notes on your PC. The app has no built-in usage analytics. WebView2 sends required diagnostics to Microsoft. Windows settings control optional diagnostics. Websites and search engines receive the requests you send them."],
+  ["Will my music stop if a tab goes to sleep?", "Micro keeps tabs awake while they play media. It also skips edited forms and both pages in a split view. To keep a particular dashboard running, add its site under Settings > Performance."],
+  ["Can I use Micro on another PC?", "You can move your setup with an encrypted backup. In Settings, open Backup & transfer and choose Export. Select the profiles and data to include, then restore the file on the other PC with your backup password."],
 ];
 
 export default function FeatureFAQ() {
