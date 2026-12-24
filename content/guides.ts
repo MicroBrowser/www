@@ -42,7 +42,7 @@ export const guides: Guide[] = [
     slug: "overlays", group: "Browsing", title: "Overlays and floating controls",
     intro: "Some controls follow you between tabs. Others stay with the page you are editing.",
     sections: [
-      ["Focus timer", "Start a round in Time and switch tabs. The countdown appears at the bottom of the window. Select it to return to Time. A notification temporarily takes its place. Open search or return to the Time tab to put it out of view. End the session to remove it."],
+      ["Focus timer", "Start a round in Time and switch tabs. The countdown appears at the bottom of the window. Select it to return to Time. A notification temporarily takes its place. Open search or return to the Time tab to put it out of view. When time runs out, Micro shows a notice. With repeating rounds, the notice tells you when a break or the next round begins. Ending a session early skips the alert."],
       ["Floating video and Peek", "Press Ctrl+Shift+P on a supported video to keep it in a floating player. Choose Back to tab to return. Shift-click a link to preview it in Peek. Press Esc to close the preview."],
       ["Page tools", "Ctrl+Shift+H highlights elements to hide or move. Ctrl+Shift+U opens the restore list. Ctrl+Shift+Y opens the site style editor. Esc leaves the tool. Saved page changes stay in place."],
       ["Add and search", "With a single pane, use Add to choose a second pane. The menu closes when you make a choice. Click a pet to open search. Press Esc to dismiss it. In Desktop mode the pet can move outside the browser, while its search opens in Micro."]
@@ -52,12 +52,15 @@ export const guides: Guide[] = [
     slug: "split-view", group: "Browsing", title: "Split view",
     intro: "Keep a reference open while you write, or compare two pages without switching tabs.",
     sections: [
+      ["Start with one page", "Open a page and select Add. With tabs across the top, look beside the address bar. With a sidebar, move the pointer to the window controls. Choose Webpage, Notes or Tasks, or search for an open tab by name. Micro opens your choice in the second pane."],
+      ["Use the keyboard", "Press Ctrl+Shift+S to pair the active page with the previous compatible tab. Press it again to separate the tabs. If nothing happens, open two ordinary pages in the same space and group. Both must be pinned or both unpinned."],
+      ["Drag a tab into place", "Drag another tab over the page toward an edge. Release when the split preview appears. Use the left or right edge for side by side, or the top or bottom for a stack. Press Esc before dropping to cancel."],
       ["Preview a link", "Shift-click a link to peek at the destination. Keep it in a tab or move it into split view to read both pages together."],
       ["Pair two pages", "Open two tabs in the same space, such as a recipe and a shopping list.\nClick the first tab. Hold Ctrl and click the second one.\nRight-click either selected tab and choose Open in Split View. You should now see both pages in one window."],
-      ["Add a pane", "Select Add on a new tab or beside the browser controls on a page. Choose Webpage for a blank pane, search your open tabs, or open Notes or Tasks beside the page. Add disappears while the split is open. It’s on by default. To hide it, turn off Show the Add button for split view in Settings → Appearance."],
+      ["Find the Add button", "Add is available on new tabs and pages while there is only one pane. Check Settings → Appearance → Show the Add button for split view if it’s missing. Notes and Tasks appear when enabled in Settings."],
       ["Bring in an open tab", "In Settings → New tab → Content, turn on “Show open tabs in split view”. It’s off by default. When a webpage is paired with a new tab, choose a row under “Or bring in an open tab” below the search bar. The list shows pages in the same space and tab group with the same pin status. If there are no matches, you can still search or type an address."],
       ["Navigate one pane", "Click the page you want to use. The outline shows which side is selected. Back, Reload and the address bar now work on that side."],
-      ["Change the arrangement", "Drag the line between the pages to change their size. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X to swap positions."],
+      ["Change the arrangement", "Drag the divider or focus it and press an arrow key to resize. Double-click it or press Enter to return to an even split. To put one above the other, right-click either tab and choose Arrange Split View → Show stacked. Press Ctrl+Shift+X to swap positions."],
       ["Leave split view", "Right-click a paired tab and choose Arrange Split View → Unsplit tabs. Both pages stay open. You can also press Ctrl+Shift+S."]
     ]
   },
@@ -93,9 +96,9 @@ export const guides: Guide[] = [
     slug: "bookmarks-downloads", group: "Browsing", title: "Bookmarks and downloads",
     intro: "Keep frequently used pages close and choose where Micro saves files.",
     sections: [
-      ["Save a page", "Press Ctrl+D to bookmark the active page. Press it again to remove the bookmark. You can also right-click a tab and choose Bookmark tab. Search by title or URL in Settings → Bookmarks."],
+      ["Save a page", "Press Ctrl+D to bookmark the active page. Press it again to remove the bookmark. You can also right-click a tab and choose Bookmark tab. Search by title or URL in the bookmarks manager."],
       ["Find saved pages", "Press Ctrl+Shift+O to open the bookmarks manager or Ctrl+H for browsing history. To bookmark all tabs together, press Ctrl+Shift+D."],
-      ["Show favorites", "Turn on Show bookmarks bar in Settings → Tabs. To show favorites on your start screen, open Settings → New tab and enable Show favorites on new tabs."],
+      ["Show favorites", "Press Ctrl+Shift+B to show or hide bookmarks. With top tabs, the bar sits below the address bar. With vertical tabs, expand the sidebar to see your saved pages. You can change each layout separately in Settings → Tabs. The new tab page has its own switch in Settings → New tab."],
       ["Find a download", "Open the browser menu and choose Downloads, or press Ctrl+J.\nFind the file and choose Show in folder to see where Windows saved it.\nTo change where future files go, open Settings → General → Downloads and pick a folder or ask each time.", "Clearing the download list leaves the files on your computer."]
     ]
   },
@@ -141,7 +144,7 @@ export const guides: Guide[] = [
     intro: "Use your existing search shortcuts from a pet. You decide which providers are available, whether to use the microphone and what the profile remembers.",
     sections: [
       ["Start with typing", "Enable a browser companion and Click your pet to search in Settings → Pets. Click it or press Ctrl+Alt+P. Slide through the provider row or type yt jazz for YouTube or gh rust for GitHub. The matching provider lights up. Press Enter or the arrow to open results in a new tab. The bubble confirms where the search went."],
-      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. If no site is available, enable at least one here and check its shortcut in Settings → Search. Select a different provider to replace a typed shortcut. Select it again to return to automatic search."],
+      ["Choose sites", "Expand Search providers. Use Select all and uncheck any you want to leave out. Filter by name or shortcut to select or clear just the matching sites. If no site is available, enable at least one here and check its shortcut in Settings → Search. Select a different provider to replace a typed shortcut. Select it again to return to automatic search."],
       ["Dictate locally", "Turn on Voice input. Click the microphone or press Ctrl+Shift+M. Check the transcription, correct any mistakes and submit. If dictation fails, check Windows microphone access and speech recognition or type instead. If results fail to load, check the connection and destination site."],
       ["Optional wake phrase", "Click to speak is recommended. Press Ctrl+Alt+M to open listening controls. Always listen for “Hey Micro” keeps the microphone active and can use more battery and memory. Say the phrase, pause and then speak. This setting ends on profile switch, private browsing or exit."],
       ["Review and clear", "Press Ctrl+Alt+H for companion history. Settings → Pets has separate controls for up to 50 recent and 50 frequent entries. Clear both lists to remove all companion records. Turn off both preferences to stop saving them. Private browsing skips these lists. Browser history and account activity on search sites are separate."],

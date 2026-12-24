@@ -29,7 +29,7 @@ export const setupGuides: Guide[] = [
       ["Choose what to back up", "Save any notes you’re still writing.\nOpen Settings → Import & export → Export → Encrypted backup. Choose one profile or all of them.\nUnder What to back up, leave all seven boxes checked to include everything available. To take just your notes, select only Saved notes.", "Profile names are always included. Leaving history out also removes the list of pages you could go back or forward to in each tab. The files must fit within 64 MB before encryption."],
       ["Save the file", "Choose a password of at least 12 characters and export the .micro file. Store the password separately. Micro cannot recover a lost backup password."],
       ["Restore on another PC", "On the new PC, open Settings → Import & export → Import.\nChoose Micro and select the .micro file you saved.\nEnter your backup password and click Unlock.\nChoose the profiles to bring over and click Restore. Micro creates new profiles and adds a number to any duplicate names."],
-      ["What stays behind", "Sign-ins, cookies, site storage, private tabs and downloaded files stay on the original PC. Unsaved drafts and recently deleted notes are excluded. Restore any deleted notes you need before exporting."]
+      ["What stays behind", "Sign-ins, cookies, site storage, private tabs and downloaded files stay on the original PC. Hidden elements, moved elements and custom site CSS also stay on that PC. Unsaved drafts and recently deleted notes are excluded. Restore any deleted notes you need before exporting."]
     ]
   }
 ];
@@ -61,7 +61,7 @@ export const workspaceGuides: Guide[] = [
     intro: "See which websites take your time and set up focus rounds with breaks.",
     sections: [
       ["Review website time", "Open the browser menu and choose Time. Pick a date range to see how long you spent on each website while Micro was in front. Opens shows how often you switched to that site."],
-      ["Set a focus round", "Open Time and Focus settings and choose 25, 50 or 90 minutes.\nSet a daily goal. Turn on Repeat with breaks if you want more than one round.\nStart the timer. Switch tabs to see a countdown at the bottom. Click it to return to Time. After four rounds, Micro gives you a longer break."],
+      ["Set a focus round", "Open Time and Focus settings and choose 25, 50 or 90 minutes.\nSet a daily goal. Turn on Repeat with breaks if you want more than one round.\nStart the timer. Switch tabs to see a countdown at the bottom. Click it to return to Time. Micro notifies you when the timer ends and when repeating rounds change phase. After four rounds, Micro gives you a longer break."],
       ["Block distractions", "Under Sites blocked during Focus, enter a website you want to avoid until the timer ends. This includes related addresses. For example, blocking example.com also blocks news.example.com."],
       ["Control tracking", "Turn Count time on websites on or off and choose how long to keep records. Time data stays on this device. Private windows do not contribute.", "Disabling Time and Focus under Settings → Time and Focus stops the current session and pauses tracking. It preserves existing data."]
     ]

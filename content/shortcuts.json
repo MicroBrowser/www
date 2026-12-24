@@ -156,6 +156,10 @@
     "Ctrl+Shift+O"
   ],
   [
+    "Toggle bookmarks bar",
+    "Ctrl+Shift+B"
+  ],
+  [
     "Bookmark all tabs",
     "Ctrl+Shift+D"
   ],
