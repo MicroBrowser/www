@@ -15,6 +15,7 @@ export const groups = [
     items: [
       ["Split view", "Pair the current tab with a previous tab in the same group and pin state with Ctrl+Shift+S, or drag a tab into a split. Stack pages, resize them, swap sides with Ctrl+Shift+X or move the pair together."],
       ["Hide or move elements", "Press Ctrl+Shift+H to hide distractions or drag an element into place. Micro remembers your changes on that page. Press Ctrl+Shift+U to restore them."],
+      ["Site customizations", "Find a website in Settings to restore a single change, edit its CSS or reset every page on the site."],
       ["Site styles", "Press Ctrl+Shift+Y to preview your own CSS and save it for the site in this profile."],
       ["Peek", "Shift-click a link to preview it. Open the preview as a tab or in split view, or press Esc to close it."],
       ["Floating video", "Press Ctrl+Shift+P on a supported video or let it float when you switch tabs. Play, pause, mute, seek and return to the original tab."],
