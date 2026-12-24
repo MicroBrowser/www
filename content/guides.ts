@@ -18,7 +18,7 @@ export const guides: Guide[] = [
       ["First launch", "Skip setup to start browsing immediately, or continue to choose a search engine and sites to pin. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
-      ["Choose your tools", "Choose a companion in Settings → Pets. Under Features in the Settings sidebar, open Notes, Tasks or Time and Focus to configure each tool."],
+      ["Choose your tools", "Choose a companion in Settings → Pets. Under Features in the Settings sidebar, open Notes, Tasks or Time to configure each tool."],
       ["Find a setting", "Click the gear to open Settings, or press Ctrl+,. Type a word like “zoom” in the search box. In these guides, Settings → Appearance means open Settings and then choose Appearance."]
     ]
   },

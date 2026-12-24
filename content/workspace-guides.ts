@@ -61,14 +61,14 @@ export const workspaceGuides: Guide[] = [
     ]
   },
   {
-    slug: "time-and-focus", group: "Workspace", title: "Time and Focus",
+    slug: "time-and-focus", group: "Workspace", title: "Time",
     intro: "See which websites take your time and set up focus rounds with breaks.",
     sections: [
       ["Review website time", "Open the browser menu and choose Time. Pick a date range to see how long you spent on each website while Micro was in front. Opens shows how often you switched to that site."],
-      ["Set a focus round", "In Settings → Time and Focus, choose a session length and daily target. Enable Repeat with breaks and adjust the short and long breaks. Every fourth round gets the longer break. Switch tabs to see the countdown. Click it to return to Time. Micro notifies you when the timer ends or the phase changes."],
+      ["Set a focus round", "In Settings → Time, choose a session length and daily target. Enable Repeat with breaks and adjust the short and long breaks. Every fourth round gets the longer break. Switch tabs to see the countdown. Click it to return to Time. Micro notifies you when the timer ends or the phase changes."],
       ["Count reading time", "Running focus time counts toward the goal by default. Breaks do not count. On Windows, Pause credit when idle stops counting after five minutes without keyboard or pointer input while the timer continues. Leave this off for reading or lectures."],
       ["Block distractions", "Under Sites blocked during Focus, enter a website you want to avoid until the timer ends. This includes related addresses. For example, blocking example.com also blocks news.example.com."],
-      ["Control tracking", "Turn Count time on websites on or off and choose how long to keep records. Time data stays on this device. Private windows do not contribute.", "Disabling Time and Focus under Settings → Time and Focus stops the current session and pauses tracking. It preserves existing data."]
+      ["Control tracking", "Turn Count time on websites on or off and choose how long to keep records. Time data stays on this device. Private windows do not contribute.", "Disabling Time under Settings → Time stops the current session and pauses tracking. It preserves existing data."]
     ]
   }
 ];
