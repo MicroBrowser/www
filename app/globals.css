@@ -297,24 +297,3 @@
 
 .preview-light, :root[data-theme="light"] .preview-dark { display: none; }
 :root[data-theme="light"] .preview-light { display: block; }
-
-.download-options {
-  width: min(19rem, 100vw - 2rem);
-  max-height: calc(100dvh - 2rem);
-  margin: auto;
-}
-@supports (position-area: bottom) {
-  .download-options {
-    position: fixed;
-    inset: auto;
-    margin: 8px 0;
-    position-area: bottom span-left;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-  }
-  @media (max-width: 680px) {
-    .download-options {
-      position-area: bottom span-all;
-      justify-self: center;
-    }
-  }
-}

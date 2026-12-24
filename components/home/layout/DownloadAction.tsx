@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 export default function DownloadAction({ className, children, compact, showOptions }: {
   className: string;
@@ -8,32 +8,37 @@ export default function DownloadAction({ className, children, compact, showOptio
   compact?: boolean;
   showOptions?: boolean;
 }) {
-  const id = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" popoverTarget={id} className={className}>
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className={className}>
         {children ?? (compact ? <svg aria-hidden="true" className="mr-2 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/>
         </svg> : <svg aria-hidden="true" viewBox="0 0 21 21" fill="currentColor" className="size-4 shrink-0">
           <path d="M0 0h10v10H0zM11 0h10v10H11zM0 11h10v10H0zM11 11h10v10H11z" />
         </svg>)}
         <span>{compact ? "Download" : "Download for Windows"}</span>
-        {(showOptions || compact) && (
-          <span aria-hidden="true" className={compact ? "ml-1 max-[420px]:hidden" : "ml-1 grid h-6 w-[41px] shrink-0 place-items-center border-l border-current/20"}>
+        {showOptions && (
+          <span aria-hidden="true" className="ml-1 grid h-6 w-[41px] shrink-0 place-items-center border-l border-current/20">
             <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="m4 6 4 4 4-4" />
             </svg>
           </span>
         )}
       </button>
-      <div id={id} popover="auto" aria-label="Micro for Windows" role="group"
-        className="download-options rounded-2xl border bg-card p-2 text-left text-sm text-ink shadow-xl">
-        <p className="px-3 pt-2 font-semibold">Micro for Windows</p>
-        <p className="px-3 pt-1 pb-3 text-ink/70">The installer is still in development.</p>
-        <a className="block rounded-xl px-3 py-2 hover:bg-ink/5" href="https://github.com/MicroBrowser/Micro/releases">Check releases</a>
-        <a className="block rounded-xl px-3 py-2 hover:bg-ink/5" href="https://github.com/MicroBrowser/Micro/archive/refs/heads/main.zip">Download source (.zip)</a>
-        <a className="block rounded-xl px-3 py-2 hover:bg-ink/5" href="https://github.com/MicroBrowser/Micro#run-from-source">Build instructions</a>
-      </div>
+      <dialog ref={dialog} aria-label="Download Micro" onClick={event => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }} className="m-auto w-[min(24rem,calc(100%-2rem))] rounded-3xl bg-card text-left text-ink shadow-xl backdrop:bg-black/40">
+        <div className="p-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Micro for Windows</h2>
+            <button type="button" aria-label="Close" className="grid size-9 cursor-pointer place-items-center rounded-full text-xl hover:bg-ink/10" onClick={() => dialog.current?.close()}>×</button>
+          </div>
+          <p className="my-4 text-sm leading-6">The Windows installer is still in development. You can build Micro from source.</p>
+          <a className="flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-background" href="https://github.com/MicroBrowser/Micro/archive/refs/heads/main.zip">Download source (.zip)</a>
+          <a className="mt-2 flex min-h-11 items-center justify-center text-sm underline underline-offset-4" href="https://github.com/MicroBrowser/Micro#run-from-source">Build instructions</a>
+        </div>
+      </dialog>
     </>
   );
 }
