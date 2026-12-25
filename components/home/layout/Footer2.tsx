@@ -1,6 +1,7 @@
 /* Adapted from github.com/Atnatewoss/website under MPL-2.0. https://mozilla.org/MPL/2.0/ */
 import Image from "next/image";
 import Link from "next/link";
+import WindowsIcon from "@/components/icons/WindowsIcon";
 import GithubIcon from "@/components/icons/Size19pxIcon";
 import DownloadButton from "./DownloadButton";
 import { FooterCta } from "./FooterCta";
@@ -20,6 +21,7 @@ const columns = [
   ] },
   { title: "Legal", links: [
     ["Website license", "https://github.com/MicroBrowser/www/blob/main/LICENSE"],
+    ["Credits", "https://github.com/MicroBrowser/www/blob/main/NOTICE.md"],
     ["Privacy", "/docs/privacy"], ["Security", "/security"], ["Browser license", repo + "/blob/main/LICENSE"],
   ] },
 ];
@@ -32,7 +34,7 @@ export default function Footer2() {
         <h2 id="cta-title" data-reveal>A little browser.<span> A lot of web.</span></h2>
         <div className={styles.get} data-reveal style={{ "--delay": "0.08s" } as React.CSSProperties}>
           <div className={styles.downloads}>
-            <DownloadButton className="whitespace-nowrap" />
+            <DownloadButton className="whitespace-nowrap"><WindowsIcon /></DownloadButton>
             <a href={repo}><GithubIcon /> Star on GitHub</a>
           </div>
           <p className={styles.note}>Free and open source.<span>The Windows installer is in development.</span>
