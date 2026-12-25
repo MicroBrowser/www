@@ -24,7 +24,7 @@ export default function GuideNav({ items, current }: { items: Item[]; current: s
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const groups = [...new Set(items.map(item => item.group))];
-  const [expanded, setExpanded] = useState([items.find(item => item.slug === current)?.group]);
+  const [expanded, setExpanded] = useState(items.find(item => item.slug === current)?.group);
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = items.filter(item => terms.every(term => (item.title + " " + item.keywords).toLowerCase().includes(term)))
     .sort((a,b) => Number(b.title.toLowerCase().includes(query.trim().toLowerCase())) - Number(a.title.toLowerCase().includes(query.trim().toLowerCase())));
@@ -69,10 +69,10 @@ export default function GuideNav({ items, current }: { items: Item[]; current: s
         {query ? matches.length ? matches.map(link) : <p role="status" className="p-5">No matching guides.</p> :
           groups.map(group => (
             <div key={group}>
-              <button aria-expanded={expanded.includes(group)} onClick={() => setExpanded(prev => prev.includes(group) ? prev.filter(g => g !== group) : [...prev, group])}>
+              <button aria-expanded={expanded === group} onClick={() => setExpanded(expanded === group ? undefined : group)}>
                 <Icon path={symbols[group] ?? symbols.Reference}/>{group}<Icon path="M6 9l6 6 6-6"/>
               </button>
-              <div hidden={!expanded.includes(group)}>{items.filter(item => item.group === group).map(link)}</div>
+              <div hidden={expanded !== group}>{items.filter(item => item.group === group).map(link)}</div>
             </div>
           ))}
       </div>

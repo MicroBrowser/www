@@ -7,7 +7,7 @@
 .group { padding:40px 0 48px; border-bottom:1px dashed var(--color-border); }
 .heading { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
 .heading h2 { font-size:clamp(24px,2vw,32px); font-weight:400; letter-spacing:-.045em; line-height:1.2; }
-.heading span, .group:target h2 { color:var(--color-accent); opacity:1; }
+.heading span { opacity:.7; }
 .heading a, .related { font-size:14px; color:var(--color-accent); }
 .heading a { margin-left:auto; }
 .related { display:block; margin-top:20px; }
@@ -28,5 +28,5 @@
 }
 
 .categories a { padding-inline:10px; border-left:2px solid var(--color-border); }
-.categories a[aria-current] { color:var(--color-accent); border-color:currentColor; background:color-mix(in srgb, currentColor 7%,transparent); font-weight:550; }
+.categories a[aria-current] { color:var(--color-ink); border-color:color-mix(in srgb,currentColor 35%,transparent); background:color-mix(in srgb, currentColor 5%,transparent); font-weight:550; }
 .categories a[aria-current] span { opacity:1; }

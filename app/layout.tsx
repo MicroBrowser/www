@@ -1,3 +1,4 @@
+import RepoStars from "@/components/RepoStars";
 import Header from "@/components/home/layout/Header";
 import { site } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html data-scroll-behavior="smooth" className="h-full antialiased" lang="en" suppressHydrationWarning>
+    <html data-theme="light" data-scroll-behavior="smooth" className="h-full antialiased" lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("micro-theme")==="light")document.documentElement.dataset.theme="light"}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("micro-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}` }} />
       </head>
       <body className="flex min-h-full flex-col">
         <a
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Header />
+        <Header stars={<RepoStars />} />
         {children}
       </body>
     </html>

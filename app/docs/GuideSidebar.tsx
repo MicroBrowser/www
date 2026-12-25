@@ -10,7 +10,7 @@ export default function GuideSidebar({ current }: { current: string; }) {
   return (
     <aside className="guide-sidebar text-sm">
       <nav aria-label="Documentation" className="flex min-h-0 flex-1 flex-col">
-        <GuideNav items={items} current={current} />
+        <GuideNav key={current} items={items} current={current} />
       </nav>
     </aside>
   );

@@ -23,7 +23,7 @@ export const posts: Post[] = [
   },
   {
     "slug": "meet-the-pets",
-    "title": "Meet the 13 companions in MicroBrowser",
+    "title": "Meet the 14 companions in MicroBrowser",
     "description": "Try a fox, a pixel frog or a miniature CRT monitor. Each has its own way of saying hello.",
     "date": "2026-12-23",
     "category": "Design",
@@ -32,7 +32,7 @@ export const posts: Post[] = [
     "sections": [
       [
         "Start with a movement",
-        "Give two characters the same job and watch the difference. Bit takes deliberate, blocky steps. Rusty trots with a waving tail. Dot, a tiny CRT monitor, squashes down like a spring. We wanted each character to be recognizable even at 24 pixels."
+        "Give two characters the same job and watch the difference. Bit takes deliberate, blocky steps. Rusty trots with a waving tail. Dash, a lynx in a teal football kit, dribbles a ball as he runs. Dot, a tiny CRT monitor, squashes down like a spring. We wanted each character to be recognizable even at 24 pixels."
       ],
       [
         "A casting call in Settings",
@@ -311,7 +311,7 @@ export const posts: Post[] = [
     date: "2026-12-22", category: "Workflows", image: "focus", guide: "tasks",
     sections: [
       ["Give the session a finish line", "You’re comparing three venues for a community screening. You’ve opened a dozen tabs, but the decision comes down to capacity, cost and accessibility. Press Ctrl+Shift+K and make a task called Shortlist two venues. Add a subtask for each question.", "If you’re waiting for a venue to answer, mark that task as blocked. Give the follow-up a date and time. The next time you open a tab, the due summary can remind you to check the reply."],
-      ["Make a short blocklist", "In Settings → Time and Focus, choose a session length and add the sites most likely to interrupt the comparison. The rule covers subdomains, so check whether a site also hosts a tool you need. Start a focus round and leave your venue pages open."],
+      ["Make a short blocklist", "In Settings → Time, choose a session length and add the sites most likely to interrupt the comparison. The rule covers subdomains, so check whether a site also hosts a tool you need. Start a focus round and leave your venue pages open."],
       ["Use the break to decide", "When the timer ends, write down which question remains. If you still need another round, enable repeating breaks. Micro offers a longer break after every fourth round."],
       ["Check where the time went", "If you’ve enabled website time, press Ctrl+Shift+F and filter the report by site. A site you opened repeatedly for a few seconds might deserve a place on the next blocklist. Time is recorded locally while Micro is in front. You can change the retention period or turn tracking off."]
     ]

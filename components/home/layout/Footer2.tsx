@@ -1,3 +1,4 @@
+import RepoStars from "@/components/RepoStars";
 import Link from "next/link";
 import SectionLink from "./SectionLink";
 import ThemePicker from "./ThemePicker";
@@ -23,10 +24,10 @@ export default function Footer2() {
               href="https://github.com/MicroBrowser/Micro"
               target="_blank"
               rel="noreferrer"
-              aria-label="MicroBrowser on GitHub"
-              className="mt-6 inline-flex size-10 items-center justify-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:border-ink/25 hover:text-ink"
+              title="MicroBrowser on GitHub"
+              className="mt-6 inline-flex h-10 gap-2 px-3 items-center justify-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:border-ink/25 hover:text-ink"
             >
-              <Size19pxIcon />
+              <Size19pxIcon /><span className="sr-only">Micro on GitHub</span><RepoStars />
             </a>
           </div>
 

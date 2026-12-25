@@ -39,16 +39,16 @@ export const groups = [
     ],
   },
   {
-    id: "organize", title: "Tasks, time and focus", guide: "tasks",
+    id: "organize", title: "Tasks and Time", guide: "tasks",
     items: [
       ["Tasks", "Open Tasks with Ctrl+Shift+K. Capture a page for later, add subtasks, set priorities and organize lists or keep a task unfiled."],
       ["Planning", "Switch between lists and boards, search tasks, mark blocked work, set due dates and optional times, and check what’s due on a new tab."],
       ["Task views", "Check the Inbox for unfiled tasks, Today for overdue work and Upcoming for future deadlines. Review completed work separately."],
       ["Task cleanup", "Complete tasks, review discarded items in Trash and confirm before emptying it."],
       ["Focus sessions", "Choose a daily target, set short and long breaks and follow the countdown across tabs. Reading time counts by default. On Windows you can pause credit after five minutes of inactivity."],
-      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Time and Focus."],
+      ["Focus blocklist", "Keep distracting sites and their subdomains out of reach during focus rounds. Edit the list in Settings → Time."],
       ["Website time", "Press Ctrl+Shift+F to review time and visits by site. Choose a time range, filter sites and set how long records stay on this device."],
-      ["Optional tools", "Turn off Pets, Notes, Tasks or Time and Focus on their own Settings pages without erasing saved data. Turning off Time and Focus ends the session and pauses tracking."],
+      ["Optional tools", "Turn off Pets, Notes, Tasks or Time on their own Settings pages without erasing saved data. Turning off Time ends the session and pauses tracking."],
     ],
   },
   {

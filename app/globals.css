@@ -227,15 +227,15 @@
       radial-gradient(ellipse 44% 40% at 20% 38%, #339dffbd, transparent 84%),
       radial-gradient(ellipse 48% 40% at 78% 46%, #884bffbb, transparent 86%),
       radial-gradient(ellipse 50% 58% at 45% 80%, #26baffab, transparent);
-    animation: sky-drift 18s ease-in-out infinite alternate;
+    animation: sky-drift 12s ease-in-out -3s infinite alternate;
   }
-  :root[data-theme="light"] .hero-sky::before { opacity:.24; }
+  :root[data-theme="light"] .hero-sky::before { opacity:.48; }
   .hero-sky::after {
     background:
       radial-gradient(ellipse 78% 55% at 65% -10%, transparent 63%, #a8acff26 85%, #b1d7ff66 96%, transparent 100%),
       radial-gradient(ellipse 64% 65% at 0 97%, transparent 65%, #38daff4d 88%, #bffaff66 96%, transparent 100%),
       radial-gradient(ellipse 52% 60% at 105% 85%, transparent 50%, #8980ff73 92%, transparent 100%);
-    animation: sky-wave 14s ease-in-out infinite alternate;
+    animation: sky-wave 10s ease-in-out -2s infinite alternate;
   }
   .hero-grain {
     background: url("/grain.svg") repeat;

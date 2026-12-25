@@ -63,7 +63,7 @@ const updates = [
   },
   {
     date: "2026-12-21",
-    title: "Notes, Tasks and Time and Focus",
+    title: "Notes, Tasks and Time",
     features: [
       "Write Markdown beside a page with Ctrl+Shift+E. Capture a source link, dock Notes on the left or float the editor over another tab.",
       "Open Tasks with Ctrl+Shift+K. Organize lists and boards, schedule tasks, mark blocked work and see what’s due on a new tab.",
