@@ -1,4 +1,4 @@
-.track { position: relative; height: 370svh; color: white; background: #09090b; }
+.track { position: relative; height: 245svh; color: white; background: #09090b; }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
 .stage::after {
   content: "";
