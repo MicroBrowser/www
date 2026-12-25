@@ -1,3 +1,4 @@
+import FeatureIcon from "@/components/icons/FeatureIcon";
 import Link from "next/link";
 import HowItWorksScrollState from "./HowItWorksScrollState";
 import BrowserDemo, { SpacesPreview } from "./BrowserDemo";
@@ -19,7 +20,7 @@ export default function HowItWorksSection() {
         <ol data-reveal style={{ transitionDelay: "120ms" }} className="sticky top-[17vh] hidden flex-col gap-6 self-start lg:flex">
           {steps.map(([slug,title,detail], i) => (
             <li key={slug} className={"border-l-2 pl-6 transition-colors duration-300 " + (i ? "border-transparent" : "border-ink")}>
-              <span className={"block font-mono text-[11px] tracking-widest " + (i ? "text-ink/25" : "text-ink/50")}>0{i+1}</span>
+              <span className={"flex items-center gap-2.5 text-xs font-medium tabular-nums transition-colors " + (i ? "text-ink/25" : "text-ink/50")}><FeatureIcon name={slug} size={21} />0{i+1}</span>
               <h3 className={"h3-display mt-1.5 transition-colors duration-300 " + (i ? "text-ink/30" : "text-ink/85")}><a href={"#preview-" + slug}>{title}</a></h3>
               <div className={"grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none " + (i ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100")}>
                 <p className="p2-body overflow-hidden pt-2.5 text-ink/70">{detail}</p>
@@ -31,7 +32,7 @@ export default function HowItWorksSection() {
           {steps.map(([slug,title,detail], i) => (
             <div id={"preview-" + slug} data-index={i} key={slug} className="scroll-mt-[12vh] lg:min-h-[60vh]">
               <div data-reveal className="mb-7 lg:hidden">
-                <span className="caption text-ink/50">0{i+1}</span>
+                <span className="flex items-center gap-2.5 text-xs text-ink/60"><FeatureIcon name={slug} size={21} />0{i+1}</span>
                 <h3 className="h3-display mt-2">{title}</h3>
                 <p className="p2-body mt-3 text-ink/65">{detail}</p>
               </div>
