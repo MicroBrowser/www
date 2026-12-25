@@ -10,3 +10,9 @@ This repository contains the source for [microbrowser.app](https://microbrowser.
 The site is built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) and [Tailwind CSS](https://tailwindcss.com/).
 
 To run the site locally or contribute a change, see the [contributing guide](CONTRIBUTING.md).
+
+## License
+
+The source code for [microbrowser.app](https://microbrowser.app) is licensed under the [Mozilla Public License 2.0](LICENSE). The [Micro browser](https://github.com/MicroBrowser/Micro) uses the same license in its own repository.
+
+Parts of this site adapt code from [Zephium’s website](https://github.com/zephium-browser/website). See [Third-party notices](NOTICE.md) for attribution and separate asset licenses.

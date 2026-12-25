@@ -19,6 +19,7 @@ const columns = [
     ["Website source", "https://github.com/MicroBrowser/www"], ["Report an issue", repo + "/issues"],
   ] },
   { title: "Legal", links: [
+    ["Website license", "https://github.com/MicroBrowser/www/blob/main/LICENSE"],
     ["Privacy", "/docs/privacy"], ["Security", "/security"], ["Browser license", repo + "/blob/main/LICENSE"],
   ] },
 ];
@@ -60,7 +61,7 @@ export default function Footer2() {
         ))}
       </div>
       <div className={`container-page ${styles.base}`}>
-        <p>© {new Date().getFullYear()} MicroBrowser. Browser licensed under MPL 2.0.</p>
+        <p>© {new Date().getFullYear()} MicroBrowser. Browser and website code licensed under MPL 2.0.</p>
         <p>Made by <a href="https://github.com/MicroBrowser">MicroBrowser contributors</a></p>
       </div>
     </footer>

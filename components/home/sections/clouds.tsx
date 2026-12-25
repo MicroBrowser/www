@@ -5,7 +5,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import styles from "./clouds.module.css";
 
 /*
- * The sky: Zephium's own picture (the new tab's day sky, before it is baked),
+ * The site's sunset image,
  * kept alive by one shader. The clouds breathe on a slow current; they lean
  * with the pointer by their depth (bright, low cloud is near, the open blue
  * is far); and the pointer's wake stirs them, the way a hand moves air,
