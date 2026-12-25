@@ -44,6 +44,13 @@ body:has(.docs-shell) {
 .guide-search kbd { font-size: 11px; border: 1px solid var(--line); padding: 2px 5px; }
 .guide-search button { display: none; }
 #guide-list { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: transparent transparent; }
+/* Keep the rail continuous below the last group and align every divider with it. */
+#guide-list {
+  margin-left: 7px;
+  background-image: linear-gradient(var(--line), var(--line));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+}
 #guide-list > div { border-bottom: 1px solid var(--line); }
 #guide-list button { font-weight: 500; padding-block: 13px; cursor: pointer; }
 #guide-list button svg:last-child { margin-left: auto; width: 14px; }
@@ -123,7 +130,7 @@ body:has(.docs-shell) {
   .guide-search { min-width: 0; padding: 0 10px; min-height: 39px; margin-block:7px; width:calc(100% - 8px); margin-right:8px; }
   .guide-search kbd { display:none; }
   .guide-search button { display: block; }
-  #guide-list { position: absolute; inset: 100% 0 auto; max-height: 58dvh; background: var(--paper); box-shadow: 0 14px 30px #0002; }
+  #guide-list { position: absolute; inset: 100% 0 auto; max-height: 58dvh; background-color: var(--paper); box-shadow: 0 14px 30px #0002; }
   #guide-list[data-open=false] { display: none; }
   .guide-page article { padding: 28px 20px 5rem; }
   .guide-title { flex-wrap: wrap; gap: 4px 10px; }
@@ -173,10 +180,8 @@ body:has(.docs-shell) {
 
 .docs-shell { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
 #guide-list :is(button,a) {
-  margin-left: 7px;
-  width: calc(100% - 7px);
   padding-left: 12px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid transparent;
 }
 #guide-list > div > div a { padding-left: 40px; }
 #guide-list :is(button,a):is(:hover,:focus-visible,[aria-current="page"]) {
