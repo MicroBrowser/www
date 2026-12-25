@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
-import FocusStory, { storySteps } from "./FocusStory";
 import styles from "./BrowserDemo.module.css";
 
 type Tab = [icon: string, title: string];
@@ -202,21 +201,27 @@ function visitPage(history: number[][], ids: number[]) {
   return [...history.slice(-19), ids];
 }
 
-export default function BrowserDemo({ searchPreview = false, splitPreview = false, step = 0 }: { step?: number; searchPreview?: boolean; splitPreview?: boolean }) {
+type DemoProps = {
+  searchPreview?: boolean;
+  splitPreview?: boolean;
+  windowClass?: string;
+  renderToggle?: (split: boolean, toggle: () => void) => React.ReactNode;
+};
+
+export default function BrowserDemo({ searchPreview = false, splitPreview = false, windowClass, renderToggle }: DemoProps) {
   const root = useRef<HTMLDivElement>(null);
   const [history, setHistory] = useState([splitPreview ? [1, 2] : searchPreview ? [0] : [pages.length]]);
   const [search, setSearch] = useState(searchPreview);
-  const [manual, setManual] = useState<number | null>(null);
-  const story = !searchPreview && !splitPreview && !search && manual !== step ? storySteps[step] : undefined;
-  const active = story ? [story.tab ?? pages.length] : history[history.length - 1];
+  const active = history[history.length - 1];
   const [forward, setForward] = useState<number[][]>([]);
   const [revision, setRevision] = useState(0);
   const [collapsed, setCollapsed] = useState(false);
 
   const [tabs, setTabs] = useState<Tab[]>(searchPreview || splitPreview ? pages : [...pages, ["site", "New Tab"]]);
   const [ratio, setRatio] = useState(50);
+
+
   function show(ids: number[]) {
-    setManual(step);
     setRatio(50);
     setSearch(false);
     setForward([]);
@@ -228,11 +233,9 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
   }
   const toggleIcon = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="16" rx="3"/><path d="M7 2v16"/></svg>;
   const split = active.length === 2;
-  return (
+  const browser = (
     <div ref={root} className={styles.browser} role="group" aria-label="Interactive MicroBrowser preview"
-      onPointerDown={e => { if ((e.target as Element).closest("button,input")) setManual(step); }}
       onKeyDown={e => {
-        setManual(step);
         if (e.ctrlKey && e.key.toLowerCase() === "l") { e.preventDefault(); openSearch(); }
       }}>
       {search && <SearchDemo tabs={tabs} close={() => {
@@ -256,13 +259,13 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
           </button>
         </div>
         <button className={styles.address} aria-label="Search or edit address" onClick={openSearch}>
-          <SearchIcon/><span>{story?.address ?? urls[active[0]] ?? "Search or enter URL"}</span><kbd>Ctrl+L</kbd>
+          <SearchIcon/><span>{urls[active[0]] ?? "Search or enter URL"}</span><kbd>Ctrl+L</kbd>
         </button>
-        <Sidebar hero index={0} tabs={story ? tabs.map((tab, i): Tab => i === pages.length ? ["site", story.title] : tab) : tabs} active={active} select={i => show([i])}
+        <Sidebar hero index={0} tabs={tabs} active={active} select={i => show([i])}
           add={() => { setTabs([...tabs, ["site", "New Tab"]]); show([tabs.length]); }} />
         <div className={styles.controls}>
           <button type="button" aria-pressed={split} aria-label="Split view"
-            onClick={() => show(split ? [active[0]] : [active[0], (active[0] + 1) % pages.length])}>
+            onClick={() => show(split ? [active[0]] : active[0] >= pages.length ? [3, 2] : [active[0], (active[0] + 1) % pages.length])}>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14"/></svg>
             <span>Split view</span>
           </button>
@@ -270,20 +273,19 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
       </div>
       <div key={revision} className={styles.views}>
         {active.map((i, pos) => (
-          <Fragment key={story ? "story" : i}>
+          <Fragment key={i}>
             {pos === 1 && (
               <input type="range" className={styles.divider} aria-label="Split pane size"
                 min={32} max={68} value={ratio}
                 onChange={e => { setRatio(Number(e.target.value)); }} />
             )}
             <div className={styles.pane} style={{ flexGrow: split ? (pos ? 100 - ratio : ratio) / 50 : 1 }}>
-            {story && <FocusStory step={step} />}
-            {story && step > 1 ? null : i === 0 ? (
+            {i === 0 ? (
               <Image src="/demo/home-dark.webp" alt="MicroBrowser website preview" fill unoptimized loading="eager" fetchPriority="high" />
             ) : i === 1 ? <YouTubePreview /> : i === 2 ? <GitHubPreview /> : i < pages.length ?
               <Image src={"/demo/" + pages[i][0] + (split ? "-narrow" : "") + ".webp"} alt={pages[i][1] + " website preview"} fill
                 unoptimized loading="eager" /> :
-              <div className={styles.newTab} inert={Boolean(story && step)}>
+              <div className={styles.newTab}>
                 <span>Good morning</span>
                 <strong>9:41 AM</strong>
                 <button onClick={openSearch}><SearchIcon />Search or enter a website</button>
@@ -295,4 +297,9 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
       </div>
     </div>
   );
+  if (!windowClass) return browser;
+  return <>
+    <div className={windowClass}>{browser}</div>
+    {renderToggle?.(split, () => show(split ? [pages.length] : [3, 2]))}
+  </>;
 }

@@ -165,6 +165,9 @@
   border: 0;
   background: linear-gradient(currentColor 0 0) center / 2px 55% no-repeat, var(--tone);
 }
+.divider:focus-visible { outline:none; }
+.divider:focus-visible::-webkit-slider-thumb { outline:2px solid #91b7ff; outline-offset:2px; }
+.divider:focus-visible::-moz-range-thumb { outline:2px solid #91b7ff; outline-offset:2px; }
 .views:has(.divider:active) .pane { transition: none; }
 
 .browser { position: relative; text-align: left; }
@@ -267,7 +270,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .newTab, .search { animation: reveal .35s ease-out; }
 }
-@media (max-width: 580px) and (min-height: 561px) {
+@media (max-width: 600px) {
   :global(.hero-window) .rail { width: 34%; }
   :global(.hero-window) .rail .panel { font-size: 8cqw; }
   :global(.hero-window) .rail .tabs button { height: 21cqw; }
