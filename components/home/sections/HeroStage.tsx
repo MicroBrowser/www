@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { storySteps } from "./FocusStory";
 import BrowserDemo from "./BrowserDemo";
 import { Clouds } from "./clouds";
 import styles from "./HeroStage.module.css";
 
 export default function HeroStage({ children }: { children: ReactNode }) {
+  const [step, setStep] = useState(0);
   const track = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -22,14 +24,21 @@ export default function HeroStage({ children }: { children: ReactNode }) {
       frame = 0;
       const bounds = scene.getBoundingClientRect();
       const progress = travel ? clamp(-bounds.top / travel) : 0;
-      const intro = ease(clamp(progress / .57));
-      const dusk = ease(clamp((progress - .52) / .4));
+      const intro = ease(clamp(progress / .14));
+      const chapter = clamp((progress - .21) / .75);
+      const playhead = chapter * (storySteps.length - 1);
+      const index = Math.min(storySteps.length - 2, Math.floor(playhead));
+      // Let the pointer settle before the next action, even when scrolling back.
+      const reach = ease(clamp((playhead - index) / .7));
+      lens.style.setProperty("--reach", String(reach));
+      setStep(progress < .21 ? 0 : index + 1);
+      const dusk = ease(clamp((progress - .89) / .11));
       // Match the speed of the page when the sticky stage releases.
-      const exit = clamp((progress - .8) / .2);
-      const lift = distance * intro + travel * .1 * exit * exit;
-      copy.style.opacity = String(1 - ease(clamp(progress / .33)));
+      const exit = clamp((progress - .95) / .05);
+      const lift = distance * intro + travel * .025 * exit * exit;
+      copy.style.opacity = String(1 - ease(clamp(progress / .095)));
       copy.style.transform = "translateY(" + (-80 * intro) + "px)";
-      copy.inert = progress >= .33;
+      copy.inert = progress >= .095;
       lens.style.transform = "translateY(" + (-lift) + "px) scale(" + (.96 + .04 * intro - .025 * ease(exit)) + ")";
       stage.style.setProperty("--dusk", String(dusk));
       document.documentElement.toggleAttribute("data-past-sky",
@@ -69,10 +78,13 @@ export default function HeroStage({ children }: { children: ReactNode }) {
       <div className={styles.stage} data-stage>
         <Clouds />
         <div className={styles.copy} data-copy>{children}</div>
-        <div className={styles.lens} data-lens>
+        <div className={styles.lens} data-lens data-chapter={step}>
           <div className="hero-window aspect-[1.6] overflow-hidden rounded-[1.4%/2.2%]  [container-type:inline-size]">
-            <BrowserDemo />
+            <BrowserDemo step={step} />
           </div>
+          {step > 0 && <div className={styles.caption} key={step}>
+            <span>{step} / {storySteps.length - 1}</span> {storySteps[step].caption}
+          </div>}
         </div>
       </div>
     </section>

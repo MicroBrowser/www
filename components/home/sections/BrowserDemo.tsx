@@ -21,7 +21,7 @@ const spaces: {name: string; pins: Tab[]; tabs: Tab[]}[] = [
   { name: "Everyday", pins: [["spotify","Spotify"],["yt","YouTube"],["food","Recipes"],["wiki","Wikipedia"]],
     tabs: [["spotify","Morning playlist"],["food","Weeknight recipes"],["docs","Shopping list"],["yt","Watch later"],["wiki","Reading list"]] },
 ];
-const tour = storySteps.map(({ tab }) => [tab ?? pages.length]);
+
 const pinned = [1, 2, 4, 3];
 
 function Icon({ id }: { id: string }) {
@@ -165,7 +165,7 @@ function SearchIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="5.8"/><path d="m12 12 5 5"/></svg>;
 }
 
-function YouTubePreview({ onPlay }: { onPlay: () => void }) {
+function YouTubePreview() {
   const [playing, play] = useState(false);
   return (
     <div className={styles.youtube}>
@@ -174,7 +174,7 @@ function YouTubePreview({ onPlay }: { onPlay: () => void }) {
         <iframe title="NASA splashdown on YouTube" src="https://www.youtube.com/embed/PLc3_vxTNmM?autoplay=1&mute=1&playsinline=1"
           allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
       ) : (
-        <button aria-label="Play NASA splashdown on YouTube" onClick={() => { play(true); onPlay(); }}>
+        <button aria-label="Play NASA splashdown on YouTube" onClick={() => { play(true); }}>
           <Icon id="youtube" />
         </button>
       )}
@@ -202,72 +202,21 @@ function visitPage(history: number[][], ids: number[]) {
   return [...history.slice(-19), ids];
 }
 
-export default function BrowserDemo({ searchPreview = false, splitPreview = false }: { searchPreview?: boolean; splitPreview?: boolean }) {
+export default function BrowserDemo({ searchPreview = false, splitPreview = false, step = 0 }: { step?: number; searchPreview?: boolean; splitPreview?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  const [history, setHistory] = useState([splitPreview ? [1, 2] : searchPreview ? [0] : tour[0]]);
-  const active = history[history.length - 1];
+  const [history, setHistory] = useState([splitPreview ? [1, 2] : searchPreview ? [0] : [pages.length]]);
+  const [search, setSearch] = useState(searchPreview);
+  const [manual, setManual] = useState<number | null>(null);
+  const story = !searchPreview && !splitPreview && !search && manual !== step ? storySteps[step] : undefined;
+  const active = story ? [story.tab ?? pages.length] : history[history.length - 1];
   const [forward, setForward] = useState<number[][]>([]);
   const [revision, setRevision] = useState(0);
   const [collapsed, setCollapsed] = useState(false);
-  const [search, setSearch] = useState(searchPreview);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [interaction, setInteraction] = useState(0);
-  const [watching, setWatching] = useState(false);
-  const playing = !watching && !splitPreview && !searchPreview && !search && !reducedMotion;
+
   const [tabs, setTabs] = useState<Tab[]>(searchPreview || splitPreview ? pages : [...pages, ["site", "New Tab"]]);
   const [ratio, setRatio] = useState(50);
-  const [step, setStep] = useState(0);
-  const story = playing && !interaction ? storySteps[step] : undefined;
-
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setReducedMotion(motion.matches);
-    syncMotion();
-    motion.addEventListener("change", syncMotion);
-    return () => motion.removeEventListener("change", syncMotion);
-  }, []);
-
-  useEffect(() => {
-    if (!playing || interaction || !root.current) return;
-    let timer: number;
-    let visible = false;
-    function update() {
-      clearTimeout(timer);
-      if (visible && !document.hidden) timer = window.setTimeout(() => {
-        const index = (step + 1) % tour.length;
-        setStep(index);
-        setRatio(50);
-        const next = tour[index];
-        setHistory(prev => visitPage(prev, next));
-        setForward([]);
-      }, storySteps[step].duration);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    observer.observe(root.current);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, [playing, interaction, step]);
-
-  useEffect(() => {
-    if (!interaction || !playing) return;
-    const resume = window.setTimeout(() => {
-      setHistory([tour[0]]);
-      setForward([]);
-      setStep(0);
-      setInteraction(0);
-    }, 12000);
-    return () => clearTimeout(resume);
-  }, [interaction, playing]);
-
   function show(ids: number[]) {
-    setWatching(false);
+    setManual(step);
     setRatio(50);
     setSearch(false);
     setForward([]);
@@ -281,9 +230,9 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
   const split = active.length === 2;
   return (
     <div ref={root} className={styles.browser} role="group" aria-label="Interactive MicroBrowser preview"
-      onPointerDown={e => { if ((e.target as Element).closest("button,input")) setInteraction(n => n + 1); }}
+      onPointerDown={e => { if ((e.target as Element).closest("button,input")) setManual(step); }}
       onKeyDown={e => {
-        setInteraction(n => n + 1);
+        setManual(step);
         if (e.ctrlKey && e.key.toLowerCase() === "l") { e.preventDefault(); openSearch(); }
       }}>
       {search && <SearchDemo tabs={tabs} close={() => {
@@ -321,19 +270,20 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
       </div>
       <div key={revision} className={styles.views}>
         {active.map((i, pos) => (
-          <Fragment key={i}>
+          <Fragment key={story ? "story" : i}>
             {pos === 1 && (
               <input type="range" className={styles.divider} aria-label="Split pane size"
                 min={32} max={68} value={ratio}
                 onChange={e => { setRatio(Number(e.target.value)); }} />
             )}
             <div className={styles.pane} style={{ flexGrow: split ? (pos ? 100 - ratio : ratio) / 50 : 1 }}>
-            {story && step > 0 ? <FocusStory step={step} /> : i === 0 ? (
+            {story && <FocusStory step={step} />}
+            {story && step > 1 ? null : i === 0 ? (
               <Image src="/demo/home-dark.webp" alt="MicroBrowser website preview" fill unoptimized loading="eager" fetchPriority="high" />
-            ) : i === 1 ? <YouTubePreview onPlay={() => setWatching(true)} /> : i === 2 ? <GitHubPreview /> : i < pages.length ?
+            ) : i === 1 ? <YouTubePreview /> : i === 2 ? <GitHubPreview /> : i < pages.length ?
               <Image src={"/demo/" + pages[i][0] + (split ? "-narrow" : "") + ".webp"} alt={pages[i][1] + " website preview"} fill
                 unoptimized loading="eager" /> :
-              <div className={styles.newTab}>
+              <div className={styles.newTab} inert={Boolean(story && step)}>
                 <span>Good morning</span>
                 <strong>9:41 AM</strong>
                 <button onClick={openSearch}><SearchIcon />Search or enter a website</button>
