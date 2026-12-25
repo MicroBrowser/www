@@ -1,3 +1,5 @@
+import BrowserLabel from "./BrowserLabel";
+
 const products = ["Micro", "Chrome", "Edge", "Firefox", "Brave"] as const;
 const repo = "https://github.com/MicroBrowser/Micro";
 const chrome = "https://support.google.com/chrome/answer/";
@@ -27,7 +29,7 @@ const rows: [string, Cell, Cell, Cell, Cell, Cell][] = [
 ];
 
 function Product({ index }: { index: number }) {
-  return products[index];
+  return <BrowserLabel name={products[index]} />;
 }
 
 function format(value: Reading, unit: string) {

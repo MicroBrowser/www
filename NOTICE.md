@@ -17,7 +17,7 @@ The adaptations include the navigation styles, sky shader, reveal animations, co
 
 ## Product names and icons
 
-The browser comparison and example tabs use product names for identification. Demo favicons are original pictograms. The GitHub mark links to the project on GitHub and is subject to [GitHub’s logo policy](https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy).
+The browser comparison and example tabs use product names for identification. The demos use site icons for YouTube, GitHub, Google Calendar, Google Docs, Google Maps, Figma, Notion, Spotify, Wikipedia, MDN, The Met and the National Park Service. Browser marks identify Chrome, Edge, Firefox, Brave and [Helium](https://helium.computer/). These marks belong to their respective owners. The Edge artwork includes its [Microsoft license](public/browser-logos/edge.LICENSE.txt). The GitHub mark links to the project on GitHub and is subject to [GitHub’s logo policy](https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy).
 
 ## Fonts and other assets
 
