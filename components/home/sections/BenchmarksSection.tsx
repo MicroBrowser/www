@@ -1,80 +1,112 @@
 import BrowserLabel from "./BrowserLabel";
+import { browsers } from "./windowsResults";
 
-const products = ["Micro", "Chrome", "Edge", "Firefox", "Brave"] as const;
+const metrics = [
+  { key: "startup", title: "Time to first window", unit: "ms" },
+  { key: "memory", title: "Idle memory", unit: "MB" },
+  { key: "disk", title: "App size on disk", unit: "MB" },
+  { key: "processes", title: "Idle processes", unit: "" },
+] as const;
+
+function ComparisonCharts() {
+  return (
+    <div className="mt-9 grid gap-4 md:grid-cols-2">
+      {metrics.map(({ key, title, unit }) => {
+        const ordered = [...browsers].sort((a, b) => a[key] - b[key]);
+        const max = ordered[ordered.length - 1][key];
+        return (
+          <div key={key} className="rounded-2xl border bg-white/[.02] p-5 sm:p-7">
+            <h3 className="mb-5 text-xl font-medium tracking-tight">{title}</h3>
+            <ul className="space-y-4">
+              {ordered.map(browser => (
+                <li key={browser.name} className={"flex items-center gap-3 text-sm tabular-nums " +
+                  (browser.name === "Micro" ? "font-semibold text-accent" : "text-ink/80")}>
+                  <span className="w-[5.5rem] shrink-0"><BrowserLabel name={browser.name} /></span>
+                  <span aria-hidden="true" className="h-2 grow rounded-full bg-white/5">
+                    <span className={"block h-full min-w-1 rounded-full " +
+                      (browser.name === "Micro" ? "bg-accent" : "bg-white/35")}
+                      style={{ width: browser[key] / max * 100 + "%" }} />
+                  </span>
+                  <span className="w-[5.75rem] shrink-0 text-right">{browser[key]} {unit}</span>
+                </li>
+              ))}
+            </ul>
+            {key === "startup" && (
+              <p className="mt-5 border-t pt-4 text-sm leading-relaxed text-ink/75">
+                <span className="font-medium text-accent">Planned for the next release</span>
+                {" · "}Faster, more consistent startup for Micro.
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Method() {
+  return (
+    <details className="my-6 rounded-xl border px-5 text-sm leading-relaxed text-ink/75">
+      <summary className="cursor-pointer py-4 font-medium text-ink">How we measured</summary>
+      <div className="max-w-4xl space-y-3 pb-5">
+        <p>December 26, 2026 · Windows 11 Pro · 8 GB RAM. We opened a private window with no website loaded. Micro showed its new tab screen. Other browsers received an about:blank address. We used fresh profiles, discarded one warm-up launch and took the median of three runs for each metric.</p>
+        <p>Timing starts when we launch the process and stops when Windows reports its first main window. The page may still be loading. We sampled private RAM (working set) and process count 30 seconds later, including child processes such as WebView2. Shared memory is excluded.</p>
+        <p>App size counts files in the application folder once per file, excluding cached installers, user profiles and separately installed runtimes. Micro relies on Windows WebView2. Chrome, Firefox and Helium were measured from unpacked distributions. One MB is one million bytes.</p>
+        <p>Startup and memory use can vary between launches. These are the ranges we recorded.</p>
+        <ul className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
+          {browsers.map(browser => (
+            <li key={browser.name}>
+              <strong className="block font-medium text-ink">{browser.edition} {browser.version}</strong>
+              {browser.timeRange} ms · {browser.ramRange} MB
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  );
+}
+
+const helium = "https://helium.computer/";
 const repo = "https://github.com/MicroBrowser/Micro";
 const chrome = "https://support.google.com/chrome/answer/";
 const edge = "https://support.microsoft.com/en-us/edge/";
 const firefox = "https://support.mozilla.org/en-US/kb/";
 const diagnostics = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy";
 
-type Reading = number | null;
-type Measurements = [Reading, Reading, Reading, Reading, Reading];
-// Only populate a row with matched Windows runs from the same device.
-const measurements: { title: string; unit: string; values: Measurements }[] = [
-  { title: "Memory at rest", unit: "MiB", values: [null, null, null, null, null] },
-  { title: "Processes at rest", unit: "", values: [null, null, null, null, null] },
-  { title: "The app on disk", unit: "MiB", values: [null, null, null, null, null] },
-];
-
 type Cell = string | [string, string];
-const rows: [string, Cell, Cell, Cell, Cell, Cell][] = [
-  ["Engine", ["WebView2", repo], "Blink", "Blink", "Gecko", "Blink"],
-  ["Spaces", ["Yes", "/docs/tabs"], ["Tab groups", chrome+"2391819"], ["Workspaces", edge+"getting-started-with-microsoft-edge-workspaces"], ["Tab groups", firefox+"tab-groups"], "Tab groups"],
-  ["Blocks ads by default", ["Yes", "/docs/privacy"], ["Intrusive ads", chrome+"7632919"], ["Tracker protection", edge+"learn-about-tracking-prevention-in-microsoft-edge"], ["Tracker protection", firefox+"enhanced-tracking-protection-firefox-desktop"], ["Yes", "https://brave.com/shields/"]],
-  ["No account needed", "Yes", "Yes", "Yes", "Yes", "Yes"],
-  ["Open source", ["Yes · MPL 2.0", repo+"/blob/main/LICENSE"], "No", "No", ["Yes", "https://github.com/mozilla-firefox/firefox"], ["Yes", "https://github.com/brave/brave-browser"]],
-  ["No telemetry by default", ["No", diagnostics], ["No", chrome+"14746339"], ["No", "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-privacy-whitepaper"], ["No", firefox+"technical-and-interaction-data"], ["No · P3A", "https://brave.com/blog/privacy-preserving-product-analytics-p3a/"]],
-  ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Side by side", chrome+"16971124"], "Split screen", "Split view", "Split view"],
-  ["Inactive tabs", ["Adaptive sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], "Sleeping tabs", "Tab unloading", "Memory Saver"],
+const rows: [string, Cell, Cell, Cell, Cell, Cell, Cell][] = [
+  ["Engine", ["WebView2", repo], "Blink", "Blink", "Gecko", "Blink", "Blink"],
+  ["Spaces", ["Yes", "/docs/tabs"], ["Tab groups", chrome+"2391819"], ["Workspaces", edge+"getting-started-with-microsoft-edge-workspaces"], ["Tab groups", firefox+"tab-groups"], "Tab groups", ["Tab groups", helium]],
+  ["Blocks ads by default", ["Yes", "/docs/privacy"], ["Intrusive ads", chrome+"7632919"], ["Tracker protection", edge+"learn-about-tracking-prevention-in-microsoft-edge"], ["Tracker protection", firefox+"enhanced-tracking-protection-firefox-desktop"], ["Yes", "https://brave.com/shields/"], ["Yes", helium]],
+  ["No account needed", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+  ["Open source", ["Yes · MPL 2.0", repo+"/blob/main/LICENSE"], "No", "No", ["Yes", "https://github.com/mozilla-firefox/firefox"], ["Yes", "https://github.com/brave/brave-browser"], ["Yes", "https://github.com/imputnet/helium"]],
+  ["No telemetry by default", ["No", diagnostics], ["No", chrome+"14746339"], ["No", "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-privacy-whitepaper"], ["No", firefox+"technical-and-interaction-data"], ["No · P3A", "https://brave.com/blog/privacy-preserving-product-analytics-p3a/"], ["Yes", helium]],
+  ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Side by side", chrome+"16971124"], "Split screen", "Split view", "Split view", ["Split view", helium]],
+  ["Inactive tabs", ["Adaptive sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], "Sleeping tabs", "Tab unloading", "Memory Saver", ["Hibernate", helium]],
 ];
-
-function Product({ index }: { index: number }) {
-  return <BrowserLabel name={products[index]} />;
-}
-
-function format(value: Reading, unit: string) {
-  return value === null ? <span aria-label="Not measured">—</span> : [value, unit].join(" ").trim();
-}
 
 export default function BenchmarksSection() {
-  const table = [...rows];
-  measurements.forEach(({title, values, unit}, i) => {
-    const cells: Cell[] = values.map(value => value === null ? "—" : [value, unit].join(" ").trim());
-    table.splice(i + 1, 0, [i === 2 ? "Size on disk" : title, cells[0], cells[1], cells[2], cells[3], cells[4]]);
-  });
   return (
     <section id="benchmarks" className="mx-auto my-24 max-w-[1240px] scroll-mt-24 px-5 text-ink">
-      <h2 data-reveal className="h2-display text-center">How Micro compares on Windows</h2>
-      <p data-reveal className="mx-auto my-6 max-w-2xl text-center text-ink/70">Compare desktop browsers with their standard settings. No account is needed for everyday browsing.</p>
+      <h2 className="h2-display text-center">How Micro compares on Windows</h2>
+      <p className="mx-auto mt-5 max-w-2xl text-center text-ink/75">
+        We tested six browsers on one Windows 11 PC. Shorter bars mean lower values.
+      </p>
+      <ComparisonCharts />
+      <Method />
+      <h3 className="mt-14 mb-5 text-3xl font-semibold tracking-tight">Browser features</h3>
       <div data-reveal="fade" className="overflow-x-auto rounded-2xl border" tabIndex={0} role="region" aria-label="Browser feature comparison">
-        <table className="w-full min-w-[960px] table-fixed text-left text-sm [&_th:first-child]:sticky [&_th:first-child]:left-0 [&_th:first-child]:bg-background">
-          <thead><tr><th scope="col" className="p-4">Windows</th>{products.map((name,i)=><th key={name} scope="col" className={"p-4 font-semibold "+(i===0?"bg-accent/10":"")}><Product index={i} /></th>)}</tr></thead>
-          <tbody>{table.map(([name,...cells])=><tr key={name} className="border-t even:bg-ink/[.025]">
-            <th scope="row" className="p-4 font-medium">{name}</th>
-            {cells.map((cell,i)=><td key={i} className={"p-4 "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>
+        <table className="w-full min-w-[1050px] table-fixed text-left text-sm [&_th:first-child]:sticky [&_th:first-child]:left-0 [&_th:first-child]:bg-background">
+          <thead><tr><th scope="col" className="p-3 sm:p-4">Windows</th>{browsers.map(({name},i)=><th key={name} scope="col" className={"p-3 sm:p-4 font-semibold "+(i===0?"bg-accent/10":"")}><BrowserLabel name={name} /></th>)}</tr></thead>
+          <tbody>{rows.map(([name,...cells])=><tr key={name} className="border-t even:bg-ink/[.025]">
+            <th scope="row" className="p-3 sm:p-4 font-medium">{name}</th>
+            {cells.map((cell,i)=><td key={i} className={"p-3 sm:p-4 "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>
               {typeof cell === "string" ? cell : <a className="underline decoration-ink/20 underline-offset-4 hover:text-accent" href={cell[1]}>{cell[0]}</a>}
             </td>)}
           </tr>)}</tbody>
         </table>
       </div>
       <p data-reveal className="mt-4 text-sm leading-relaxed text-ink/70">Micro has no first-party browsing analytics. WebView2 sends required diagnostics to Microsoft. Open source refers to the browser app. Micro uses the separately distributed WebView2 runtime.</p>
-
-      <h3 data-reveal className="mt-16 font-semibold tracking-tight text-4xl">Weighed on the same device</h3>
-      <p data-reveal className="mt-3 text-ink/70">Windows only for now. Shorter bars are lighter. A dash means we don’t yet have a matching measurement.</p>
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        {measurements.map(({title, unit, values}, index) => {
-          const max = Math.max(1, ...values.map(n => n ?? 0));
-          return <div key={title} data-reveal style={{ "--delay": index * 0.04 + "s" } as React.CSSProperties} className="rounded-2xl border p-5">
-            <h4 className="text-lg font-medium">{title}</h4>
-            <p className="mb-5 text-sm text-ink/65">{title.endsWith("rest") ? "No sites open" : "Installed size"}</p>
-            {values.map((value, i) => <div key={products[i]} className="flex items-center gap-3 py-2 text-sm tabular-nums">
-              <span className="w-24"><Product index={i} /></span>
-              <div className="h-2 flex-1 rounded-full bg-ink/5">{value !== null && <div className="h-full rounded-full bg-accent" style={{width: value / max * 100 + "%"}} />}</div>
-              {format(value, unit)}
-            </div>)}
-          </div>;
-        })}
-      </div>
     </section>
   );
 }
