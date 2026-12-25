@@ -10,7 +10,7 @@ export default function HeroSection() {
     <HeroStage>
       <a href="#benchmarks" className="relative mb-5 inline-flex min-h-9 items-center gap-2 rounded-full border border-white/25 bg-black/20 py-1 pr-3 pl-1 text-sm font-medium shadow-sm backdrop-blur-md transition-colors hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-4">
         <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-900">New</span>
-        Compare six Windows browsers
+        Compare seven Windows browsers
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10m-5-5 5 5-5 5" /></svg>
       </a>
       <h1 className="relative text-center text-[clamp(2.15rem,8.5vw,3.5rem)] sm:whitespace-nowrap sm:text-[min(5.45vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-balance">

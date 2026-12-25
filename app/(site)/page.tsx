@@ -5,7 +5,7 @@ import { absolute, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/",
   "MicroBrowser - A little browser for a lot of the web",
-  "Micro is a free, open-source browser for Windows that takes up 17.11 MB on disk. Compare startup time, memory use and features across six browsers.",
+  "Micro is a free, open-source browser for Windows that takes up 17.11 MB on disk. Compare startup time, memory use and features across seven browsers.",
 );
 
 const schema = {

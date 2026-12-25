@@ -6,6 +6,7 @@ const marks: Record<string, string> = {
   Edge: "/browser-logos/edge.svg",
   Firefox: "/browser-logos/firefox.png",
   Brave: "/browser-logos/brave-mark.svg",
+  Zen: "/browser-logos/zen.png",
   Helium: "/browser-logos/helium.png",
 };
 

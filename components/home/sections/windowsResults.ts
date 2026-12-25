@@ -7,6 +7,7 @@ const results = [
   { name: "Firefox", edition: "Firefox", version: "162.0.2", disk: 379.24, trials: [[667, 709.97, 11], [537, 743.54, 11], [634, 760.91, 11]] },
   { name: "Brave", edition: "Brave", version: "1.101.68", disk: 576.17, trials: [[664, 152.54, 7], [448, 150.33, 7], [595, 130.48, 7]] },
   { name: "Helium", edition: "Helium", version: "0.23.4.1", disk: 445.03, trials: [[426, 853.58, 9], [397, 551.1, 10], [493, 690.36, 10]] },
+  { name: "Zen", edition: "Zen Browser", version: "1.28b", disk: 457.61, trials: [[738, 554.23, 10], [660, 505.76, 10], [571, 482.82, 10]] },
 ];
 
 export const browsers = results.map(({ trials, ...browser }) => {
