@@ -1,3 +1,4 @@
+import BrowserLabel from "./BrowserLabel";
 import { browsers } from "./windowsResults";
 
 const metrics = [
@@ -20,7 +21,7 @@ function ComparisonCharts() {
               {ordered.map(browser => (
                 <li key={browser.name} className={"flex items-center gap-3 text-sm tabular-nums " +
                   (browser.name === "Micro" ? "font-semibold text-accent" : "text-ink/80")}>
-                  <span className="w-14 shrink-0">{browser.name}</span>
+                  <span className="w-[5.5rem] shrink-0"><BrowserLabel name={browser.name} /></span>
                   <span aria-hidden="true" className="h-2 grow rounded-full bg-white/5">
                     <span className={"block h-full min-w-1 rounded-full " +
                       (browser.name === "Micro" ? "bg-accent" : "bg-white/35")}
@@ -96,7 +97,7 @@ export default function BenchmarksSection() {
       <h3 className="mt-14 mb-5 text-3xl font-semibold tracking-tight">Browser features</h3>
       <div data-reveal="fade" className="overflow-x-auto rounded-2xl border" tabIndex={0} role="region" aria-label="Browser feature comparison">
         <table className="w-full min-w-[1050px] table-fixed text-left text-sm [&_th:first-child]:sticky [&_th:first-child]:left-0 [&_th:first-child]:bg-background">
-          <thead><tr><th scope="col" className="p-3 sm:p-4">Windows</th>{browsers.map(({name},i)=><th key={name} scope="col" className={"p-3 sm:p-4 font-semibold "+(i===0?"bg-accent/10":"")}>{name}</th>)}</tr></thead>
+          <thead><tr><th scope="col" className="p-3 sm:p-4">Windows</th>{browsers.map(({name},i)=><th key={name} scope="col" className={"p-3 sm:p-4 font-semibold "+(i===0?"bg-accent/10":"")}><BrowserLabel name={name} /></th>)}</tr></thead>
           <tbody>{rows.map(([name,...cells])=><tr key={name} className="border-t even:bg-ink/[.025]">
             <th scope="row" className="p-3 sm:p-4 font-medium">{name}</th>
             {cells.map((cell,i)=><td key={i} className={"p-3 sm:p-4 "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>

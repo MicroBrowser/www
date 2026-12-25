@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const pages = ["Trail guide", "Packing list", "Cabin options", "Train times", "Weekend map"];
@@ -50,7 +51,7 @@ function FloatingVideo() {
               src="https://www.youtube.com/embed/PLc3_vxTNmM?autoplay=1&mute=1&playsinline=1" />
           ) : (
             <button className="flex size-full cursor-pointer flex-col items-center justify-center gap-3 bg-zinc-950 text-sm text-white" onClick={() => play(true)}>
-              <span aria-hidden="true" className="rounded-xl bg-red-600 px-6 py-2 text-xl">▶</span>
+              <Image src="/demo/icons/youtube.svg" alt="" width={54} height={38} unoptimized />
               Play NASA splashdown on YouTube
             </button>
           )}
