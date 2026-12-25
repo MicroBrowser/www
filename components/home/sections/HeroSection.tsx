@@ -1,42 +1,23 @@
-"use client";
-
-import { useEffect } from "react";
 import GithubIcon from "@/components/icons/Size19pxIcon";
+import HeroStage from "./HeroStage";
 import DownloadButton from "../layout/DownloadButton";
-import BrowserDemo from "./BrowserDemo";
-import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
-  useEffect(() => {
-    const sync = () => document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 24);
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", sync);
-      document.documentElement.removeAttribute("data-scrolled");
-    };
-  }, []);
-
   return (
-    <section id="hero" aria-labelledby="hero-title" className={styles.hero}>
-      <div className={styles.inner}>
-        <h1 id="hero-title">Your tabs, side by side.</h1>
-        <p>Keep a lesson open beside your code. Drag the divider to give either page more room. Micro is free and open source for Windows.</p>
-        <div className={styles.actions}>
-          <DownloadButton className={styles.download} />
-          <a href="https://github.com/MicroBrowser/Micro"><GithubIcon /> Star on GitHub</a>
-        </div>
-        <div className={styles.preview}>
-          <BrowserDemo windowClass={"hero-window " + styles.window} renderToggle={(split, toggle) => (
-            <button type="button" className={styles.try} aria-pressed={split} onClick={toggle}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="18" rx="3" /><path d="M12 3v18"/>
-              </svg>
-              {split ? "Back to New Tab" : "Try Split View"}
-            </button>
-          )} />
-        </div>
+    <HeroStage>
+      <h1 className="relative whitespace-nowrap text-center text-[min(5.45vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-balance">
+        A little browser{" "}
+        <span className="bg-linear-to-b from-white to-[#ffdbc5] bg-clip-text text-transparent">for a lot of the web.</span>
+      </h1>
+      <p className="relative mt-6 max-w-[31rem] text-center text-[clamp(1.06rem,0.96rem+0.35vw,1.28rem)] leading-[1.5] tracking-[-0.012em] text-balance text-white/95 [text-shadow:0_1px_18px_#14294799] min-[900px]:max-w-[44rem]">
+        Hide a signup box. Move the part you came for to the top. Micro remembers your layout every time you visit. Free and open source for Windows.
+      </p>
+      <div className="relative mt-8 flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight">
+        <DownloadButton className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[#0b1f36] shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4" />
+        <a href="https://github.com/MicroBrowser/Micro" className="inline-flex h-12 px-6 items-center justify-center gap-[9px] rounded-full text-[15.5px] tracking-[-.012em] font-[550] text-white bg-white/[.16] shadow-[inset_0_0_0_.5px_rgb(255_255_255/0.4)] hover:bg-white/[.24] active:scale-[.98] transition focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
+          <GithubIcon /> Star on GitHub
+        </a>
       </div>
-    </section>
+    </HeroStage>
   );
 }

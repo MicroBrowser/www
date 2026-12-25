@@ -1,5 +1,9 @@
 /* Adapted from github.com/Atnatewoss/website under MPL-2.0. */
-/* The white hero shows through the fixed bar until scrolling starts. */
+/*
+ * One bar across the top. Over the sky (the scene sets data-sky on the root
+ * while it is under the bar) it is clear and its text white; over the page
+ * it is vibrancy: the page blurred beneath a dark tint, and a hairline.
+ */
 .nav {
   --nav-height: 64px;
   --content: 1200px;
@@ -23,7 +27,6 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
   color: var(--color-text);
-  transition: color 200ms var(--ease-out);
 }
 
 .nav::before {
@@ -39,12 +42,12 @@
   transition: opacity 400ms var(--ease-out);
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home]::before {
+:global(:root:not([data-past-sky])) .nav[data-home]::before {
   opacity: 0;
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home] .bar {
-  color: #131416;
+:global(:root:not([data-past-sky])) .nav[data-home] .bar {
+  color: #fff;
 }
 
 .home {
@@ -80,18 +83,18 @@
     background-color 160ms var(--ease-out);
 }
 
-
+/* Hover is a soft pill, so it shows over the sky as well as over the page. */
 .link:hover {
   background: rgb(255 255 255 / 0.08);
   color: #fff;
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home] .link:hover {
-  background: rgb(19 20 22 / 0.06);
+:global(:root:not([data-past-sky])) .nav[data-home] .link:hover {
+  background: rgb(255 255 255 / 0.16);
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home] .link {
-  color: #35373d;
+:global(:root:not([data-past-sky])) .nav[data-home] .link {
+  color: rgb(255 255 255 / 0.85);
 }
 
 .actions {
@@ -132,9 +135,9 @@
   color: #fff;
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home] .star {
-  color: #131416;
-  box-shadow: inset 0 0 0 1px #d9dade;
+:global(:root:not([data-past-sky])) .nav[data-home] .star {
+  color: #fff;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
 }
 
 /* On a phone the bar has room for the logo, the download and the menu; the
@@ -163,7 +166,7 @@
   color: #fff;
 }
 
-:global(:root:not([data-scrolled])) .nav[data-home] .menu {
+:global(:root:not([data-past-sky])) .nav[data-home] .menu {
   color: #fff;
 }
 
@@ -181,18 +184,6 @@
 .download {
   display: inline-flex; align-items: center; gap: 7px; padding: 0 14px;
   height: 34px; border-radius: 999px; font-weight: 500; letter-spacing: -.01em;
-  transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out);
   background: white; color: #0b1f36; white-space: nowrap;
 }
 @media (max-width: 432px) { .download span { display: none; } .download { padding: 0 10px; } }
-
-:global(:root:not([data-scrolled])) .nav[data-home] .download {
-  background: #131416;
-  color: white;
-}
-:global(:root:not([data-scrolled])) .nav[data-home] .star:hover {
-  background: #f2f3f5;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav::before, .bar, .link, .star, .download { transition: none; }
-}
