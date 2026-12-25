@@ -1,7 +1,6 @@
 import FeatureGrid from "./FeatureGrid";
 import GetInvolved from "./GetInvolved";
 import FeatureFAQ from "./FeatureFAQ";
-import DownloadArea from "./DownloadArea";
 import HeroSection from "./HeroSection";
 import BenchmarksSection from "./BenchmarksSection";
 import HowItWorksSection from "./HowItWorksSection";
@@ -14,12 +13,10 @@ export default function MainContentSection() {
       <HowItWorksSection />
       <FeatureGrid />
       <BenchmarksSection />
-      <GetInvolved />
-      <FeatureFAQ />
-      <section id="closing">
-        <h2 className="h2-display px-5 text-center">Ready to try MicroBrowser?</h2>
-        <DownloadArea />
-      </section>
+      <div className="micro-ending">
+        <FeatureFAQ />
+        <GetInvolved />
+      </div>
     </main>
   );
 }

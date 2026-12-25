@@ -27,11 +27,10 @@ type PreviewProps = { name?: keyof typeof screenshots; sizes: string; priority?:
 
 export function BrowserPreview({ name = "new-tab", sizes, priority = false }: PreviewProps) {
   const { path, width, height, alt } = screenshots[name];
-  // Native lazy loading skips the display:none variant. Prioritize the visible hero.
-  return (["dark", "light"] as const).map(theme => (
-    <Image key={theme} src={`${path}-${theme}.webp`} alt={alt}
+  return (
+    <Image src={`${path}-dark.webp`} alt={alt}
       width={width} height={height} sizes={sizes} loading="lazy"
       fetchPriority={priority ? "high" : "auto"}
-      className={"w-full h-auto preview-" + theme} />
-  ));
+      className="w-full h-auto" />
+  );
 }

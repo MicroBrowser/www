@@ -1,7 +1,10 @@
+import BrowserDemo from "@/components/home/sections/BrowserDemo";
+import PageEditor from "@/components/home/sections/PageEditor";
 import FeatureDemo from "@/components/home/sections/FeatureDemo";
 import Highlights from "@/components/home/sections/Highlights";
 import FeatureNav from "./FeatureNav";
 import Link from "next/link";
+import Image from "next/image";
 import { posts, postPath } from "@/content/posts";
 import { groups } from "@/content/features";
 import FeatureFAQ from "@/components/home/sections/FeatureFAQ";
@@ -30,7 +33,29 @@ export default function Features() {
                 <h2>{title}</h2>
                 {guide && <Link aria-label={"Guide to "+title} href={"/docs/"+guide}>Read guide ↗</Link>}
               </div>
-              {id === "pages" && <div className="mx-auto max-w-lg"><Highlights video /></div>}
+              {(id === "organize" || id === "notes") && (
+                <div className="flex justify-center gap-4">
+                  {(id === "notes" ? ["notes"] : ["tasks", "time"]).map(tool => (
+                    <Image key={tool} src={"/demo/" + tool + ".webp"} width={720} height={990}
+                      className="h-auto w-full min-w-0 max-w-[300px] rounded-xl shadow-md" alt={"Micro " + tool + " panel"} />
+                  ))}
+                </div>
+              )}
+              {id === "search" && (
+                <div className="aspect-[1.6] overflow-hidden rounded-2xl shadow-lg [container-type:inline-size]">
+                  <BrowserDemo searchPreview />
+                </div>
+              )}
+              {id === "performance" && <div className="mx-auto max-w-lg"><Highlights video={false} /></div>}
+              {id === "pages" && (
+                <div className="grid gap-8">
+                  <div className="aspect-[1.6] overflow-hidden rounded-xl [container-type:inline-size]">
+                    <BrowserDemo splitPreview />
+                  </div>
+                  <div className="overflow-hidden rounded-xl"><PageEditor /></div>
+                  <Highlights video />
+                </div>
+              )}
               {(id === "tabs" || id === "pets") && <div className="relative mx-auto aspect-[1.82] max-w-lg overflow-hidden rounded-xl [container-type:inline-size]">
                 <FeatureDemo name={id} />
               </div>}
@@ -47,7 +72,7 @@ export default function Features() {
               ))}
             </section>
           ))}
-          <FeatureFAQ />
+          <FeatureFAQ compact />
         </div>
       </div>
     </main>

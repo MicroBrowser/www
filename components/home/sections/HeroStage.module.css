@@ -1,0 +1,40 @@
+.track { position: relative; height: 370svh; color: white; background: #09090b; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#131c4644, #25174933, transparent);
+  z-index: 0;
+}
+.copy, .lens { position: relative; z-index: 1; }
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(108px, 14svh, 168px) 16px 0;
+}
+.lens {
+  width: min(82vw, 1200px, (100svh - 138px) * 1.6);
+  margin: clamp(38px,6svh,80px) auto 0;
+  transform: scale(.96);
+  transform-origin: top center;
+}
+@media (max-width: 800px) {
+  .lens { width: min(94vw, (100svh - 100px) * 1.6); }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 560px) {
+  .track, .stage { height: auto; }
+  .stage { position: relative; padding-bottom: 32px; }
+  .lens { width: min(92vw,1100px); }
+}
+@media (max-width: 580px) and (min-height: 561px) {
+  .lens { width: min(94vw, (100svh - 120px) * .94); }
+  .lens > div:first-child { aspect-ratio: .94; border-radius: 12px; }
+}
+.stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: var(--color-background); opacity: var(--dusk,0); pointer-events: none;
+}
+.lens { z-index: 2; }

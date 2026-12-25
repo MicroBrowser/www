@@ -15,6 +15,7 @@ export const guides: Guide[] = [
     intro: "New to Micro? Start by opening a page, then learn how to keep two pages side by side or bring your bookmarks with you.",
     sections: [
       ["Get Micro", "Micro is a web browser for Windows. The public installer is still on the way. If you already have a test build, try the steps below."],
+      ["Windows requirements", "Micro uses the Microsoft Edge WebView2 Evergreen Runtime to display pages. Windows 11 includes it, and most Windows 10 PCs already have it. If it is missing, install the Evergreen Runtime from Microsoft before launching Micro."],
       ["First launch", "Skip setup to start browsing immediately, or continue to choose a search engine and sites to pin. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
@@ -132,7 +133,8 @@ export const guides: Guide[] = [
     slug: "privacy", group: "Preferences", title: "Privacy and blocking",
     intro: "Control which requests Micro blocks on Windows and remove browsing data for a single site or across sites.",
     sections: [
-      ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. In Settings → Privacy, you can block ads and trackers separately. Ads that come from the website itself may still appear."],
+      ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. Micro blocks known ad and tracker domains by default. In Settings → Privacy, you can adjust each protection separately. Ads that come from the website itself may still appear."],
+      ["Browser diagnostics", "Micro has no first-party browsing analytics. WebView2 sends required diagnostics to Microsoft. Windows controls optional diagnostics. SmartScreen can send URLs and download information to Microsoft to check for threats."],
       ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
       ["Read the daily total", "The number on a new tab shows how many times Micro blocked an ad or tracker today. One ad can make several requests, so the count may be higher than the number of ads you noticed. It resets at midnight."],
       ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy, you can clear data for one site. You may need to sign in again afterward."],
@@ -144,9 +146,9 @@ export const guides: Guide[] = [
   },
   {
     slug: "pets", group: "Preferences", title: "Browser and desktop pets",
-    intro: "In the Windows development build, choose a free offline companion or leave pets off. You can preview the catalog before enabling a pet.",
+    intro: "In the Windows development build, choose from 15 free offline companions or leave pets off. You can preview the catalog before enabling a pet.",
     sections: [
-      ["Choose a character", "Open Settings → Pets. Search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
+      ["Choose a character", "Open Settings → Pets. Try Dash or Ronaldo, or search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
       ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],
       ["Move or pause", "Turn on Animate companion to use Follow cursor. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
       ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click your pet and choose Pet settings or Hide pet. Turn off Desktop mode in Pets to return it to the browser."],
@@ -179,7 +181,8 @@ export const guides: Guide[] = [
     slug: "performance", group: "Preferences", title: "Tab sleep",
     intro: "Micro can pause pages you haven’t used in a while. They stay in your tab list so you can pick up where you left off.",
     sections: [
-      ["Set a delay", "Open Settings → Performance.\nTurn on Put inactive tabs to sleep.\nChoose how long to wait, from one minute to two hours. A sleeping tab shows Zz. Click it to use the page again.", "The usual delay is 30 minutes. If you’re unsure, start there."],
+      ["Pause or unload", "With tab sleep enabled, an idle page can pause after 1–5 minutes. A paused page resumes in place. Unloading frees more memory and reloads the page when you return."],
+      ["Set the unload delay", "Open Settings → Performance and enable Put inactive tabs to sleep. Under Free memory from idle tabs after, choose from one minute to two hours. The default is 30 minutes.", "Large pages and low available memory can trigger an earlier unload."],
       ["Choose a resource preference", "Choose Balanced if you’re unsure. Try Memory saver if your PC slows down with lots of tabs open. Pick Performance if you often switch back and forth and want recent tabs to stay ready."],
       ["Keep a site awake", "If you need a page such as a live scoreboard to keep updating, add its address under Always keep these sites awake. Micro also keeps music, forms you’ve edited and both pages in split view awake during normal use."]
     ]

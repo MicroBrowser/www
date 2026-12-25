@@ -24,16 +24,16 @@ const starCount = cache(async () => {
 
 async function Count() {
   const count = await starCount();
-  return count ? <>{count}<span className="sr-only"> stars</span></> : null;
+  return count ? <>{count}<span className="sr-only"> stars</span></> : "Star";
 }
 
 export default function RepoStars() {
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm tabular-nums">
-      <svg aria-hidden="true" className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums">
+      <svg aria-hidden="true" className="size-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
         <path d="m12 2 3.1 6.4 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z"/>
       </svg>
-      <Suspense fallback={null}><Count /></Suspense>
+      <Suspense fallback="Star"><Count /></Suspense>
     </span>
   );
 }

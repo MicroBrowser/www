@@ -91,7 +91,48 @@ function Pets() {
   );
 }
 
-const demos = {split:Split, spaces:Spaces, tabs:Tabs, pets:Pets};
+function Peek() {
+  const [open, setOpen] = useState(false);
+  return (
+    <button type="button" className={styles.peek} aria-expanded={open}
+      aria-label={open ? "Close trail preview" : "Preview the Yosemite trail guide"}
+      onClick={() => setOpen(!open)}
+      onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
+      <span className="block font-semibold tracking-tight text-[6cqw] leading-tight">A day in Yosemite</span>
+      Start early and follow the <span className="underline underline-offset-4">valley trail guide</span> to the first overlook.
+      <span className="mt-[3cqw] block text-[max(11px,2.6cqw)] font-medium">Preview link ↗</span>
+      {open && <span className={styles.preview}>
+        <Image src="/demo/trail.webp" fill unoptimized alt="Yosemite National Park" className="object-cover object-top" />
+        <span className="absolute right-2 top-2 rounded-full bg-black/80 px-3 py-1 text-sm text-white">Close ×</span>
+      </span>}
+    </button>
+  );
+}
+
+const wallpapers = ["fjord", "dunes", "cedars"];
+function Wallpaper() {
+  const [active, choose] = useState(wallpapers[0]);
+  return (
+    <div className={styles.wallpaper}>
+      {wallpapers.map(name => (
+        <Image key={name} src={"/demo/" + name + ".jpg"} alt="" fill unoptimized
+          className={"object-cover motion-safe:transition-opacity motion-safe:duration-500 " + (active === name ? "opacity-100" : "opacity-0")} />
+      ))}
+      <div className="relative text-center text-white [text-shadow:0_2px_14px_#0009]">
+        <div className="text-[11cqw] font-medium tracking-tight">08:24</div>
+        <div className="text-[4cqw]">Good morning</div>
+      </div>
+      <div role="group" aria-label="Preview a wallpaper" className="absolute bottom-[5%] flex gap-1 rounded-full bg-black/60 p-1 text-xs text-white">
+        {wallpapers.map(name => (
+          <button key={name} aria-pressed={active === name} onClick={() => choose(name)}
+            className="px-2 py-2 capitalize aria-pressed:bg-white aria-pressed:text-black">{name}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const demos = {peek:Peek, wallpaper:Wallpaper, split:Split, spaces:Spaces, tabs:Tabs, pets:Pets};
 export default function FeatureDemo({name}:{name:keyof typeof demos}) {
   const Demo = demos[name];
   return <div className={styles.stage} data-demo={name}><Demo /></div>;

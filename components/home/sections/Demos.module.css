@@ -49,3 +49,27 @@
 }
 @keyframes hop { 35% { transform:translateY(-15%) rotate(10deg); } 70% { transform:rotate(-7deg); } }
 @keyframes enter { from { opacity:.4; transform:translateX(4px); } }
+
+.stage[data-demo=peek] { background: linear-gradient(#19383130,#19383130), url(/demo/cedars.jpg) center / cover; }
+.stage .peek {
+  width: 78%;
+  padding: 6cqw;
+  text-align: left;
+  font-size: clamp(12px,3.2cqw,20px);
+  line-height: 1.55;
+  color: #193832;
+  background: #fffdf5;
+  border-radius: 3cqw;
+  box-shadow: 0 2cqw 6cqw #234a3b24;
+}
+.preview {
+  position: absolute;
+  inset: 6%;
+  overflow: hidden;
+  border-radius: 3cqw;
+  box-shadow: 0 0 0 20cqw #10211e77;
+}
+.wallpaper { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 10%; }
+.wallpaper::after { content: ""; position: absolute; inset: 0; background: #0003; pointer-events: none; }
+.wallpaper > div { z-index: 1; }
+.wallpaper button:focus-visible { outline-color: white; }

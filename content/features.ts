@@ -54,7 +54,7 @@ export const groups = [
   {
     id: "blocking", title: "Privacy and site controls", guide: "privacy",
     items: [
-      ["Ads blocked", "Block requests to known advertising domains and check the daily blocked request count. Some ads served by the site itself may still appear."],
+      ["Ads blocked", "Micro blocks requests to known advertising domains by default. Open a new tab to check the daily blocked request count. Some ads served by the site itself may still appear."],
       ["Tracker protection", "Control tracker blocking separately from ads. Make exceptions for sites that need them."],
       ["Cookie banners", "Hide supported cookie prompts. Hiding a banner does not accept or reject cookies."],
       ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of saved sessions and history. Downloaded files remain on disk."],
@@ -73,8 +73,8 @@ export const groups = [
   {
     id: "performance", title: "Memory and tab sleep", guide: "performance",
     items: [
-      ["Built-in tab suspender", "Choose a delay from one minute to two hours. Sleeping tabs keep their place and navigation history."],
-      ["Resource preferences", "Pick Balanced, Memory saver or Performance to adjust how readily background pages sleep."],
+      ["Built-in tab suspender", "Idle pages can pause after 1–5 minutes. Choose when to unload them, from one minute to two hours. Unloaded pages reload when selected."],
+      ["Resource preferences", "Balanced adapts to the number of open tabs and memory use. Memory saver pauses heavy pages sooner. Performance keeps more recent tabs ready."],
       ["Keep awake", "Press Ctrl+Alt+K to exempt a site. Both split panes, playing media and edited forms stay awake during automatic tab sleep."],
     ],
   },
@@ -108,7 +108,7 @@ export const groups = [
   {
     id: "pets", title: "Browser and desktop pets", guide: "pets",
     items: [
-      ["Pet catalog", "Preview 13 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
+      ["Pet catalog", "Preview 15 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
       ["Movement", "Choose a size, turn off animation or let your pet follow the cursor. Drag and flick to send it toward an edge."],
       ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click for Pet settings or Hide pet."],
     ],

@@ -11,6 +11,87 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    "slug": "clean-up-a-recipe",
+    "title": "Put the ingredients above the story",
+    "description": "Make a recipe you cook every week easier to follow, and undo a change if you hide too much.",
+    "date": "2026-12-25",
+    "category": "Guides",
+    "image": "resize",
+    "guide": "page-tools",
+    "sections": [
+      [
+        "Start with the next thing you need",
+        "Your hands are covered in flour. The oven is hot. You need the amount of salt, and the ingredient list is somewhere below a newsletter signup and a dozen photographs. Set up the page once before you cook."
+      ],
+      [
+        "Clear a little space",
+        "Press Ctrl+Shift+H and move the pointer over the signup. Watch the highlighted outline. If it surrounds the entire recipe, move closer to the signup text until only the box is selected. Click to hide it. Ctrl+Z undoes the last change."
+      ],
+      [
+        "Move the list",
+        "Hold the ingredient list until the pointer changes. Drag it above the introduction and release. Press Esc to finish. Reload the recipe and check the layout at the width you actually use in the kitchen."
+      ],
+      [
+        "Leave yourself a way back",
+        "Press Ctrl+Shift+U to see what you hid. Restore a section if a redesign makes part of the page disappear. For a temporary change, try the site style editor with Ctrl+Shift+Y and press Esc to discard the preview."
+      ]
+    ]
+  },
+  {
+    "slug": "one-focus-round",
+    "title": "One focus round, one finished task",
+    "description": "Work through a reading list with a timer, a floating note and a clear stopping point.",
+    "date": "2026-12-25",
+    "category": "Guides",
+    "image": "notes",
+    "guide": "overlays",
+    "sections": [
+      [
+        "Write a task you can check off",
+        "“Research trains” could take all afternoon. Try “Choose the last train that gets me home by ten.” Put that in Tasks. Now you know exactly when to stop looking."
+      ],
+      [
+        "Choose what can interrupt you",
+        "Open Settings → Time. Add the sites you tend to visit when a timetable gets tedious. Leave the railway site and the map available. Start a focus round in Time, then switch back to the timetable. The countdown follows you at the bottom."
+      ],
+      [
+        "Keep one note in sight",
+        "Choose Preview under Open Notes in. Write down the departure, arrival and number of changes. Switch to the second timetable. The same floating note stays over the page, so you can compare both routes without memorizing either one."
+      ],
+      [
+        "Close the loop",
+        "Write the winning departure at the top of the note and check off the task. When the timer ends, use the notice as a stopping point. Tomorrow you can open the note and buy the ticket without repeating the search."
+      ]
+    ]
+  },
+  {
+    "slug": "measuring-tab-memory",
+    "title": "Why we ran the forty-tab test twice",
+    "description": "A second run changed what we could say about memory use on Windows.",
+    "date": "2026-12-25",
+    "category": "Engineering",
+    "image": "performance",
+    "guide": "performance",
+    "sections": [
+      [
+        "What counts as memory?",
+        "A browser with twenty open tabs might be showing one article while nineteen pages wait in the background. For change #127 we measured private working set, the memory resident in RAM that belongs to individual processes. Shared pages fall outside that number."
+      ],
+      [
+        "Give each build the same work",
+        "We opened the same local pages in a 1200 × 800 window on Windows. Both builds used Balanced mode with a thirty-minute timeout. We sampled after 78, 85 and 92 seconds from the last page load and took the median."
+      ],
+      [
+        "Reverse the order",
+        "With twenty tabs the median fell from 693.0 to 459.5 MiB. With eight it rose from 344.3 to 353.6 MiB. Forty tabs looked promising at first, falling from 822.3 to 695.0 MiB. When we reversed the order of the builds, the older build used 505.0 MiB and the newer one used 521.7 MiB."
+      ],
+      [
+        "Go back to the oldest tab",
+        "Lower memory can come with a cost. In the twenty-tab test the wait for the second frame on return went from 49 to 101 milliseconds. That is why we track the return trip alongside memory. These runs tell us about open pages. They cannot tell us how much memory an empty browser uses."
+      ]
+    ]
+  },
+  {
     slug: "find-one-page-in-forty-tabs", title: "Finding one page among forty tabs",
     description: "Use a position when you know it, a title when you remember it and a space when you need the whole project.",
     date: "2026-12-24", category: "Guides", image: "tabs", guide: "tabs",
@@ -23,7 +104,7 @@ export const posts: Post[] = [
   },
   {
     "slug": "meet-the-pets",
-    "title": "Meet the 14 companions in MicroBrowser",
+    "title": "Meet the 15 companions in MicroBrowser",
     "description": "Try a fox, a pixel frog or a miniature CRT monitor. Each has its own way of saying hello.",
     "date": "2026-12-23",
     "category": "Design",
@@ -32,7 +113,7 @@ export const posts: Post[] = [
     "sections": [
       [
         "Start with a movement",
-        "Give two characters the same job and watch the difference. Bit takes deliberate, blocky steps. Rusty trots with a waving tail. Dash, a lynx in a teal football kit, dribbles a ball as he runs. Dot, a tiny CRT monitor, squashes down like a spring. We wanted each character to be recognizable even at 24 pixels."
+        "Give two characters the same job and watch the difference. Bit takes deliberate, blocky steps. Rusty trots with a waving tail. Dash, a lynx in a teal football kit, dribbles a ball as he runs. You can also choose Ronaldo in Settings → Pets. Dot, a tiny CRT monitor, squashes down like a spring. We wanted each character to be recognizable even at 24 pixels."
       ],
       [
         "A casting call in Settings",
@@ -399,10 +480,10 @@ export const posts: Post[] = [
     sections: [
       ["A tab and a running page are different things",
         "The row in your sidebar is a way back to a page. Behind it, a Windows webview runs the site. Even a page you haven’t touched in an hour can hold on to memory. Micro can pause an inactive page while leaving its tab in place.",
-        "Open Settings → Performance to choose the delay. It starts at 30 minutes. An eligible tab can sleep once the timer expires, but the pages you’ve used most recently get special treatment."],
+        "In Settings → Performance, the default unload delay is 30 minutes. Micro can pause an idle page after one to five minutes without unloading it."],
       ["Choose how many recent pages stay ready",
-        "Balanced keeps the two most recent background tabs awake. That’s useful when you’re moving between a draft and a couple of references. Performance keeps three ready. Memory saver lets every eligible background tab sleep once its timer expires.",
-        "Critical memory pressure can override that preference. There’s also a separate limit of 64 live pages. If Micro unloads a page to stay within that limit, selecting its tab loads it again."],
+        "Balanced considers how many pages are open and how much memory they use. Performance favors quick switching. Memory saver can pause heavy pages sooner.",
+        "When Windows runs low on memory, Micro can unload older pages earlier. Selecting an unloaded tab loads its page again."],
       ["Keep a particular site awake",
         "Both visible panes in split view stay active. Media playback and edited forms also protect a tab from routine sleep. For a dashboard you need to keep running in the background, add its domain under Always keep these sites awake. The exception includes subdomains."]
     ]

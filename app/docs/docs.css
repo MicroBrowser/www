@@ -4,11 +4,11 @@ body:has(.docs-shell) {
 }
 .docs-shell {
   --rail: clamp(230px,20vw,300px);
-  --line: light-dark(#15172015, #ffffff19);
-  --muted: light-dark(#565960, #a5a6ad);
+  --line: #ffffff19;
+  --muted: #a5a6ad;
   --paper: var(--color-background);
-  --hover: light-dark(#10172209, #ffffff0a);
-  --selected: light-dark(#10172210, #ffffff12);
+  --hover: #ffffff0a;
+  --selected: #ffffff12;
   --top: 78px;
   position: fixed;
   inset: var(--top) 0 0;
@@ -18,7 +18,7 @@ body:has(.docs-shell) {
   overscroll-behavior: contain;
 }
 
-.copy-guide { display:flex; align-items:center; color:var(--muted); font:500 12px monospace; text-transform:uppercase; }
+.copy-guide { display:flex; align-items:center; color:var(--muted); font:500 12px var(--font-sans); text-transform:uppercase; }
 .guide-page {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr) clamp(196px, 17vw, 330px);
@@ -170,3 +170,8 @@ body:has(.docs-shell) {
 .guide-steps li { padding-left:.4em; margin-block:.6em; }
 .guide-steps li::marker { color:var(--color-accent); font-weight:600; }
 .guide-section :is(p,ol) { max-width:70ch; }
+
+.docs-shell { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
+#guide-list > div > div { margin-left: 24px; border-left: 1px solid var(--line); }
+#guide-list > div > div a { margin-left: -1px; padding-left: 14px; border-left: 1px solid transparent; }
+#guide-list > div > div a[aria-current="page"] { border-left-color: currentColor; }

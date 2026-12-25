@@ -1,67 +1,83 @@
 import Image from "next/image";
 
-const products = ["Micro", "Chrome", "Edge", "Firefox", "Brave"];
-const logos = ["/icon-512.png","/shared/chrome.png","/browser-logos/edge.svg","/shared/firefox.png","/browser-logos/brave-mark.svg"];
+const products = ["Micro", "Chrome", "Edge", "Firefox", "Brave"] as const;
+const logos = ["/icon-512.png", "/shared/chrome.png", "/browser-logos/edge.svg", "/shared/firefox.png", "/browser-logos/brave-mark.svg"];
+const repo = "https://github.com/MicroBrowser/Micro";
 const chrome = "https://support.google.com/chrome/answer/";
-const edge = "https://explore.microsoft.com/en-us/edge/features/";
+const edge = "https://support.microsoft.com/en-us/edge/";
 const firefox = "https://support.mozilla.org/en-US/kb/";
-const rows = [
-  ["Tab layout", ["Vertical or horizontal", "/docs/tabs"], ["Vertical or horizontal", chrome+"2391819"], ["Vertical tabs", edge+"vertical-tabs"], ["Vertical tabs", firefox+"use-sidebar-access-tools-and-vertical-tabs"], ["Vertical tabs","https://brave.com/blog/vertical-tabs/"]],
-  ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Split view", chrome+"16971124"], ["Split screen", edge+"split-screen"], ["Split View", firefox+"split-view-firefox"], ["Split view","https://brave.com/whats-new/split-view-drag-and-drop/"]],
-  ["Inactive tabs", ["Timed sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], ["Sleeping tabs", edge+"sleeping-tabs"], ["Unload tabs", firefox+"unload-tabs-reduce-memory-usage-firefox"], ["Unverified",""]],
-  ["Floating video", ["Auto or shortcut", "/docs/page-tools"], ["Google Meet", "https://support.google.com/meet/answer/13665919"], ["Media controls", edge+"media-control-center"], ["Picture-in-Picture", firefox+"turn-picture-picture-mode"], ["Unverified",""]],
-] as const;
+const diagnostics = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy";
 
-// Recorded launches in order. Columns are navigation ms, peak MiB and mean CPU %.
-const samples = [[[186.2, 530.71, 50.06], [197.4, 544.63, 66.2], [169.5, 539.0, 61.97]], [[262.2, 461.82, 68.02], [245.3, 451.41, 67.92], [235.1, 470.32, 64.82]]];
-const metrics = ["Local page load", "Peak memory", "Average CPU"];
-const units = ["ms","MiB","%"];
-const tested = [0,4];
-function logo(index: number) {
+type Reading = number | null;
+type Measurements = [Reading, Reading, Reading, Reading, Reading];
+// Only populate a row with matched Windows runs from the same device.
+const measurements: { title: string; unit: string; values: Measurements }[] = [
+  { title: "Memory at rest", unit: "MiB", values: [null, null, null, null, null] },
+  { title: "Processes at rest", unit: "", values: [null, null, null, null, null] },
+  { title: "The app on disk", unit: "MiB", values: [null, null, null, null, null] },
+];
+
+type Cell = string | [string, string];
+const rows: [string, Cell, Cell, Cell, Cell, Cell][] = [
+  ["Engine", ["WebView2", repo], "Blink", "Blink", "Gecko", "Blink"],
+  ["Spaces", ["Yes", "/docs/tabs"], ["Tab groups", chrome+"2391819"], ["Workspaces", edge+"getting-started-with-microsoft-edge-workspaces"], ["Tab groups", firefox+"tab-groups"], "Tab groups"],
+  ["Blocks ads by default", ["Yes", "/docs/privacy"], ["Intrusive ads", chrome+"7632919"], ["Tracker protection", edge+"learn-about-tracking-prevention-in-microsoft-edge"], ["Tracker protection", firefox+"enhanced-tracking-protection-firefox-desktop"], ["Yes", "https://brave.com/shields/"]],
+  ["No account needed", "Yes", "Yes", "Yes", "Yes", "Yes"],
+  ["Open source", ["Yes · MPL 2.0", repo+"/blob/main/LICENSE"], "No", "No", ["Yes", "https://github.com/mozilla-firefox/firefox"], ["Yes", "https://github.com/brave/brave-browser"]],
+  ["No telemetry by default", ["No", diagnostics], ["No", chrome+"14746339"], ["No", "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-privacy-whitepaper"], ["No", firefox+"technical-and-interaction-data"], ["No · P3A", "https://brave.com/blog/privacy-preserving-product-analytics-p3a/"]],
+  ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Side by side", chrome+"16971124"], "Split screen", "Split view", "Split view"],
+  ["Inactive tabs", ["Adaptive sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], "Sleeping tabs", "Tab unloading", "Memory Saver"],
+];
+
+function Product({ index }: { index: number }) {
   return <span className="inline-flex items-center gap-2">
     <Image unoptimized src={logos[index]} width={22} height={22} alt="" className="size-5 object-contain" />{products[index]}
   </span>;
 }
 
+function format(value: Reading, unit: string) {
+  return value === null ? <span aria-label="Not measured">—</span> : [value, unit].join(" ").trim();
+}
+
 export default function BenchmarksSection() {
+  const table = [...rows];
+  measurements.forEach(({title, values, unit}, i) => {
+    const cells: Cell[] = values.map(value => value === null ? "—" : [value, unit].join(" ").trim());
+    table.splice(i + 1, 0, [i === 2 ? "Size on disk" : title, cells[0], cells[1], cells[2], cells[3], cells[4]]);
+  });
   return (
-    <section className="mx-auto my-24 max-w-[1240px] scroll-mt-24 px-5 text-ink" id="benchmarks">
-      <p className="text-sm text-ink/65">Compare browsers</p>
-      <h2 className="mt-3 text-4xl tracking-[-.045em] md:text-5xl">How Micro compares on Windows</h2>
-      <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink/75">Micro loaded our local test page 59 ms faster than Brave. Brave used 77 MiB less peak memory. Both numbers are differences between medians on the same PC.</p>
-      <div className="mt-5 overflow-x-auto rounded-2xl border" tabIndex={0} role="region" aria-label="Browser feature comparison">
+    <section id="benchmarks" className="mx-auto my-24 max-w-[1240px] scroll-mt-24 px-5 text-ink">
+      <h2 data-reveal className="h2-display text-center">How Micro compares on Windows</h2>
+      <p data-reveal className="mx-auto my-6 max-w-2xl text-center text-ink/70">Compare desktop browsers with their standard settings. No account is needed for everyday browsing.</p>
+      <div data-reveal="fade" className="overflow-x-auto rounded-2xl border" tabIndex={0} role="region" aria-label="Browser feature comparison">
         <table className="w-full min-w-[960px] table-fixed text-left text-sm [&_th:first-child]:sticky [&_th:first-child]:left-0 [&_th:first-child]:bg-background">
-          <thead><tr><th scope="col" className="p-4">Windows</th>{products.map((name,i)=><th key={name} scope="col" className={"p-4 font-semibold "+(i===0?"bg-accent/10":"")}>{logo(i)}</th>)}</tr></thead>
-          <tbody>
-            {metrics.map((name,m)=><tr key={name} className="border-t even:bg-ink/[.025]">
-              <th scope="row" className="p-4 font-medium">{name}</th>
-              {products.map((product,i)=>{
-                const runs = samples[tested.indexOf(i)];
-                const median = runs?.map(run=>run[m]).sort((a,b)=>a-b)[1];
-                return <td key={product} className={"p-4 tabular-nums "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>
-                  {median == null ? <span aria-label="No measurement">–</span> : median+" "+units[m]}
-                </td>;
-              })}
-            </tr>)}
-            {rows.map(([name,...cells])=><tr key={name} className="border-t even:bg-ink/[.025]">
+          <thead><tr><th scope="col" className="p-4">Windows</th>{products.map((name,i)=><th key={name} scope="col" className={"p-4 font-semibold "+(i===0?"bg-accent/10":"")}><Product index={i} /></th>)}</tr></thead>
+          <tbody>{table.map(([name,...cells])=><tr key={name} className="border-t even:bg-ink/[.025]">
             <th scope="row" className="p-4 font-medium">{name}</th>
-            {cells.map(([value,url],i)=><td key={i} className={"p-4 "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>
-              {url ? <a className="underline decoration-ink/20 underline-offset-4 hover:text-accent" href={url}>{value}</a> : value}
+            {cells.map((cell,i)=><td key={i} className={"p-4 "+(i===0?"bg-accent/10 font-medium":"text-ink/75")}>
+              {typeof cell === "string" ? cell : <a className="underline decoration-ink/20 underline-offset-4 hover:text-accent" href={cell[1]}>{cell[0]}</a>}
             </td>)}
           </tr>)}</tbody>
         </table>
       </div>
-      <details id="method" className="my-6 border-y py-5 text-sm leading-relaxed [&_a]:underline">
-        <summary className="cursor-pointer font-medium">Method, individual runs and vendor reports</summary>
-        <div className="mt-4 max-w-3xl space-y-4 text-ink/75">
-          <p>Windows 11, 12 logical processors, 7.68 GiB RAM. We alternated fresh profiles in native windows for a Micro 0.1.0 development release fixture and Brave 159.1.101.68. Each browser had one excluded warmup and three measured launches. The fixture restores the local page as a tab. Brave opens it from the command line.</p>
-          <p>The page ran 12 million arithmetic iterations and created 2,500 DOM nodes. Navigation time excludes browser startup. We sampled each process family every 200 ms through 5.4 seconds after the page reported results. Summed working sets can double-count shared memory. CPU is relative to one logical core. This is a small synthetic test, not a general browsing speed ranking.</p>
-          {samples.map((runs,i)=><div key={i}><strong>{products[tested[i]]}</strong>
-            {runs.map(([load,ram,cpu],n)=><p key={n}>Run {n+1} · {load} ms · {ram} MiB · {cpu}% CPU</p>)}
-          </div>)}
-          <p>Vendors measure different things. <a href="https://blog.google/chromium/chrome-achieves-highest-score-ever-on/">Google reported a 22% improvement in Chrome’s Speedometer 3.1 score</a> since August 2024. <a href="https://blogs.windows.com/msedgedev/2022/04/07/sleeping-tabs-edge-100-improvements/">Microsoft reported 85% average memory savings per sleeping tab in Edge 100</a>. Neither measure is comparable to the whole-browser results above.</p>
-        </div>
-      </details>
+      <p data-reveal className="mt-4 text-sm leading-relaxed text-ink/70">Micro has no first-party browsing analytics. WebView2 sends required diagnostics to Microsoft. Open source refers to the browser app. Micro uses the separately distributed WebView2 runtime.</p>
+
+      <h3 data-reveal className="mt-16 font-semibold tracking-tight text-4xl">Weighed on the same device</h3>
+      <p data-reveal className="mt-3 text-ink/70">Windows only for now. Shorter bars are lighter. A dash means we don’t yet have a matching measurement.</p>
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+        {measurements.map(({title, unit, values}, index) => {
+          const max = Math.max(1, ...values.map(n => n ?? 0));
+          return <div key={title} data-reveal style={{ "--delay": index * 0.04 + "s" } as React.CSSProperties} className="rounded-2xl border p-5">
+            <h4 className="text-lg font-medium">{title}</h4>
+            <p className="mb-5 text-sm text-ink/65">{title.endsWith("rest") ? "No sites open" : "Installed size"}</p>
+            {values.map((value, i) => <div key={products[i]} className="flex items-center gap-3 py-2 text-sm tabular-nums">
+              <span className="w-24"><Product index={i} /></span>
+              <div className="h-2 flex-1 rounded-full bg-ink/5">{value !== null && <div className="h-full rounded-full bg-accent" style={{width: value / max * 100 + "%"}} />}</div>
+              {format(value, unit)}
+            </div>)}
+          </div>;
+        })}
+      </div>
     </section>
   );
 }

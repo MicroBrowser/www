@@ -1,32 +1,23 @@
-import RepoStars from "@/components/RepoStars";
 import GithubIcon from "@/components/icons/Size19pxIcon";
-import HeroCurve from "./HeroCurve";
+import HeroStage from "./HeroStage";
 import DownloadButton from "../layout/DownloadButton";
-import { BrowserPreview } from "./BrowserPreview";
 
 export default function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="relative z-[1] flex flex-col items-center overflow-hidden bg-hero px-4 pt-[108px] text-ink md:pt-[128px] lg:pt-[clamp(124px,9vw,168px)]"
-    >
-      <div aria-hidden="true" className="hero-sky pointer-events-none absolute inset-0 overflow-hidden" />
-      <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0" />
-      <h1 className="relative max-w-[22ch] text-center font-sans text-[32px] leading-[1.1] font-medium tracking-[-0.035em] text-balance md:text-[clamp(36px,3.5vw,68px)] lg:max-w-none">
-        A little browser for a lot of the web.
+    <HeroStage>
+      <h1 className="relative max-w-[15em] text-center text-[clamp(2.5rem,1rem+3.7vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-balance">
+        A little browser<br />
+        <span className="bg-linear-to-b from-white to-[#ffdbc5] bg-clip-text text-transparent">for a lot of the web.</span>
       </h1>
-      <div className="relative mt-[26px] flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight min-[721px]:mt-8">
-        <DownloadButton className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-ink px-5 text-background shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4" />
-        <a href="https://github.com/MicroBrowser/Micro" className="inline-flex min-h-12 px-5 max-w-full items-center justify-center gap-2.5 rounded-full border border-ink/25 bg-ink/10 max-[486px]:bg-background/50 backdrop-blur-sm transition-colors hover:bg-ink/20 focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
-          <GithubIcon /> Star on GitHub <RepoStars />
+      <p className="relative mt-6 max-w-[31rem] text-center text-[clamp(1.06rem,0.96rem+0.35vw,1.28rem)] leading-[1.5] tracking-[-0.012em] text-balance text-white/95 [text-shadow:0_1px_18px_#14294799] min-[900px]:max-w-[44rem]">
+        A free, open-source browser for Windows. Organize tabs by project, compare pages side by side and hide distractions on any site.
+      </p>
+      <div className="relative mt-8 flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight">
+        <DownloadButton className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[#0b1f36] shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4" />
+        <a href="https://github.com/MicroBrowser/Micro" className="inline-flex h-12 px-6 items-center justify-center gap-[9px] rounded-full text-[15.5px] tracking-[-.012em] font-[550] text-white bg-white/[.16] shadow-[inset_0_0_0_.5px_rgb(255_255_255/0.4)] hover:bg-white/[.24] active:scale-[.98] transition focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
+          <GithubIcon /> Star on GitHub
         </a>
       </div>
-      <div className="relative -mb-[1vw] lg:-mb-[4vw] mt-[36px] w-full max-w-[568px] md:mt-[48px] md:max-w-[680px] lg:mt-[3.2vw] lg:w-[77.4vw] lg:max-w-[1200px]">
-        <div className="overflow-hidden rounded-[1.4%/2.2%] bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_18px_50px_rgb(0_0_0/0.22)]">
-          <BrowserPreview priority sizes="(min-width: 1550px) 1200px, (min-width: 1024px) 77.4vw, (min-width: 768px) 680px, (min-width: 600px) 568px, calc(100vw - 32px)" />
-        </div>
-      </div>
-      <HeroCurve />
-    </section>
+    </HeroStage>
   );
 }
