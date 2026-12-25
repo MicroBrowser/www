@@ -37,7 +37,7 @@ export default function Footer2() {
             <DownloadButton className="whitespace-nowrap"><WindowsIcon /></DownloadButton>
             <a href={repo}><GithubIcon /> Star on GitHub</a>
           </div>
-          <p className={styles.note}>Free and open source.<span>The Windows installer is in development.</span>
+          <p className={styles.note}>Free and open source.<span>Available for Windows x64.</span>
             <span><a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a></span>
           </p>
         </div>

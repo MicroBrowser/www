@@ -21,7 +21,7 @@ export default function Features() {
       <div className={layout.frame}>
         <aside className={layout.rail + " " + styles.index}>
           <h1>All features</h1>
-          <p>Explore the Windows development build. Compare pages, organize a project or try an optional desktop companion.</p>
+          <p>Explore the Windows preview. Compare pages, organize a project or try an optional desktop companion.</p>
           <FeatureNav entries={[...groups.map(({id,title}): [string,string] => [id,title]), ["faq", "Frequently asked questions"]]} />
         </aside>
         <div className={layout.feed}>
