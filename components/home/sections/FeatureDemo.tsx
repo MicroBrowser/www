@@ -28,7 +28,7 @@ function Split() {
 
 const spaces = [
   {name:"Work", color:"#5858c6", pages:[["figma","Design review"],["github","Pull requests"],["calendar","Team calendar"]]},
-  {name:"Weekend", color:"#217456", pages:[["trail","Trail guide"],["maps","Walking routes"],["food","Picnic ideas"]]},
+  {name:"Weekend", color:"#217456", pages:[["trail","Trail guide"],["maps","Walking routes"],["notion","Picnic ideas"]]},
   {name:"Study", color:"#a94a21", pages:[["mdn","CSS Grid"],["docs","Reading list"],["notion","Lecture notes"]]},
 ];
 

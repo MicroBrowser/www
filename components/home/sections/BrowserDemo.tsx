@@ -9,18 +9,18 @@ import styles from "./BrowserDemo.module.css";
 type Tab = [icon: string, title: string];
 const pages: Tab[] = [
   ["site", "MicroBrowser"],
-  ["video", "YouTube · NASA"],
-  ["code", "MicroBrowser/Micro · GitHub"],
-  ["book", "Micro Docs · Split view"],
+  ["youtube", "YouTube · NASA"],
+  ["github-dark", "MicroBrowser/Micro · GitHub"],
+  ["site", "Micro Docs · Split view"],
   ["trail", "Yosemite · Valley Guide"],
 ];
 const spaces: {name: string; pins: Tab[]; tabs: Tab[]}[] = [
   { name: "Work", pins: [["calendar","Calendar"],["docs","Docs"],["notion","Notion"],["figma","Figma"]],
     tabs: [["calendar","Team calendar"],["docs","Meeting notes"],["notion","Project plan"],["figma","Design review"],["docs","Weekly update"]] },
-  { name: "Travel", pins: [["maps","Maps"],["trail","Trails"],["met","Museums"],["food","Restaurants"]],
-    tabs: [["maps","Weekend route"],["trail","Yosemite hikes"],["docs","Packing list"],["food","Dinner spots"],["calendar","Train tickets"]] },
-  { name: "Everyday", pins: [["spotify","Spotify"],["video","YouTube"],["food","Recipes"],["book","Wikipedia"]],
-    tabs: [["spotify","Morning playlist"],["food","Weeknight recipes"],["docs","Shopping list"],["video","Watch later"],["book","Reading list"]] },
+  { name: "Travel", pins: [["maps","Maps"],["trail","Trails"],["met","Museums"],["notion","Itinerary"]],
+    tabs: [["maps","Weekend route"],["trail","Yosemite hikes"],["docs","Packing list"],["maps","Dinner spots"],["calendar","Train tickets"]] },
+  { name: "Everyday", pins: [["spotify","Spotify"],["youtube","YouTube"],["notion","Recipes"],["wiki","Wikipedia"]],
+    tabs: [["spotify","Morning playlist"],["notion","Weeknight recipes"],["docs","Shopping list"],["youtube","Watch later"],["wiki","Reading list"]] },
 ];
 
 const pinned = [1, 2, 4, 3];
@@ -165,13 +165,13 @@ function YouTubePreview() {
   const [playing, play] = useState(false);
   return (
     <div className={styles.youtube}>
-      <div className={styles.siteHead}><Icon id="video" />YouTube</div>
+      <div className={styles.siteHead}><Icon id="youtube" />YouTube</div>
       {playing ? (
         <iframe title="NASA splashdown on YouTube" src="https://www.youtube.com/embed/PLc3_vxTNmM?autoplay=1&mute=1&playsinline=1"
           allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
       ) : (
         <button aria-label="Play NASA splashdown on YouTube" onClick={() => { play(true); }}>
-          <Icon id="video" />
+          <Icon id="youtube" />
         </button>
       )}
       <a className={styles.videoLink} href="https://www.youtube.com/watch?v=PLc3_vxTNmM" target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
@@ -184,7 +184,7 @@ function YouTubePreview() {
 function GitHubPreview() {
   return (
     <div className={styles.github}>
-      <div className={styles.siteHead}><Icon id="code" />MicroBrowser / Micro</div>
+      <div className={styles.siteHead}><Icon id="github-dark" />MicroBrowser / Micro</div>
       <div className={styles.repo}>
         <b>main</b>
         {[".github", "assets", "benchmark", "docs", "public", "src", "src-tauri", "LICENSE", "README.md"].map(item =>

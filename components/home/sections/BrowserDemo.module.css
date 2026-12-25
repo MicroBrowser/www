@@ -63,13 +63,13 @@
   flex: 1;
   aspect-ratio: 1.17;
 }
-.panel :is(img,[data-demo-icon]) {
+.panel img {
   width: 7.2cqw;
   height: 7.2cqw;
   object-fit: contain;
   border-radius: 1.7cqw;
 }
-.pins :is(img,[data-demo-icon]) { width: 9cqw; height: 9cqw; }
+.pins img { width: 9cqw; height: 9cqw; }
 .label {
   margin: 6cqw 0 2cqw;
   padding-left: 4cqw;
@@ -187,7 +187,7 @@
 .field { background:var(--tile); margin-bottom:.6cqw; }
 .field:focus-within { box-shadow:inset 0 0 0 1px #748ef8; }
 .field input { flex:1; min-width:0; outline:none; }
-.field svg, .result :is(img,[data-demo-icon]) { width:1.9cqw; height:1.9cqw; object-fit:contain; }
+.field svg, .result img { width:1.9cqw; height:1.9cqw; object-fit:contain; }
 .result small { margin-left:auto; opacity:.68; }
 .result[data-selected=true], .result:hover { background:#394159; }
 @container demo (max-width:640px) {
@@ -197,7 +197,7 @@
   .toolbar button { width:20cqw; }
   .search { width:88cqw; font-size:2.9cqw; padding:1.6cqw; }
   .field, .result { height:8.5cqw; gap:2cqw; padding:0 2cqw; }
-  .field svg, .result :is(img,[data-demo-icon]) { width:3.6cqw; height:3.6cqw; }
+  .field svg, .result img { width:3.6cqw; height:3.6cqw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -315,20 +315,20 @@
 }
 .rail .pins button:hover, .rail .pins button[aria-pressed=true] { background: #ffffff30; }
 .rail .pins button:active { transform: scale(.94); }
-.rail .pins :is(img,[data-demo-icon]) { width: 8.4cqw; height: 8.4cqw; border-radius: 0; }
+.rail .pins img { width: 8.4cqw; height: 8.4cqw; border-radius: 0; }
 .youtube, .github {
   container-type: inline-size; padding: 2.6%; height: 100%; overflow: auto;
   color: #f4f4f6; background: #0f0f0f; text-align: left;
 }
 .siteHead { display: flex; align-items: center; gap: 1cqw; font-weight: 650; margin-bottom: 3cqw; font-size: 3cqw; }
-.pane .siteHead :is(img,[data-demo-icon]) { width: 5cqw; height: 4cqw; object-fit: contain; }
+.pane .siteHead img { width: 5cqw; height: 4cqw; object-fit: contain; }
 .youtube button,.youtube iframe {
   display: grid; place-items: center; width: 100%; aspect-ratio: 16/9;
   border-radius: 2cqw; margin-bottom: 2cqw;
   background: radial-gradient(ellipse at 50% 140%,#4f92c9 20%,#11253a 52%,#050505 70%);
   cursor: pointer;
 }
-.pane .youtube button :is(img,[data-demo-icon]) { width: 10cqw; height: auto; }
+.pane .youtube button img { width: 10cqw; height: auto; }
 .youtube strong { display: block; font-size: max(11px,2.4cqw); line-height: 1.25; }
 .youtube p,.github a { font-size: max(10px,2cqw); }
 .github { background: #0d1117; }
