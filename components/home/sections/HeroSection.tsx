@@ -8,12 +8,12 @@ import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
   useEffect(() => {
-    const sync = () => document.documentElement.toggleAttribute("data-past-sky", window.scrollY > 0);
+    const sync = () => document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 24);
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     return () => {
       window.removeEventListener("scroll", sync);
-      document.documentElement.removeAttribute("data-past-sky");
+      document.documentElement.removeAttribute("data-scrolled");
     };
   }, []);
 

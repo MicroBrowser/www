@@ -1,6 +1,6 @@
 .hero {
   color: #131416;
-  background: linear-gradient(#0c0c0e 64px, white 64px);
+  background: white;
   padding: calc(64px + clamp(56px, 7vw, 106px)) clamp(20px,4vw,40px) clamp(72px,9vw,136px);
   overflow: clip;
 }
