@@ -3,19 +3,15 @@ import Image from "next/image";
 const screenshots = {
   "new-tab": {
     path: "/previews/new-tab", width: 2564, height: 1602,
-    alt: "MicroBrowser on Windows with the Work sidebar beside a mountain sunrise on the new tab page",
+    alt: "MicroBrowser on Windows with the Work sidebar beside sunset clouds on the new tab page",
   },
   search: {
     path: "/previews/search", width: 2564, height: 1602,
-    alt: "Searching for CSS in Micro shows matches from bookmarks, open tabs and history",
-  },
-  tabs: {
-    path: "/demo/pins", width: 1562, height: 860,
-    alt: "Micro’s Work, Hobbies and Personal spaces, each with its own pinned sites and tabs",
+    alt: "Micro’s tab search with a match for Split view",
   },
   "split-view": {
     path: "/demo/split", width: 1548, height: 968,
-    alt: "Y Combinator and Things open side by side in Micro’s split view",
+    alt: "Micro Docs and Valley Guide open side by side in Micro’s split view",
   },
   performance: {
     path: "/previews/performance", width: 2560, height: 1600,

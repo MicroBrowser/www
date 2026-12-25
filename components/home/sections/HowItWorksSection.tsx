@@ -6,7 +6,7 @@ import Highlights from "./Highlights";
 
 const steps = [
   ["tabs", "Take a break without losing your place", "Scroll from Work to Travel to Everyday. Each space keeps its own tabs and pins, so you can pick up where you left off."],
-  ["search", "Jump straight to an open tab", "Type part of a title or address to find a page. Try searching for Harvard, then press Enter to switch tabs."],
+  ["search", "Jump straight to an open tab", "Type part of a title or address to find a page. Try searching for Split view, then press Enter to switch tabs."],
   ["performance", "Keep your tabs. Let idle pages sleep.", "Micro can pause idle pages and unload them later to free memory. Music, edited forms and both sides of a split stay awake."],
 ] as const;
 

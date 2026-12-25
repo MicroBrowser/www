@@ -14,7 +14,7 @@
 .split[data-open=true] { grid-template-columns:50% 50%; }
 .guide { background:#e8ece2; color:#20332a; padding:3cqw; overflow:hidden; white-space:nowrap; }
 .guide h3 { font-family:Georgia,serif; font-size:5.6cqw; font-weight:400; margin-bottom:2cqw; }
-.mountain { height:16cqw; border-radius:1.3cqw; background:url(/demo/trail.webp) 86% 30% / 205% auto; }
+.mountain { height:16cqw; border-radius:1.3cqw; background:url(/demo/cedars.jpg) center 52% / cover; }
 .promo,.route { display:flex; align-items:center; justify-content:space-between; font-size:2.5cqw; border-radius:1.2cqw; padding-inline:2.5cqw; }
 .promo { background:#f9d6b2; height:0; opacity:0; overflow:hidden; transition:height .45s,opacity .25s,margin .45s; }
 .promo b { font-size:2cqw; }

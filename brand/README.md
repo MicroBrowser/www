@@ -2,9 +2,7 @@
 
 **A little browser for a lot of the web.** MicroBrowser is a desktop browser for Windows. Show how someone can get back to a task, compare pages or keep a project together. Show the browser in use with real screenshots.
 
-| Dark · default | Light |
-| --- | --- |
-| ![Dark homepage with a browser preview](screens/home-dark.png) | ![Light homepage with the matching preview](screens/home-light.png) |
+![MicroBrowser homepage with a browser preview](screens/home-dark.png)
 
 [Visual system](visual-system.md) · [Page decisions](pages.md) · [Review checklist](#review-checklist)
 

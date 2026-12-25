@@ -2,32 +2,28 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
+import Icon from "./DemoIcon";
 import FocusStory, { storySteps } from "./FocusStory";
 import styles from "./BrowserDemo.module.css";
 
 type Tab = [icon: string, title: string];
 const pages: Tab[] = [
   ["site", "MicroBrowser"],
-  ["youtube", "YouTube · NASA"],
-  ["github-dark", "MicroBrowser/Micro · GitHub"],
-  ["cs", "CS50 · Harvard"],
-  ["trail", "Yosemite National Park"],
+  ["video", "YouTube · NASA"],
+  ["code", "MicroBrowser/Micro · GitHub"],
+  ["book", "Micro Docs · Split view"],
+  ["trail", "Yosemite · Valley Guide"],
 ];
 const spaces: {name: string; pins: Tab[]; tabs: Tab[]}[] = [
   { name: "Work", pins: [["calendar","Calendar"],["docs","Docs"],["notion","Notion"],["figma","Figma"]],
     tabs: [["calendar","Team calendar"],["docs","Meeting notes"],["notion","Project plan"],["figma","Design review"],["docs","Weekly update"]] },
   { name: "Travel", pins: [["maps","Maps"],["trail","Trails"],["met","Museums"],["food","Restaurants"]],
     tabs: [["maps","Weekend route"],["trail","Yosemite hikes"],["docs","Packing list"],["food","Dinner spots"],["calendar","Train tickets"]] },
-  { name: "Everyday", pins: [["spotify","Spotify"],["yt","YouTube"],["food","Recipes"],["wiki","Wikipedia"]],
-    tabs: [["spotify","Morning playlist"],["food","Weeknight recipes"],["docs","Shopping list"],["yt","Watch later"],["wiki","Reading list"]] },
+  { name: "Everyday", pins: [["spotify","Spotify"],["video","YouTube"],["food","Recipes"],["book","Wikipedia"]],
+    tabs: [["spotify","Morning playlist"],["food","Weeknight recipes"],["docs","Shopping list"],["video","Watch later"],["book","Reading list"]] },
 ];
 
 const pinned = [1, 2, 4, 3];
-
-function Icon({ id }: { id: string }) {
-  return <Image alt="" width={32} height={32} unoptimized={id !== "site"}
-    src={id === "site" ? "/icon-512.png" : "/demo/icons/" + id + (id === "youtube" || id === "github-dark" ? ".svg" : ".png")} />;
-}
 
 type SidebarProps = {
   index: number;
@@ -127,7 +123,7 @@ export function SpacesPreview() {
     </div>
   );
 }
-const urls = ["microbrowser.app", "youtube.com", "github.com/MicroBrowser/Micro", "cs50.harvard.edu", "nps.gov/yose"];
+const urls = ["microbrowser.app", "youtube.com", "github.com/MicroBrowser/Micro", "microbrowser.app/docs/split-view", "valley.example/trails"];
 
 function SearchDemo({ tabs, close, visit }: { tabs: Tab[]; close: () => void; visit: (id: number) => void }) {
   const [query, setQuery] = useState("");
@@ -169,15 +165,16 @@ function YouTubePreview() {
   const [playing, play] = useState(false);
   return (
     <div className={styles.youtube}>
-      <div className={styles.siteHead}><Icon id="youtube" />YouTube</div>
+      <div className={styles.siteHead}><Icon id="video" />YouTube</div>
       {playing ? (
         <iframe title="NASA splashdown on YouTube" src="https://www.youtube.com/embed/PLc3_vxTNmM?autoplay=1&mute=1&playsinline=1"
           allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
       ) : (
         <button aria-label="Play NASA splashdown on YouTube" onClick={() => { play(true); }}>
-          <Icon id="youtube" />
+          <Icon id="video" />
         </button>
       )}
+      <a className={styles.videoLink} href="https://www.youtube.com/watch?v=PLc3_vxTNmM" target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
       <strong>SpaceX Dragon Endeavour Splashdown in 4K</strong>
       <p>NASA</p>
     </div>
@@ -187,7 +184,7 @@ function YouTubePreview() {
 function GitHubPreview() {
   return (
     <div className={styles.github}>
-      <div className={styles.siteHead}><Icon id="github-dark" />MicroBrowser / Micro</div>
+      <div className={styles.siteHead}><Icon id="code" />MicroBrowser / Micro</div>
       <div className={styles.repo}>
         <b>main</b>
         {[".github", "assets", "benchmark", "docs", "public", "src", "src-tauri", "LICENSE", "README.md"].map(item =>
@@ -204,7 +201,7 @@ function visitPage(history: number[][], ids: number[]) {
 
 export default function BrowserDemo({ searchPreview = false, splitPreview = false, step = 0 }: { step?: number; searchPreview?: boolean; splitPreview?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  const [history, setHistory] = useState([splitPreview ? [1, 2] : searchPreview ? [0] : [pages.length]]);
+  const [history, setHistory] = useState([splitPreview ? [3, 4] : searchPreview ? [0] : [pages.length]]);
   const [search, setSearch] = useState(searchPreview);
   const [manual, setManual] = useState<number | null>(null);
   const story = !searchPreview && !splitPreview && !search && manual !== step ? storySteps[step] : undefined;
@@ -281,7 +278,7 @@ export default function BrowserDemo({ searchPreview = false, splitPreview = fals
             {story && step > 1 ? null : i === 0 ? (
               <Image src="/demo/home-dark.webp" alt="MicroBrowser website preview" fill unoptimized loading="eager" fetchPriority="high" />
             ) : i === 1 ? <YouTubePreview /> : i === 2 ? <GitHubPreview /> : i < pages.length ?
-              <Image src={"/demo/" + pages[i][0] + (split ? "-narrow" : "") + ".webp"} alt={pages[i][1] + " website preview"} fill
+              <Image src={"/demo/" + (i === 3 ? "guide" : "trail") + (split ? "-narrow" : "") + ".webp"} alt={pages[i][1] + " website preview"} fill
                 unoptimized loading="eager" /> :
               <div className={styles.newTab} inert={Boolean(story && step)}>
                 <span>Good morning</span>

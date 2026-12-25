@@ -4,7 +4,7 @@ export type Post = {
   description: string;
   date: string;
   category: string;
-  image: "pets" | "desktop" | "quiet" | "voice" | "history" | "scroll" | "tabs" | "resize" | "new-tab" | "search" | "performance" | "notes" | "focus" | "setting-new" | "setting-bookmarks" | "setting-ads" | "split";
+  image: "pets" | "desktop" | "quiet" | "voice" | "history" | "scroll" | "tabs" | "resize" | "new-tab" | "search" | "performance" | "notes" | "focus" | "setting-new" | "profiles" | "setting-ads" | "split";
   guide: string;
   sections: [string, ...string[]][];
 };
@@ -378,7 +378,7 @@ export const posts: Post[] = [
   {
     slug: "move-browser-profiles", title: "Move to Micro without losing your place",
     description: "Bring bookmarks and history from another browser or move a Micro profile to a new Windows PC.",
-    date: "2026-12-22", category: "Getting started", image: "setting-bookmarks", guide: "profiles",
+    date: "2026-12-22", category: "Getting started", image: "profiles", guide: "profiles",
     sections: [
       ["Choose where your data belongs", "If your work and personal browsers have different logins, create two profiles in Settings → Profiles. Switch to the destination profile before importing. Spaces within one profile share a bookmark collection and sign-ins."],
       ["Import from another browser", "Close the old browser. Open Settings → Backup & transfer → Import. Pick the detected browser and profile, then select bookmarks, recent history or both. If you don’t see the source, choose HTML or CSV and select a bookmark HTML or history CSV export.", "Micro keeps existing bookmarks, skips duplicate links and flattens folders. History has room for 250 distinct addresses. When space is limited, the newest imported visits fill the available slots. Sign in to your sites again after the move."],

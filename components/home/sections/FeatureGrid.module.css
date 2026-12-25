@@ -30,7 +30,7 @@
 .page > img { object-fit:cover; object-position:top; }
 .overlay,.video { position:absolute; border-radius:2cqw; box-shadow:0 6px 18px #0007; }
 .overlay { width:72%; height:80%; left:14%; top:10%; outline:1cqw solid #fff; }
-.video { right:3%; bottom:5%; width:55%; aspect-ratio:16/9; display:grid; place-items:center; background:#16171d url("https://i.ytimg.com/vi/PLc3_vxTNmM/hqdefault.jpg") center / cover; }
+.video { right:3%; bottom:5%; width:55%; aspect-ratio:16/9; display:grid; place-items:center; background:#16171d url(/sky/sunset.webp) center / cover; }
 .edit { width:80%; color:#1d2824; background:#fffefa; }
 .edit strong { font-size:5cqw; letter-spacing:-.05em; }
 .edit div { display:flex; justify-content:space-between; margin:2cqw 0; background:#f6e7cf; border:1px dashed #c64d37; }

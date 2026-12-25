@@ -47,9 +47,9 @@ function Artwork({ title }: { title: typeof features[number][0] }) {
     case "Peek":
     case "Floating video":
       return <div className={styles.page}>
-        <Image src={title === "Peek" ? "/demo/cs.webp" : "/demo/trail.webp"} alt="" fill unoptimized />
+        <Image src={title === "Peek" ? "/demo/guide.webp" : "/demo/trail.webp"} alt="" fill unoptimized />
         {title === "Peek" ? <Image className={styles.overlay} src="/demo/trail.webp" alt="" width={440} height={320} unoptimized /> :
-          <span className={styles.video}><Image src="/demo/icons/youtube.svg" alt="" width={34} height={24} unoptimized /></span>}
+          <span className={styles.video}><span aria-hidden="true" className="rounded-full bg-black/60 px-3 py-1 text-white">▶</span></span>}
       </div>;
   }
 }

@@ -1,7 +1,4 @@
-import Image from "next/image";
-
 const products = ["Micro", "Chrome", "Edge", "Firefox", "Brave"] as const;
-const logos = ["/icon-512.png", "/shared/chrome.png", "/browser-logos/edge.svg", "/shared/firefox.png", "/browser-logos/brave-mark.svg"];
 const repo = "https://github.com/MicroBrowser/Micro";
 const chrome = "https://support.google.com/chrome/answer/";
 const edge = "https://support.microsoft.com/en-us/edge/";
@@ -30,9 +27,7 @@ const rows: [string, Cell, Cell, Cell, Cell, Cell][] = [
 ];
 
 function Product({ index }: { index: number }) {
-  return <span className="inline-flex items-center gap-2">
-    <Image unoptimized src={logos[index]} width={22} height={22} alt="" className="size-5 object-contain" />{products[index]}
-  </span>;
+  return products[index];
 }
 
 function format(value: Reading, unit: string) {

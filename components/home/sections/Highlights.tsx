@@ -41,9 +41,9 @@ function FloatingVideo() {
         </button>
       </div>
       <div className="relative aspect-[1.6] min-h-[310px] overflow-hidden [container-type:inline-size]">
-        <div className="absolute inset-0 bg-[url(/demo/trail.webp)] bg-cover bg-top" role="img" aria-label="Yosemite National Park in the active tab" />
+        <div className="absolute inset-0 bg-[url(/demo/trail.webp)] bg-cover bg-top" role="img" aria-label="Valley Guide in the active tab" />
         <div className={"absolute overflow-hidden bg-black shadow-xl motion-safe:transition-all motion-safe:duration-300 " +
-          (floating ? "bottom-3 right-3 aspect-video w-[min(94%,max(320px,48%))] rounded-xl" : "bottom-0 right-0 h-full w-full")}>
+          (floating ? "bottom-3 right-3 min-h-[200px] aspect-video w-[min(94%,max(320px,48%))] rounded-xl" : "bottom-0 right-0 h-full w-full")}>
           {playing ? (
             <iframe title="NASA Dragon Endeavour splashdown on YouTube" className="size-full"
               referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen

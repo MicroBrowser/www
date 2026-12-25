@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "./DemoIcon";
 import Image from "next/image";
 import { useState } from "react";
 import styles from "./Demos.module.css";
@@ -41,7 +42,7 @@ function Spaces() {
       </div>
       <div key={space.name} aria-live="polite" className={styles.pages}>
         {space.pages.map(([icon,title]) => <div key={title} className={styles.row}>
-          <Image src={"/demo/icons/"+icon+".png"} alt="" width={20} height={20} unoptimized />{title}
+          <Icon id={icon} />{title}
         </div>)}
       </div>
     </div>
@@ -102,7 +103,7 @@ function Peek() {
       Start early and follow the <span className="underline underline-offset-4">valley trail guide</span> to the first overlook.
       <span className="mt-[3cqw] block text-[max(11px,2.6cqw)] font-medium">Preview link ↗</span>
       {open && <span className={styles.preview}>
-        <Image src="/demo/trail.webp" fill unoptimized alt="Yosemite National Park" className="object-cover object-top" />
+        <Image src="/demo/trail.webp" fill unoptimized alt="Valley Guide to Yosemite" className="object-cover object-top" />
         <span className="absolute right-2 top-2 rounded-full bg-black/80 px-3 py-1 text-sm text-white">Close ×</span>
       </span>}
     </button>

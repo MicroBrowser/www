@@ -26,7 +26,7 @@ export default function PostCover({ name, sizes, priority }: { name: Post["image
     );
   }
   return (
-    <Image alt={name === "split" ? "Two pages side by side in Micro" : "MicroBrowser " + name.slice(8) + " settings"}
+    <Image alt={name === "profiles" ? "Micro’s guide to browser profiles" : name === "split" ? "Two pages side by side in Micro" : "MicroBrowser " + name.slice(8) + " settings"}
       src={"/demo/" + name + "-dark.webp"} className="h-auto w-full"
       width={1200} height={660} sizes={sizes} />
   );
