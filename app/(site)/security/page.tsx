@@ -67,7 +67,7 @@ export default function Security() {
           </section>
           <section id="updates" className={layout.entry}>
             <h2>Security updates</h2>
-            <p>Micro for Windows is in development. Follow the <Link href="/release-notes#changelog">development changelog</Link> for changes to site controls, privacy settings and the browser runtime.</p>
+            <p>Micro is available as a Windows x64 preview. Follow the <Link href="/release-notes#changelog">development changelog</Link> for changes to site controls, privacy settings and the browser runtime.</p>
           </section>
         </div>
       </div>

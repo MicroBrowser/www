@@ -143,12 +143,18 @@ export default function MainContentSection() {
             </svg>Changelog
           </span>
           <h1>What’s new</h1>
-          <p>Follow the Windows development build. The public installer is coming soon.</p>
-          <div className={layout.count}>Latest update <time dateTime={updates[0].date}>{format.format(new Date(updates[0].date))}</time></div>
+          <p>The first Windows x64 preview is available. Select Download for Windows to get the installer.</p>
+          <div className={layout.count}>Latest release <time dateTime="2026-12-25">Dec 25, 2026</time></div>
           <div className={layout.links}><Link href="/docs">Documentation ↗</Link><Link href="/blog">Blog ↗</Link></div>
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
+          <article className={layout.entry + " " + css.entry}>
+            <time dateTime="2026-12-25">December 25, 2026</time>
+            <h2>Micro 0.1.0 for Windows x64</h2>
+            <p>Download the 10.69 MB installer and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning.</p>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.0">Release notes and checksums</a>
+          </article>
           {updates.map(update => (
             <article key={update.date} id={"update-" + update.date} className={layout.entry + " " + css.entry}>
               <time dateTime={update.date}>{format.format(new Date(update.date))}</time>
