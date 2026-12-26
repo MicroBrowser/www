@@ -15,6 +15,50 @@
   align-items: center;
   padding: clamp(88px, 44px + 9svh, 160px) 16px 0;
 }
+/* Announcement adapted from Zephium's scene styles under MPL 2.0. See NOTICE.md. */
+@property --micro-highlight {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.announcement {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  margin-bottom: 26px;
+  padding: 0 12px 0 15px;
+  border-radius: 999px;
+  color: white;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  background: #ffffff24;
+  box-shadow: inset 0 0 0 .5px #ffffff4d;
+  transition: background-color .2s ease-out;
+}
+.announcement::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--micro-highlight), transparent 250deg, #fffffff2 320deg, transparent);
+  mask: linear-gradient(white, white) content-box exclude, linear-gradient(white, white);
+  pointer-events: none;
+}
+.announcement:is(:hover, :focus-visible) { background-color: #ffffff38; }
+.announcement:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.announcement svg { opacity: .75; }
+@keyframes circleHighlight { to { --micro-highlight: 360deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .announcement::before { animation: circleHighlight 4.5s linear infinite; }
+  .announcement svg { transition: transform .2s ease-out; }
+  .announcement:is(:hover, :focus-visible) svg { transform: translateX(2px); }
+}
+
 .lens {
   width: min(82vw, 1200px, (100svh - 190px) * 1.6);
   margin: clamp(24px,4svh,56px) auto 0;
@@ -39,11 +83,66 @@
 }
 .lens { z-index: 2; }
 
-.caption {
-  position:absolute; top:calc(100% + 14px); width:100%; text-align:center;
-  color:white; font-size:clamp(14px,1.4vw,19px); font-weight:550;
-  text-wrap:balance; text-shadow:0 1px 7px #130e1d,0 2px 15px #0009;
-  animation:arrive .5s var(--ease-out);
+.description {
+  margin-top: 18px;
+  text-align: center;
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.5;
+  text-shadow: 0 1px 12px #14294799;
+  text-wrap: balance;
 }
-.caption span { font-size:.78em; margin-right:.5em; font-variant-numeric:tabular-nums; opacity:.85; }
-@keyframes arrive { from { opacity:0; filter:blur(6px); transform:translateY(6px); } }
+.comparison {
+  display: grid;
+  place-items: center;
+  min-height: 1.6em;
+  font-weight: 500;
+}
+.comparison a > span, .caption span { display: inline-block; }
+.comparison strong { color: #ffdbc5; font-weight: 700; }
+.comparison a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.under {
+  position: absolute;
+  top: calc(100% + 12px);
+  width: 100%;
+  text-align: center;
+  color: white;
+}
+.caption {
+  display: grid;
+  align-items: center;
+  min-height: 2.6em;
+  font-size: clamp(14px,1.4vw,19px);
+  line-height: 1.3;
+  font-weight: 550;
+  text-wrap: balance;
+  text-shadow: 0 1px 7px #130e1d,0 2px 15px #0009;
+}
+.steps { display: flex; justify-content: center; gap: 2px; }
+.steps button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 26px;
+  cursor: pointer;
+}
+.steps button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #fff7;
+  border-radius: 99px;
+}
+.steps button:hover::before { background: #fffc; }
+.steps button[aria-current]::before { width: 21px; background: white; }
+@media (max-width: 520px) {
+  .description { font-size: clamp(13px, 3.8vw, 15px); }
+  .comparison a { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 560px) {
+  .under { position: relative; top: auto; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .steps button::before { transition: width .35s ease, background-color .25s; }
+  .comparison a > span, .caption span { animation: arrive .4s ease-out; }
+}
+@keyframes arrive { from { opacity:0; transform:translateY(6px); } }

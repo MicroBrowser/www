@@ -155,7 +155,7 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-hero-light);
+    background: rgb(201 214 255 / 28%);
   }
 }
 
@@ -301,5 +301,6 @@
   opacity: 1; transform: none; filter: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   [data-reveal] { transition: none; }
 }

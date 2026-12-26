@@ -10,6 +10,17 @@ export default function HeroStage({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(0);
   const track = useRef<HTMLElement>(null);
 
+  function goToChapter(index: number) {
+    const scene = track.current!;
+    const travel = scene.offsetHeight - scene.querySelector<HTMLElement>("[data-stage]")!.offsetHeight;
+    if (travel <= 0) {
+      setStep(index);
+      return;
+    }
+    const progress = index === 0 ? .16 : .21 + .75 * (index - .25) / (storySteps.length - 1);
+    window.scrollBy({ top: scene.getBoundingClientRect().top + travel * progress, behavior: "instant" });
+  }
+
   useEffect(() => {
     const scene = track.current!;
     const stage = scene.querySelector<HTMLElement>("[data-stage]")!;
@@ -31,7 +42,7 @@ export default function HeroStage({ children }: { children: ReactNode }) {
       // Let the pointer settle before the next action, even when scrolling back.
       const reach = ease(clamp((playhead - index) / .7));
       lens.style.setProperty("--reach", String(reach));
-      setStep(progress < .21 ? 0 : index + 1);
+      if (travel) setStep(progress < .21 ? 0 : index + 1);
       const dusk = ease(clamp((progress - .89) / .11));
       // Match the speed of the page when the sticky stage releases.
       const exit = clamp((progress - .95) / .05);
@@ -51,7 +62,7 @@ export default function HeroStage({ children }: { children: ReactNode }) {
     function resize() {
       cancelAnimationFrame(frame);
       travel = motion.matches ? 0 : Math.max(0, scene.offsetHeight - stage.offsetHeight);
-      distance = Math.max(0, lens.offsetTop - (stage.offsetHeight - lens.offsetHeight) / 2);
+      distance = Math.max(0, lens.offsetTop - (stage.offsetHeight - lens.offsetHeight - 36) / 2);
       paint();
     }
     const observer = new ResizeObserver(resize);
@@ -82,9 +93,16 @@ export default function HeroStage({ children }: { children: ReactNode }) {
           <div className="hero-window aspect-[1.6] overflow-hidden rounded-[1.4%/2.2%]  [container-type:inline-size]">
             <BrowserDemo step={step} />
           </div>
-          {step > 0 && <div className={styles.caption} key={step}>
-            <span>{step} / {storySteps.length - 1}</span> {storySteps[step].caption}
-          </div>}
+          <div className={styles.under}>
+            <p className={styles.caption} aria-live="polite"><span key={step}>{storySteps[step].caption}</span></p>
+            <nav className={styles.steps} aria-label="Demo chapters">
+              {storySteps.map(({ caption }, index) => (
+                <button type="button" key={caption} aria-label={caption} title={caption}
+                  aria-current={step === index ? "step" : undefined}
+                  onClick={() => goToChapter(index)} />
+              ))}
+            </nav>
+          </div>
         </div>
       </div>
     </section>

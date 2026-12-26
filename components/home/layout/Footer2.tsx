@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import GithubIcon from "@/components/icons/Size19pxIcon";
-import DownloadButton from "./DownloadButton";
+import DownloadButton, { windowsInstaller } from "./DownloadAction";
 import { FooterCta } from "./FooterCta";
 import { FooterMark } from "./FooterMark";
 import { Reveals } from "./Reveals";
@@ -12,7 +12,7 @@ import styles from "./site-footer.module.css";
 const repo = "https://github.com/MicroBrowser/Micro";
 const columns = [
   { title: "Product", links: [
-    ["Features", "/features"], ["Compare", "/#benchmarks"], ["Download", repo + "/releases"],
+    ["Features", "/features"], ["Compare", "/#benchmarks"], ["Download", windowsInstaller],
     ["Release notes", "/release-notes"], ["Blog", "/blog"], ["FAQ", "/#faq"],
   ] },
   { title: "Resources", links: [
@@ -51,6 +51,13 @@ export default function Footer2() {
           <p>An open-source browser for Windows.</p>
           <ul className={styles.social}>
             <li><a href={repo} aria-label="GitHub"><GithubIcon /></a></li>
+            <li>
+              <a href="https://t.me/microbrowser" aria-label="Telegram" title="Micro on Telegram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.7 3.6 18.5 20c-.2 1-.9 1.2-1.7.7l-5.1-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.2L18 6.1c.4-.4-.1-.6-.6-.3L5.8 13.1.9 11.6c-1-.3-1-1 .2-1.5l19-7.4c.9-.3 1.8.1 1.6.9Z" />
+                </svg>
+              </a>
+            </li>
           </ul>
         </div>
         {columns.map(({ title, links }) => (
@@ -61,6 +68,14 @@ export default function Footer2() {
             ))}</ul>
           </nav>
         ))}
+      </div>
+      <div className={styles.returnRow}>
+        <a className={styles.backToTop} href="#top">
+          Back to top
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 13V3m-5 5 5-5 5 5" />
+          </svg>
+        </a>
       </div>
       <div className={`container-page ${styles.base}`}>
         <p>© {new Date().getFullYear()} MicroBrowser. Browser and website code licensed under MPL 2.0.</p>

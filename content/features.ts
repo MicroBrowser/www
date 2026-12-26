@@ -147,7 +147,7 @@ export const groups = [
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
       ["Close warnings", "Choose separate warnings for a group, your last tab, a window with several tabs and quitting by keyboard."],
-      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Signed updates require a configured release build."],
+      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Select Upgrade to check for signed updates or turn on daily checks."],
     ],
   },
 ];
