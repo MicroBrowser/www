@@ -1,7 +1,7 @@
 /* Adapted from github.com/Atnatewoss/website under MPL-2.0. */
 /*
- * One bar across the top. Over the sky (the scene sets data-sky on the root
- * while it is under the bar) it is clear and its text white; over the page
+ * One bar across the top. Over the sky (the scene sets data-past-sky on the root
+ * once it passes the bar) it is clear and its text white; over the page
  * it is vibrancy: the page blurred beneath a dark tint, and a hairline.
  */
 .nav {
@@ -42,8 +42,12 @@
   transition: opacity 400ms var(--ease-out);
 }
 
-:global(:root:not([data-past-sky])) .nav[data-home]::before {
+.nav[data-home]::before {
   opacity: 0;
+}
+
+:global(html[data-past-sky]) .nav[data-home]::before {
+  opacity: 1;
 }
 
 :global(:root:not([data-past-sky])) .nav[data-home] .bar {

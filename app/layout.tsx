@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
-import RepoStars from "@/components/RepoStars";
+// import RepoStars from "@/components/RepoStars";
 import Header from "@/components/home/layout/Header";
 import { site } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -22,7 +22,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Header stars={<RepoStars />} />
+        {/* <Header stars={<RepoStars />} /> */}
+        <Header />
         {children}
         <Analytics />
       </body>

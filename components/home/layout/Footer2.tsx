@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import WindowsIcon from "@/components/icons/WindowsIcon";
-import GithubIcon from "@/components/icons/Size19pxIcon";
+// import GithubIcon from "@/components/icons/Size19pxIcon";
 import DownloadButton, { downloadPage } from "./DownloadAction";
 import { FooterCta } from "./FooterCta";
 import { FooterMark } from "./FooterMark";
@@ -35,7 +35,7 @@ export default function Footer2() {
         <div className={styles.get} data-reveal style={{ "--delay": "0.08s" } as React.CSSProperties}>
           <div className={styles.downloads}>
             <DownloadButton className="whitespace-nowrap"><WindowsIcon /></DownloadButton>
-            <a href={repo}><GithubIcon /> Star on GitHub</a>
+            {/* <a href={repo}><GithubIcon /> Star on GitHub</a> */}
           </div>
           <p className={styles.note}>Free and open source.<span>Available for Windows x64.</span>
             <span><Link href="/docs#get-micro" className="underline underline-offset-4">Installation help</Link> · <a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a></span>
@@ -49,7 +49,7 @@ export default function Footer2() {
             <Image src="/icon-512.png" alt="" width={32} height={32} />MicroBrowser
           </Link>
           <p>An open-source browser for Windows.</p>
-          <ul className={styles.social}>
+          {/* <ul className={styles.social}>
             <li><a href={repo} aria-label="GitHub"><GithubIcon /></a></li>
             <li>
               <a href="https://t.me/microbrowser" aria-label="Telegram" title="Micro on Telegram">
@@ -58,7 +58,7 @@ export default function Footer2() {
                 </svg>
               </a>
             </li>
-          </ul>
+          </ul> */}
         </div>
         {columns.map(({ title, links }) => (
           <nav key={title} className={styles.column} aria-label={title}>

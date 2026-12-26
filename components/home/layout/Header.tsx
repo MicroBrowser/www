@@ -43,7 +43,7 @@ function Resources() {
   );
 }
 
-export default function Header({ stars }: { stars: React.ReactNode }) {
+export default function Header(/* { stars }: { stars: React.ReactNode } */) {
   const pathname = usePathname();
   const current = (url: string) => pathname === url || pathname.startsWith(url + "/");
   return (
@@ -58,9 +58,9 @@ export default function Header({ stars }: { stars: React.ReactNode }) {
           <Resources />
         </div>
         <div className={styles.actions}>
-          <a href="https://github.com/MicroBrowser/Micro" title="Star Micro on GitHub" className={styles.star}>
+          {/* <a href="https://github.com/MicroBrowser/Micro" title="Star Micro on GitHub" className={styles.star}>
             <span className="sr-only">Star Micro on GitHub</span>{stars}
-          </a>
+          </a> */}
           <DownloadAction className={styles.download} />
           <details className="min-[980px]:hidden">
             <summary aria-label="Site menu" className="grid size-9 cursor-pointer list-none place-items-center">
@@ -68,7 +68,7 @@ export default function Header({ stars }: { stars: React.ReactNode }) {
             </summary>
             <div className="absolute inset-x-4 md:inset-x-8 top-full mt-2 rounded-2xl border flex max-h-[calc(100dvh-84px)] flex-col overflow-auto gap-5 text-ink bg-card px-5 pt-4 pb-6 shadow-lg">
               {[...links,...resources].map(([url,title]) => <SectionLink key={url} href={url} aria-current={current(url) ? "page" : undefined} onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>{title}</SectionLink>)}
-              <a className="min-[480px]:hidden" href="https://github.com/MicroBrowser/Micro">Star on GitHub {stars}</a>
+              {/* <a className="min-[480px]:hidden" href="https://github.com/MicroBrowser/Micro">Star on GitHub {stars}</a> */}
             </div>
           </details>
         </div>

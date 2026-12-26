@@ -1,6 +1,6 @@
 import DownloadCount from "./DownloadCount";
 import WindowsIcon from "@/components/icons/WindowsIcon";
-import GithubIcon from "@/components/icons/Size19pxIcon";
+// import GithubIcon from "@/components/icons/Size19pxIcon";
 import { windowsRelease as micro } from "@/content/windows-release";
 import Link from "next/link";
 import styles from "./HeroStage.module.css";
@@ -27,9 +27,9 @@ export default function HeroSection() {
       </div>
       <div className="relative mt-6 flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight">
         <DownloadButton className="inline-flex min-h-12 w-[271px] max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[#0b1f36] shadow-[0_8px_30px_#07154738] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"><WindowsIcon /></DownloadButton>
-        <a href="https://github.com/MicroBrowser/Micro" className="inline-flex h-12 px-6 items-center justify-center gap-[9px] rounded-full text-[15.5px] tracking-[-.012em] font-[550] text-white bg-white/[.16] shadow-[inset_0_0_0_.5px_rgb(255_255_255/0.4)] hover:bg-white/[.24] active:scale-[.98] transition focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
+        {/* <a href="https://github.com/MicroBrowser/Micro" className="inline-flex h-12 px-6 items-center justify-center gap-[9px] rounded-full text-[15.5px] tracking-[-.012em] font-[550] text-white bg-white/[.16] shadow-[inset_0_0_0_.5px_rgb(255_255_255/0.4)] hover:bg-white/[.24] active:scale-[.98] transition focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:size-4">
           <GithubIcon /> Star on GitHub
-        </a>
+        </a> */}
       </div>
       <p className="relative mt-3 text-center text-balance text-xs sm:text-sm font-medium text-white/90 [text-shadow:0_1px_6px_#142947]">Version {micro.version} · {micro.downloadMB} MB download · Windows x64<DownloadCount /><span className="block min-[540px]:hidden">Free and open source.</span></p>
     </HeroStage>
