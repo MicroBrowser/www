@@ -165,7 +165,7 @@ export default function MainContentSection() {
               <li>The zoom indicator disappears when you return to your default zoom level.</li>
             </ul>
             <h3>Installation</h3>
-            <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.0/Micro-Windows-x64-setup.exe">Download the 10.69 MB installer</a> and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning.</p>
+            <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.0/Micro-Windows-x64-setup.exe">Download the 10.69 MB installer</a> and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning. <a className="underline underline-offset-4" href="/docs#get-micro">Verify and install Micro</a>.</p>
             <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.0">Release notes and checksums</a>
           </article>
           {updates.map(update => (

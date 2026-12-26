@@ -11,10 +11,10 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: "", group: "Getting started", title: "Welcome to Micro",
+    slug: "", references: [["Official installer and SHA256SUMS", "https://github.com/MicroBrowser/Micro/releases/latest"]], group: "Getting started", title: "Welcome to Micro",
     intro: "New to Micro? Start by opening a page, then learn how to keep two pages side by side or bring your bookmarks with you.",
     sections: [
-      ["Get Micro", "Select Download for Windows, run Micro-Windows-x64-setup.exe and open Micro from the Start menu. The installer requires Windows x64."],
+      ["Get Micro", "Download Micro-Windows-x64-setup.exe from the official MicroBrowser/Micro release on GitHub. Use a Windows 10 or 11 x64 PC.\nThe preview installer has no Windows publisher signature. In PowerShell, run Get-FileHash -Algorithm SHA256 .\\Micro-Windows-x64-setup.exe in the download folder. Compare the result with the installer entry in SHA256SUMS from the same release. Stop if the hashes differ.\nOpen the verified installer. If SmartScreen says “Windows protected your PC”, choose More info, then Run anyway only if you trust the source. If that option is unavailable, follow your device policy.\nFollow the setup prompts and open Micro from the Start menu."],
       ["Windows requirements", "Micro uses the Microsoft Edge WebView2 Evergreen Runtime to display pages. Windows 11 includes it, and most Windows 10 PCs already have it. If it is missing, install the Evergreen Runtime from Microsoft before launching Micro."],
       ["Browser updates", "Open Settings → About and select Upgrade to check for a signed update. To check daily, turn on Update automatically and restart Micro. A verified update installs when you close the browser."],
       ["First launch", "Skip setup to start browsing immediately, or continue to choose a search engine and sites to pin. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],

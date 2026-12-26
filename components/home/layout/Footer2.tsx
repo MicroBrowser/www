@@ -38,7 +38,7 @@ export default function Footer2() {
             <a href={repo}><GithubIcon /> Star on GitHub</a>
           </div>
           <p className={styles.note}>Free and open source.<span>Available for Windows x64.</span>
-            <span><a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a></span>
+            <span><Link href="/docs#get-micro" className="underline underline-offset-4">Installation help</Link> · <a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a></span>
           </p>
         </div>
       </FooterCta>
