@@ -1,6 +1,6 @@
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import GithubIcon from "@/components/icons/Size19pxIcon";
-import { browsers } from "./windowsResults";
+import { windowsRelease as micro } from "@/content/windows-release";
 import Link from "next/link";
 import styles from "./HeroStage.module.css";
 import HeroComparison from "./HeroComparison";
@@ -8,10 +8,9 @@ import HeroStage from "./HeroStage";
 import DownloadButton from "../layout/DownloadButton";
 
 export default function HeroSection() {
-  const micro = browsers[0];
   return (
     <HeroStage>
-      <Link href="/release-notes#v0-1-0" className={styles.announcement}>
+      <Link href={micro.changelog} className={styles.announcement}>
         Micro {micro.version} is available for Windows
         <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 3 5 5-5 5" />
@@ -22,7 +21,7 @@ export default function HeroSection() {
         <span className="bg-linear-to-b from-white to-[#ffdbc5] bg-clip-text text-transparent">for a lot of the web.</span>
       </h1>
       <div className={styles.description}>
-        <p>Lightweight and private. Just {micro.disk} MB installed.<span className="hidden min-[540px]:inline"> Free and open source.</span></p>
+        <p>Lightweight and private. Just {micro.installedMB} MB installed.<span className="hidden min-[540px]:inline"> Free and open source.</span></p>
         <HeroComparison />
       </div>
       <div className="relative mt-6 flex w-full flex-wrap items-center justify-center gap-3 text-[15.5px] leading-5 font-[550] tracking-tight">
@@ -31,7 +30,7 @@ export default function HeroSection() {
           <GithubIcon /> Star on GitHub
         </a>
       </div>
-      <p className="relative mt-3 text-center text-balance text-xs sm:text-sm font-medium text-white/90 [text-shadow:0_1px_6px_#142947]">Version {micro.version} · 10.69 MB download · Windows x64<span className="block min-[540px]:hidden">Free and open source.</span></p>
+      <p className="relative mt-3 text-center text-balance text-xs sm:text-sm font-medium text-white/90 [text-shadow:0_1px_6px_#142947]">Version {micro.version} · {micro.downloadMB} MB download · Windows x64<span className="block min-[540px]:hidden">Free and open source.</span></p>
     </HeroStage>
   );
 }

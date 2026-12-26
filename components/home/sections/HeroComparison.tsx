@@ -32,7 +32,7 @@ export default function HeroComparison() {
 
   return (
     <div className={styles.comparison}>
-      <a href="#benchmarks" title={`Micro used ${savings}% less ${label === "on disk" ? "disk space" : "memory with no sites open"} than ${browser.edition} in our Windows tests.`}>
+      <a href="#benchmarks" title={`Micro used ${savings}% less ${label === "on disk" ? "disk space" : "memory with no sites open"} than ${browser.edition} in our Windows tests of Micro ${micro.version}.`}>
         <span key={browser.name}>
           <strong>{ratio}× lighter</strong> {label} than <BrowserLabel name={browser.name} />.
         </span>

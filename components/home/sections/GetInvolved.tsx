@@ -76,7 +76,7 @@ export default function GetInvolved() {
           <div className="grid items-center gap-5 md:grid-cols-[1fr_auto]">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">Micro is available for Windows</h2>
-              <p className="mt-1 text-white/80">Download the first preview for Windows x64. Free and open source.</p>
+              <p className="mt-1 text-white/80">Download the latest Windows x64 preview. Free and open source.</p>
             </div>
             <DownloadButton className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-zinc-950 hover:bg-zinc-100" />
           </div>
