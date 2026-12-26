@@ -150,8 +150,26 @@ export default function MainContentSection() {
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
-          <article id="v0-1-1" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+          <article id="v0-1-2" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time>
+            <h2><a href="#v0-1-2">Micro {windowsRelease.version} for Windows x64</a></h2>
+            <p>Drag a tab to the top of the sidebar to pin it. This works even when you have no pinned tabs yet.</p>
+            <h3>Tabs and setup</h3>
+            <ul>
+              <li>Clear closes loose tabs without asking. Pinned tabs, folders and split views stay in place.</li>
+              <li>Switch layouts more smoothly. Folders now have more room below pinned tabs.</li>
+              <li>Choose a browser profile during setup, import bookmarks and optional recent history, then review the results. See <Link href="/docs/import">how to import</Link>.</li>
+            </ul>
+            <h3>Downloads and updates</h3>
+            <ul>
+              <li>Follow download progress in the toolbar and Library. Site icons help you find files.</li>
+              <li>Turn on Update automatically in Settings → About to check now, at startup and daily. Micro downloads the update, verifies it and installs it when you close the browser.</li>
+            </ul>
+            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+          </article>
+          <article id="v0-1-1" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+            <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
             <h2><a href="#v0-1-1">Micro 0.1.1 for Windows x64</a></h2>
             <p>Sign-in windows can now send a reply to the page that opened them. Keep that page open while you choose an account.</p>
             <h3>Popup permissions</h3>
@@ -164,8 +182,8 @@ export default function MainContentSection() {
               <li>Filter the list in Manage site data and remove several sites at once. Each privacy panel shows its own progress and results.</li>
               <li>Site controls stay open while cookies load. The space selector lines up with the address bar, the resize line stays hidden on hover and the divider leaves room for Clear.</li>
             </ul>
-            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+            <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.1/Micro-Windows-x64-setup.exe">Download the 10.70 MB installer</a>. Micro uses 17.14 MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.1">Release notes and checksums</a>
           </article>
           <article id="v0-1-0" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-25">December 25, 2026</time>

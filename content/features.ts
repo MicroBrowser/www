@@ -5,7 +5,7 @@ export const groups = [
       ["Tab layouts", "Choose Left, Top or Right in Settings → Appearance. Press Ctrl+Alt+S to hide the sidebar or keep just the icons. Press it again to expand."],
       ["Spaces", "Give work, hobbies and personal browsing separate tabs, pins and color palettes. Switch spaces without closing a project."],
       ["Tab folders", "Ctrl-click several tabs and choose Add tabs to group. Name, color, collapse or reopen a folder. Ungroup it to keep the pages open."],
-      ["Pinned tabs", "Keep everyday sites above your other tabs. Show unread counts when a page includes a count in its title."],
+      ["Pinned tabs", "Drag a tab into the pinned area to keep it above your other tabs. Clear closes loose tabs without asking and keeps pins, folders and split views. Show unread counts when a page includes a count in its title."],
       ["Find an open tab", "Press Ctrl+Shift+A to find a title, address or space. Use the arrows and Enter to open a match, even in another space."],
       ["Tab selection", "Ctrl-click to pick individual tabs, Shift-click a range or press Ctrl+A with the tab strip focused to select the whole space. Ctrl+Shift+T reopens a closed tab."],
       ["Smart top tabs", "Open related tabs beside their source, fold sleeping pages to icons and use the tab count to find an open page. Turn on Smart in Settings → Tabs."],
@@ -93,7 +93,7 @@ export const groups = [
     items: [
       ["Shared bookmarks", "Save one page with Ctrl+D or all tabs with Ctrl+Shift+D. Search your bookmarks across spaces, undo a bookmark action and show favorites on the bookmarks bar or new tabs."],
       ["History", "Search your recent pages with Ctrl+H. Micro keeps up to 250 unique addresses with visit counts and last visit times."],
-      ["Downloads", "Filter recent downloads by file type or date with Ctrl+Shift+J or search the full list with Ctrl+J. Pick a folder or ask each time, reveal a file in its folder and clear the list without deleting files."],
+      ["Downloads", "Track progress in the toolbar or Library. Use site icons to spot files. Filter recent downloads by file type or date with Ctrl+Shift+J or search the full list with Ctrl+J. Pick a folder or ask each time, reveal a file in its folder and clear the list without deleting files."],
     ],
   },
   {
@@ -148,7 +148,7 @@ export const groups = [
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
       ["Close warnings", "Choose separate warnings for a group, your last tab, a window with several tabs and quitting by keyboard."],
-      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Select Upgrade to check for signed updates or turn on daily checks."],
+      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Select Upgrade to check for signed updates or turn on Update automatically to get updates when you close Micro."],
     ],
   },
 ];
