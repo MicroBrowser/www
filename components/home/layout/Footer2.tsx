@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import GithubIcon from "@/components/icons/Size19pxIcon";
-import DownloadButton, { windowsInstaller } from "./DownloadAction";
+import DownloadButton, { downloadPage } from "./DownloadAction";
 import { FooterCta } from "./FooterCta";
 import { FooterMark } from "./FooterMark";
 import { Reveals } from "./Reveals";
@@ -12,7 +12,7 @@ import styles from "./site-footer.module.css";
 const repo = "https://github.com/MicroBrowser/Micro";
 const columns = [
   { title: "Product", links: [
-    ["Features", "/features"], ["Compare", "/#benchmarks"], ["Download", windowsInstaller],
+    ["Features", "/features"], ["Compare", "/#benchmarks"], ["Download", downloadPage],
     ["Release notes", "/release-notes"], ["Blog", "/blog"], ["FAQ", "/#faq"],
   ] },
   { title: "Resources", links: [
@@ -64,7 +64,7 @@ export default function Footer2() {
           <nav key={title} className={styles.column} aria-label={title}>
             <h2>{title}</h2>
             <ul>{links.map(([label, href]) => (
-              <li key={label}>{href.startsWith("/") ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}</li>
+              <li key={label}>{href.startsWith("/") && href !== downloadPage ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}</li>
             ))}</ul>
           </nav>
         ))}
