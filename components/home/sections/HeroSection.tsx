@@ -1,3 +1,4 @@
+import DownloadCount from "./DownloadCount";
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import GithubIcon from "@/components/icons/Size19pxIcon";
 import { windowsRelease as micro } from "@/content/windows-release";
@@ -30,7 +31,7 @@ export default function HeroSection() {
           <GithubIcon /> Star on GitHub
         </a>
       </div>
-      <p className="relative mt-3 text-center text-balance text-xs sm:text-sm font-medium text-white/90 [text-shadow:0_1px_6px_#142947]">Version {micro.version} · {micro.downloadMB} MB download · Windows x64<span className="block min-[540px]:hidden">Free and open source.</span></p>
+      <p className="relative mt-3 text-center text-balance text-xs sm:text-sm font-medium text-white/90 [text-shadow:0_1px_6px_#142947]">Version {micro.version} · {micro.downloadMB} MB download · Windows x64<DownloadCount /><span className="block min-[540px]:hidden">Free and open source.</span></p>
     </HeroStage>
   );
 }
