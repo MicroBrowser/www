@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import DownloadButton from "../layout/DownloadButton";
 import styles from "./community.module.css";
 
+/*
 const places = [
   ["Release notes", "See what changed", "/release-notes", "M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"],
 ];
@@ -39,6 +40,8 @@ async function Contributors() {
   );
 }
 
+*/
+
 export default function GetInvolved() {
   return (
     <section id="get-involved" className={styles.section} aria-labelledby="community-title">
@@ -51,9 +54,9 @@ export default function GetInvolved() {
           <p data-reveal style={{ "--delay": "0.08s" } as CSSProperties}>
             See what changed in MicroBrowser and try the latest release on the sites you visit every day.
           </p>
-          <Contributors />
+          {/* <Contributors /> */}
         </div>
-        <ul className={styles.places}>
+        {/* <ul className={styles.places}>
           {places.map(([name, note, href, icon], index) => (
             <li key={name} data-reveal style={{ "--delay": `${index * .05}s` } as CSSProperties}>
               <a href={href} className={styles.place}>
@@ -63,7 +66,7 @@ export default function GetInvolved() {
               </a>
             </li>
           ))}
-        </ul>
+        </ul> */}
       </div>
       <div className="container-page">
         <div className={styles.release} data-reveal>
