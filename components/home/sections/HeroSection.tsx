@@ -12,7 +12,7 @@ export default function HeroSection() {
   return (
     <HeroStage>
       <Link href={micro.changelog} className={styles.announcement}>
-        Micro {micro.version} · Drag to pin tabs
+        Micro {micro.version} · Restore backups during setup
         <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 3 5 5-5 5" />
         </svg>
