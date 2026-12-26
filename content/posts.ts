@@ -11,6 +11,26 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "when-google-sign-in-stalls", title: "Gmail opens, but Sign in with Google does nothing",
+    description: "Why a working inbox and a silent sign-in button can happen in the same browser.",
+    date: "2026-12-26", category: "Guides", image: "search", guide: "sign-in",
+    sections: [
+      ["Two clicks with different jobs", "You can read your email in one tab. In another, you click Sign in with Google to join a shared project. Nothing changes. Before resetting your password, check which page is waiting for a reply.", "Gmail only needs to know that you signed in to Google. The project site needs a separate answer from Google before it can open your workspace."],
+      ["What the second page is waiting for", "Some sites take you to Google and bring you back in the same tab. Others open a small window so the project stays on screen. After you choose an account, that window sends a reply to the page that opened it.", "Earlier versions of Micro opened popup addresses like ordinary links. That works for a help article, but it can break the return trip for a login. In the upcoming Windows update, a sign-in popup can keep its connection to the page that opened it. That also helps when a site starts with an empty window and fills it in later."],
+      ["Try the shortest test", "Open mail.google.com directly in the same profile. If your inbox opens, return to the project and click Sign in with Google. Keep the project open while you choose your account. If you see an orange dot on Site controls beside the address bar, check which site is asking. For a site you trust, set Automatic popups to Allow, then try again. You can switch it back to Block afterward. If Google is the only choice, open the project itself in another browser and finish there.", "If Gmail itself fails to load, that is a different clue. Record the exact error before changing settings. Clearing every cookie would sign you out of other sites and could leave the original problem in place."]
+    ]
+  },
+  {
+    slug: "work-and-personal-inboxes", title: "Keep two inboxes open without switching accounts",
+    description: "Use a profile for each account and a space for each project. Here is how to tell which one you need.",
+    date: "2026-12-26", category: "Guides", image: "profiles", guide: "profiles",
+    sections: [
+      ["The calendar test", "You open a meeting invitation from work and the calendar asks for access. Look at the account picture first. If you see your personal address, a tidy row of work tabs alone will not solve the problem.", "A space groups pages. Two spaces in the same profile still share the cookies a site uses to remember you. A second profile gives the site a separate place to remember another account."],
+      ["Give work its own profile", "Finish any edits, then open Profiles in Settings. Create a profile called Work and pick a picture you can recognize at a glance. Switch to Work, open your calendar directly and sign in with your work address.", "Switch back to Personal and open the same calendar address. Check the email address shown in each account menu. You can now return to either calendar by changing profiles without signing out."],
+      ["Keep projects inside the account", "If you manage two clients with one work address, create a space for each client inside Work. Keep the relevant calendar, brief and files together. When you share a document, check the sending address and recipients before you click Send.", "Profiles help prevent mix-ups. Anyone with access to your Windows account can switch between them, so give other people their own Windows accounts on a shared PC."]
+    ]
+  },
+  {
     "slug": "clean-up-a-recipe",
     "title": "Put the ingredients above the story",
     "description": "Make a recipe you cook every week easier to follow, and undo a change if you hide too much.",

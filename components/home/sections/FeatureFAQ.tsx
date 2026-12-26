@@ -11,6 +11,7 @@ const questions = [
   ["Does Micro block ads and trackers?", "Yes. Micro blocks requests to known ad and tracker domains by default. Ads served directly by the page can still appear, and you can make exceptions for individual sites."],
   ["What data does Micro collect?", "Micro saves your history, bookmarks and notes on your PC. The app has no built-in usage analytics. WebView2 sends required diagnostics to Microsoft. Windows settings control optional diagnostics. Websites and search engines receive the requests you send them."],
   ["Will my music stop if a tab goes to sleep?", "Micro keeps tabs awake while they play media. It also skips edited forms and both pages in a split view. To keep a particular dashboard running, add its site under Settings > Performance."],
+  ["Does Micro allow popups?", "The upcoming Windows update lets sign-in windows you open send a reply back to the site. An orange dot on Site controls beside the address bar means a popup was blocked. For a trusted site, set Automatic popups to Allow in Permissions and try again. Choose Block to undo it, or manage your list in Settings > Privacy. Private tabs ignore those exceptions."],
   ["Can I use Micro on another PC?", "You can move your setup with an encrypted backup. In Settings, open Backup & transfer and choose Export. Select the profiles and data to include, then restore the file on the other PC with your backup password."],
 ];
 
