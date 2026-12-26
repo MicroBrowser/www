@@ -24,6 +24,19 @@ export const guides: Guide[] = [
       ["Find a setting", "Click the gear to open Settings, or press Ctrl+,. Type a word like “zoom” in the search box. In these guides, Settings → Appearance means open Settings and then choose Appearance."]
     ]
   },
+  {
+    slug: "sign-in", group: "Getting started", title: "Troubleshoot sign-in and popups",
+    intro: "Start with the page where you clicked Sign in. A blank window, a missing window and a wrong account point to different problems.",
+    sections: [
+      ["Check Google directly", "Type mail.google.com in a new tab in the same Micro profile. If your inbox opens, Google recognizes this session. You still need to sign in separately to other sites that use Google.", "If Gmail shows an error, save the exact wording. Check the account shown on the page. If you see an unsupported browser message, try a browser Google supports."],
+      ["Open a sign-in window on Windows", "In the upcoming Windows update, click Sign in with Google on the site you want to use. A separate sign-in window can send your choice back to the original page. Keep that page open until you return. Ordinary links still follow Open pop-up links in a new tab under Settings → Privacy.", "If you have an earlier version, check Settings → About for updates."],
+      ["Allow automatic popups for one site", "Micro blocks windows that open without a click by default in the upcoming Windows update. When a popup is blocked, an orange dot appears on Site controls at the right of the address bar. If you trust the site, open Site controls → Permissions, set Automatic popups to Allow and try the action again. Choose Block to undo it. An embedded site cannot use the main site’s permission.", "To manage the same list in Settings, open Privacy → Tracking and pop-ups. Under Allow automatic popups, enter the address of the site that starts the sign-in and select Allow. Return to the site and try again.", "Add the site you were using, such as https://portal.example.com. The exception applies to that exact origin in this profile. Other subdomains and private tabs do not inherit it. Choose Remove beside the address to revoke it."],
+      ["A blank tab opens or the original page keeps waiting", "Close the unused tab and return to the original site. If the site offers another way to access the same account, try that. Otherwise, open the original site in another browser and complete the whole sign-in there. That session stays in the other browser."],
+      ["The wrong account appears", "Check the Micro profile you are using. Switching spaces keeps the same website sign-ins. Switch profiles if you saved the account in another profile."],
+      ["Report a problem", "Include the site name, the button label, your Micro version from Settings → About and what appeared after you clicked. Say whether direct sign-in worked. Leave out passwords, verification codes and full sign-in links."]
+    ],
+    references: [["Report a Micro issue", "https://github.com/MicroBrowser/Micro/issues"], ["Google sign-in help", "https://support.google.com/accounts/answer/7675428"]]
+  },
   ...setupGuides,
   {
     slug: "tabs", group: "Browsing", title: "Tabs, groups and spaces",
@@ -138,7 +151,8 @@ export const guides: Guide[] = [
       ["Browser diagnostics", "Micro has no first-party browsing analytics. WebView2 sends required diagnostics to Microsoft. Windows controls optional diagnostics. SmartScreen can send URLs and download information to Microsoft to check for threats."],
       ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
       ["Read the daily total", "The number on a new tab shows how many times Micro blocked an ad or tracker today. One ad can make several requests, so the count may be higher than the number of ads you noticed. It resets at midnight."],
-      ["Clear site data", "A cookie is a small piece of information a site saves, often to remember that you signed in. In Settings → Privacy, you can clear data for one site. You may need to sign in again afterward."],
+      ["Clear browsing data", "In Settings → Privacy, open Clear browsing data. Choose history, cached files, cookies or detected site storage. Review removal shows what you chose. Confirm removal clears those categories for all time in this profile. Clearing cookies can sign you out. Bookmarks and open tabs stay in place."],
+      ["Remove data for selected sites", "In the upcoming Windows update, open Manage site data to see cookie counts and detected storage. Filter the list, tick individual sites or choose Select matching. Changing the filter resets your selection. Choose Remove selected, check the site names and confirm. This leaves browsing history and cached files alone.", "Look for progress and results inside the panel you used. If a site stores data again, close its tabs and choose Refresh before trying again."],
       ["Site colors", "Open Site controls in the address bar. Follow settings lets Micro use a site’s own dark theme first when automatic darkening is on. Choose Use site colors to leave the page alone or Always darken to force darkening. If images or text look wrong, switch back to Use site colors."],
       ["Site permissions", "Open site controls in the address bar to review cookies and set the camera, microphone, location or notifications to Ask, Allow or Block. In Notifications settings, silence requests without changing saved permissions."],
       ["Private browsing", "Press Ctrl+Shift+N to switch to private browsing. Private pages stay out of history and saved sessions. Close all private windows to end the session. Downloaded files remain on disk."],
