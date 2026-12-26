@@ -15,6 +15,7 @@ export const setupGuides: Guide[] = [
     slug: "import", group: "Getting started", title: "Import bookmarks and history",
     intro: "Bring saved pages and recent visits from another Windows browser into the right Micro profile.",
     sections: [
+      ["Import during setup", "Close your old browser and select its profile in Micro. Choose whether to include recent history, then select Import now. Review the results before continuing. Skipping the rest of setup keeps what you imported."],
       ["Choose the destination", "Switch to the Micro profile where you want the saved pages to appear. Close your old browser. In Micro, open Settings → Backup & transfer → Import."],
       ["Pick a browser", "Choose Brave, Chrome, Chromium, Edge, Firefox, LibreWolf, Opera, Opera GX, Vivaldi or Zen when detected. Select the source profile, check Bookmarks or History, then choose Import.", "Passwords, cookies and sign-ins stay in the previous browser. Sign in again on the websites you use."],
       ["Use HTML or CSV", "If the browser is missing, export its bookmarks as HTML or its history as CSV. Select HTML or CSV in Micro and choose the file. History accepts Micro’s own export or a log with date,title,url columns and ISO dates."],
