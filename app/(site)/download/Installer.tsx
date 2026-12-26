@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useEffect, useState } from "react";
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import styles from "./download.module.css";
@@ -19,12 +20,16 @@ export default function Installer() {
     url.searchParams.delete("start");
     window.history.replaceState(window.history.state, "", url);
     setRequested(true);
+    track("Installer requested", { version: windowsRelease.version, source: "automatic" });
     window.location.assign(installer);
   }, []);
 
   return (
     <div className={styles.action}>
-      <a href={installer} onClick={() => setRequested(true)}>
+      <a href={installer} onClick={() => {
+        setRequested(true);
+        track("Installer requested", { version: windowsRelease.version, source: "manual" });
+      }}>
         <WindowsIcon /> {requested ? "Download again" : "Download for Windows"}
       </a>
       <p>Version {windowsRelease.version} · {windowsRelease.downloadMB} MB download · {windowsRelease.installedMB} MB installed</p>
