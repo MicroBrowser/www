@@ -171,7 +171,7 @@ export default function MainContentSection() {
               <li>After importing, Micro shows the results on the layout screen. See <Link href="/docs/import">the import guide</Link>.</li>
             </ul>
             <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+            <a className={css.guide} href={windowsRelease.installer.replace(/[^/]+$/, "SHA256SUMS")}>Installer checksums</a>
           </article>
           <article id="v0-1-2" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
@@ -189,7 +189,7 @@ export default function MainContentSection() {
               <li>Turn on Update automatically in Settings → About to check now, at startup and daily. Micro downloads the update, verifies it and installs it when you close the browser.</li>
             </ul>
             <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.2/Micro-Windows-x64-setup.exe">Download the 10.70 MB installer</a>. Micro uses 17.14 MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.2">Release notes and checksums</a>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.2/SHA256SUMS">Installer checksums</a>
           </article>
           <article id="v0-1-1" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
@@ -206,7 +206,7 @@ export default function MainContentSection() {
               <li>Site controls stay open while cookies load. The space selector lines up with the address bar, the resize line stays hidden on hover and the divider leaves room for Clear.</li>
             </ul>
             <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.1/Micro-Windows-x64-setup.exe">Download the 10.70 MB installer</a>. Micro uses 17.14 MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.1">Release notes and checksums</a>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.1/SHA256SUMS">Installer checksums</a>
           </article>
           <article id="v0-1-0" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-25">December 25, 2026</time>
@@ -225,7 +225,7 @@ export default function MainContentSection() {
             </ul>
             <h3>Installation</h3>
             <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.0/Micro-Windows-x64-setup.exe">Download the 10.69 MB installer</a> and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning. <a className="underline underline-offset-4" href="/docs#get-micro">Verify and install Micro</a>.</p>
-            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.0">Release notes and checksums</a>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.0/SHA256SUMS">Installer checksums</a>
           </article>
           {updates.map(update => (
             <article key={update.date} id={"update-" + update.date} className={layout.entry + " " + css.entry}>

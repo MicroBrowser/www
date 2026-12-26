@@ -64,7 +64,6 @@ export default async function GuidePage(props: Props) {
             </li>)}
           </ul>
         </section>}
-        {guide.slug && <p className="guide-help">Need help? <Link href="/#get-involved">Report a problem or suggest a correction ↗</Link></p>}
         <nav aria-label="Adjacent guides" className="mt-12 flex justify-between gap-3 border-t pt-6 text-sm font-medium text-accent">
           {[position - 1, position + 1].map((n, i) => guides[n] ? <Link key={n} className="hover:underline last:ml-auto first:ml-0" href={guideUrl(guides[n].slug)}>{!i && "← "}{guides[n].title}{!!i && " →"}</Link> : <span key={n} />)}
         </nav>

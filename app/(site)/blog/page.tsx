@@ -20,7 +20,7 @@ export default function Blog() {
         <h1>Micro blog</h1>
         <p>Browser tips, project updates and a look at how we’re building Micro for Windows.</p>
         <div className={css.links}>
-          <a href="https://github.com/MicroBrowser">GitHub ↗</a>
+          {/* <a href="https://github.com/MicroBrowser">GitHub ↗</a> */}
           <a href="/blog/feed.xml"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 3a14 14 0 0 1 14 14M3 9a8 8 0 0 1 8 8M3 17h.1"/></svg>RSS</a>
         </div>
         <div className={css.count}>Posts <span>{posts.length}</span></div>

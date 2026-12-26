@@ -9,20 +9,20 @@ import { FooterMark } from "./FooterMark";
 import { Reveals } from "./Reveals";
 import styles from "./site-footer.module.css";
 
-const repo = "https://github.com/MicroBrowser/Micro";
+// const repo = "https://github.com/MicroBrowser/Micro";
 const columns = [
   { title: "Product", links: [
     ["Features", "/features"], ["Compare", "/#benchmarks"], ["Download", downloadPage],
     ["Release notes", "/release-notes"], ["Blog", "/blog"], ["FAQ", "/#faq"],
   ] },
   { title: "Resources", links: [
-    ["Docs", "/docs"], ["Get involved", "/#get-involved"], ["Source code", repo],
-    ["Website source", "https://github.com/MicroBrowser/www"], ["Report an issue", repo + "/issues"],
+    ["Docs", "/docs"], ["Get involved", "/#get-involved"], // ["Source code", repo],
+    // ["Website source", "https://github.com/MicroBrowser/www"], ["Report an issue", repo + "/issues"],
   ] },
   { title: "Legal", links: [
-    ["Website license", "https://github.com/MicroBrowser/www/blob/main/LICENSE"],
-    ["Credits", "https://github.com/MicroBrowser/www/blob/main/NOTICE.md"],
-    ["Privacy", "/docs/privacy"], ["Security", "/security"], ["Browser license", repo + "/blob/main/LICENSE"],
+    // ["Website license", "https://github.com/MicroBrowser/www/blob/main/LICENSE"],
+    // ["Credits", "https://github.com/MicroBrowser/www/blob/main/NOTICE.md"],
+    ["Privacy", "/docs/privacy"], ["Security", "/security"], // ["Browser license", repo + "/blob/main/LICENSE"],
   ] },
 ];
 
@@ -38,7 +38,7 @@ export default function Footer2() {
             {/* <a href={repo}><GithubIcon /> Star on GitHub</a> */}
           </div>
           <p className={styles.note}>Free and open source.<span>Available for Windows x64.</span>
-            <span><Link href="/docs#get-micro" className="underline underline-offset-4">Installation help</Link> · <a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a></span>
+            <span><Link href="/docs#get-micro" className="underline underline-offset-4">Installation help</Link>{/* · <a href={repo + "#run-from-source"} className="underline underline-offset-4">Build from source</a> */}</span>
           </p>
         </div>
       </FooterCta>
@@ -79,7 +79,7 @@ export default function Footer2() {
       </div>
       <div className={`container-page ${styles.base}`}>
         <p>© {new Date().getFullYear()} MicroBrowser. Browser and website code licensed under MPL 2.0.</p>
-        <p>Made by <a href="https://github.com/MicroBrowser">MicroBrowser contributors</a></p>
+        <p>Made by {/* <a href="https://github.com/MicroBrowser">MicroBrowser contributors</a> */}MicroBrowser contributors</p>
       </div>
     </footer>
   );

@@ -69,7 +69,6 @@ function Method() {
 
 const zen = "https://docs.zen-browser.app";
 const helium = "https://helium.computer/";
-const repo = "https://github.com/MicroBrowser/Micro";
 const chrome = "https://support.google.com/chrome/answer/";
 const edge = "https://support.microsoft.com/en-us/edge/";
 const firefox = "https://support.mozilla.org/en-US/kb/";
@@ -77,11 +76,11 @@ const diagnostics = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/c
 
 type Cell = string | [string, string];
 const rows: [string, Cell, Cell, Cell, Cell, Cell, Cell, Cell][] = [
-  ["Engine", ["WebView2", repo], "Blink", "Blink", "Gecko", "Blink", "Blink", "Gecko"],
+  ["Engine", "WebView2", "Blink", "Blink", "Gecko", "Blink", "Blink", "Gecko"],
   ["Spaces", ["Yes", "/docs/tabs"], ["Tab groups", chrome+"2391819"], ["Workspaces", edge+"getting-started-with-microsoft-edge-workspaces"], ["Tab groups", firefox+"tab-groups"], "Tab groups", ["Tab groups", helium], ["Workspaces", zen + "/user-manual/workspaces"]],
   ["Blocks ads by default", ["Yes", "/docs/privacy"], ["Intrusive ads", chrome+"7632919"], ["Tracker protection", edge+"learn-about-tracking-prevention-in-microsoft-edge"], ["Tracker protection", firefox+"enhanced-tracking-protection-firefox-desktop"], ["Yes", "https://brave.com/shields/"], ["Yes", helium], ["Tracking protection", zen + "/security"]],
   ["No account needed", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
-  ["Open source", ["Yes · MPL 2.0", repo+"/blob/main/LICENSE"], "No", "No", ["Yes", "https://github.com/mozilla-firefox/firefox"], ["Yes", "https://github.com/brave/brave-browser"], ["Yes", "https://github.com/imputnet/helium"], ["Yes", "https://github.com/zen-browser/desktop"]],
+  ["Open source", "Yes · MPL 2.0", "No", "No", "Yes", "Yes", "Yes", "Yes"],
   ["No telemetry by default", ["No", diagnostics], ["No", chrome+"14746339"], ["No", "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-privacy-whitepaper"], ["No", firefox+"technical-and-interaction-data"], ["No · P3A", "https://brave.com/blog/privacy-preserving-product-analytics-p3a/"], ["Yes", helium], ["Yes", "https://zen-browser.app/privacy-policy/"]],
   ["Two pages at once", ["Side by side or stacked", "/docs/split-view"], ["Side by side", chrome+"16971124"], "Split screen", "Split view", "Split view", ["Split view", helium], ["Split view", zen + "/user-manual/split-view"]],
   ["Inactive tabs", ["Adaptive sleep", "/docs/performance"], ["Memory Saver", chrome+"12929150"], "Sleeping tabs", "Tab unloading", "Memory Saver", ["Hibernate", helium], ["Tab unloading", zen + "/guides/about-config-flags"]],

@@ -22,7 +22,7 @@ export default function DownloadPage() {
         <ol>
           <li>
             <h3>Check the installer</h3>
-            <p>Find <strong>Micro-Windows-x64-setup.exe</strong> in Downloads. The preview installer has no Windows publisher signature. Compare its SHA-256 hash with the installer entry in <a href={release + "/download/SHA256SUMS"}>SHA256SUMS</a> from the <a href={release}>official GitHub release</a>. Stop if they differ.</p>
+            <p>Find <strong>Micro-Windows-x64-setup.exe</strong> in Downloads. The preview installer has no Windows publisher signature. Compare its SHA-256 hash with the installer entry in <a href={release + "/download/SHA256SUMS"}>SHA256SUMS</a>{/* from the <a href={release}>official GitHub release</a> */}. Stop if they differ.</p>
             <details>
               <summary>How to check the file in PowerShell</summary>
               <p>Open PowerShell in the folder containing the installer and run this command. Compare the full hash with the one in the checksum file.</p>

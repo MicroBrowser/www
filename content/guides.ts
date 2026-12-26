@@ -11,7 +11,7 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: "", references: [["Official installer and SHA256SUMS", "https://github.com/MicroBrowser/Micro/releases/latest"]], group: "Getting started", title: "Welcome to Micro",
+    slug: "", references: [["Official installer and SHA256SUMS", "/download"]], group: "Getting started", title: "Welcome to Micro",
     intro: "New to Micro? Start by opening a page, then learn how to keep two pages side by side or bring your bookmarks with you.",
     sections: [
       ["Get Micro", "Download Micro-Windows-x64-setup.exe from the official MicroBrowser/Micro release on GitHub. Use a Windows 10 or 11 x64 PC.\nThe preview installer has no Windows publisher signature. In PowerShell, run Get-FileHash -Algorithm SHA256 .\\Micro-Windows-x64-setup.exe in the download folder. Compare the result with the installer entry in SHA256SUMS from the same release. Stop if the hashes differ.\nOpen the verified installer. If SmartScreen says “Windows protected your PC”, choose More info, then Run anyway only if you trust the source. If that option is unavailable, follow your device policy.\nFollow the setup prompts and open Micro from the Start menu."],
@@ -35,7 +35,7 @@ export const guides: Guide[] = [
       ["The wrong account appears", "Check the Micro profile you are using. Switching spaces keeps the same website sign-ins. Switch profiles if you saved the account in another profile."],
       ["Report a problem", "Include the site name, the button label, your Micro version from Settings → About and what appeared after you clicked. Say whether direct sign-in worked. Leave out passwords, verification codes and full sign-in links."]
     ],
-    references: [["Report a Micro issue", "https://github.com/MicroBrowser/Micro/issues"], ["Google sign-in help", "https://support.google.com/accounts/answer/7675428"]]
+    references: [["Google sign-in help", "https://support.google.com/accounts/answer/7675428"]]
   },
   ...setupGuides,
   {

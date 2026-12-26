@@ -190,7 +190,7 @@ function GitHubPreview() {
         {[".github", "assets", "benchmark", "docs", "public", "src", "src-tauri", "LICENSE", "README.md"].map(item =>
           <div key={item}><span aria-hidden="true">{item.includes(".md") || item === "LICENSE" ? "▤" : "■"}</span>{item}</div>)}
       </div>
-      <a href="https://github.com/MicroBrowser/Micro" target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+      {/* <a href="https://github.com/MicroBrowser/Micro" target="_blank" rel="noreferrer">Open on GitHub ↗</a> */}
     </div>
   );
 }
