@@ -147,6 +147,7 @@ export const guides: Guide[] = [
     slug: "privacy", group: "Preferences", title: "Privacy and blocking",
     intro: "Control which requests Micro blocks on Windows and remove browsing data for a single site or across sites.",
     sections: [
+      ["Website analytics", "On microbrowser.app, we use Vercel Web Analytics to measure page views and requests for the Windows installer. These measurements cover this website only. Micro does not report the sites you visit.", "The public download count comes from GitHub. It includes repeat downloads and updates across stable Windows releases. It cannot tell us how many people installed Micro."],
       ["Ads and trackers", "Some websites ask other companies to show ads or record your visit. Micro blocks known ad and tracker domains by default. In Settings → Privacy, you can adjust each protection separately. Ads that come from the website itself may still appear."],
       ["Browser diagnostics", "Micro has no first-party browsing analytics. WebView2 sends required diagnostics to Microsoft. Windows controls optional diagnostics. SmartScreen can send URLs and download information to Microsoft to check for threats."],
       ["Allow a website", "If part of a site stops working, try adding its address under Site exceptions. Reload the page. This allows ads and trackers on the site and its subdomains. If nothing changes, remove the exception."],
