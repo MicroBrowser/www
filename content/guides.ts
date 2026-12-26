@@ -16,6 +16,7 @@ export const guides: Guide[] = [
     sections: [
       ["Get Micro", "Select Download for Windows, run Micro-Windows-x64-setup.exe and open Micro from the Start menu. The installer requires Windows x64."],
       ["Windows requirements", "Micro uses the Microsoft Edge WebView2 Evergreen Runtime to display pages. Windows 11 includes it, and most Windows 10 PCs already have it. If it is missing, install the Evergreen Runtime from Microsoft before launching Micro."],
+      ["Browser updates", "Open Settings → About and select Upgrade to check for a signed update. To check daily, turn on Update automatically and restart Micro. A verified update installs when you close the browser."],
       ["First launch", "Skip setup to start browsing immediately, or continue to choose a search engine and sites to pin. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
@@ -146,7 +147,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "pets", group: "Preferences", title: "Browser and desktop pets",
-    intro: "In the Windows development build, choose from 15 free offline companions or leave pets off. You can preview the catalog before enabling a pet.",
+    intro: "In Micro for Windows, choose from 15 free offline companions or leave pets off. You can preview the catalog before enabling a pet.",
     sections: [
       ["Choose a character", "Open Settings → Pets. Try Dash or Ronaldo, or search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
       ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],

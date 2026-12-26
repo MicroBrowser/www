@@ -4,7 +4,7 @@ import styles from "./FocusStory.module.css";
 type Scene = { title: string; address: string; caption: string; tab?: number };
 const trip = { title: "Valley Guide", address: "valley.example/trails" };
 export const storySteps: Scene[] = [
-  { title: "New Tab", address: "Search or enter URL", caption: "" },
+  { title: "New Tab", address: "Search or enter URL", caption: "Plan a morning hike with Micro." },
   { ...trip, caption: "You have an hour before breakfast. Which hike fits?" },
   { title: "Time", address: "Time", caption: "Give yourself 25 minutes to decide. Put YouTube on hold." },
   { title: "Time", address: "youtube.com", tab: 1, caption: "YouTube can wait. It unlocks when your focus round ends." },

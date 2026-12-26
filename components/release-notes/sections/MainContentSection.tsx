@@ -149,10 +149,23 @@ export default function MainContentSection() {
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
-          <article className={layout.entry + " " + css.entry}>
+          <article id="v0-1-0" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-25">December 25, 2026</time>
-            <h2>Micro 0.1.0 for Windows x64</h2>
-            <p>Download the 10.69 MB installer and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning.</p>
+            <h2><a href="#v0-1-0">Micro 0.1.0 for Windows x64</a></h2>
+            <p>Our first Windows preview brings Spaces, split views, profiles, notes and tasks together in one browser.</p>
+            <h3>Getting started</h3>
+            <ul>
+              <li>Bring bookmarks and recent history from a <Link href="/docs/import">supported browser</Link> during setup or later in Settings → Backup &amp; transfer.</li>
+              <li>Open Settings → About and select Upgrade to check for signed updates. Turn on Update automatically for daily checks starting next launch. Updates install when you close Micro.</li>
+            </ul>
+            <h3>Interface fixes</h3>
+            <ul>
+              <li>Frosted and Liquid Glass stay visible while a new page or Settings loads.</li>
+              <li>The Spaces button highlights on hover. On a new tab, Add moves down when the window controls appear.</li>
+              <li>The zoom indicator disappears when you return to your default zoom level.</li>
+            </ul>
+            <h3>Installation</h3>
+            <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.0/Micro-Windows-x64-setup.exe">Download the 10.69 MB installer</a> and run it under your Windows account. The installer has no Windows publisher signature, so SmartScreen may show a warning.</p>
             <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.0">Release notes and checksums</a>
           </article>
           {updates.map(update => (

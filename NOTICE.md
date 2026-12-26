@@ -6,7 +6,7 @@ Except where otherwise indicated, the source code of this website is subject to 
 
 The homepage uses code adapted from the [Zephium website](https://github.com/zephium-browser/website) by its contributors, via [Atnatewoss/website at 33b05bd](https://github.com/Atnatewoss/website/tree/33b05bd49df3a70601d69bb7a6b34e9e30b2f22e). The upstream files and our adaptations are covered by [MPL 2.0](LICENSE).
 
-The adaptations include the navigation styles, sky shader, reveal animations, community section, FAQ and footer in [components/home](components/home) and [app/globals.css](app/globals.css). Keep the source notices with these files when redistributing them.
+The adaptations include the [release announcement](https://github.com/zephium-browser/website/blob/main/components/scene/scene.module.css), navigation styles, sky shader, reveal animations, community section, FAQ and footer in [components/home](components/home) and [app/globals.css](app/globals.css). Keep the source notices with these files when redistributing them.
 
 ## Illustrations and browser previews
 

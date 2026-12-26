@@ -1,6 +1,7 @@
 /* Adapted from github.com/Atnatewoss/website under MPL-2.0. https://mozilla.org/MPL/2.0/ */
 import type { CSSProperties } from "react";
 import GithubIcon from "@/components/icons/Size19pxIcon";
+import DownloadButton from "../layout/DownloadButton";
 import RepoStars from "@/components/RepoStars";
 import styles from "./community.module.css";
 
@@ -74,10 +75,10 @@ export default function GetInvolved() {
         <div className={styles.release} data-reveal>
           <div className="grid items-center gap-5 md:grid-cols-[1fr_auto]">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Waiting for Micro on Windows?</h2>
-              <p className="mt-1 text-white/80">On GitHub, choose Watch → Custom → Releases to get notified.</p>
+              <h2 className="text-2xl font-semibold tracking-tight">Micro is available for Windows</h2>
+              <p className="mt-1 text-white/80">Download the first preview for Windows x64. Free and open source.</p>
             </div>
-            <a className="w-fit rounded-full bg-white px-6 py-3 font-medium text-zinc-950 hover:bg-zinc-100" href={repo}>Watch on GitHub ↗</a>
+            <DownloadButton className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-zinc-950 hover:bg-zinc-100" />
           </div>
         </div>
       </div>

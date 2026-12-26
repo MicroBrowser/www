@@ -268,3 +268,42 @@
 }
 .social button { width: 36px; height: 36px; color: var(--color-muted); }
 .social button svg { fill: none; }
+
+.returnRow {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 28px;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 1px solid #ffffff26;
+  background: #ffffff0d;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.backToTop:is(:hover, :focus-visible) { background: #ffffff1c; }
+.backToTop:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .backToTop { transition: background-color 180ms ease; }
+  .backToTop svg { transition: transform 200ms ease; }
+  .backToTop:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+  @supports (animation-timeline: view()) {
+    .backToTop:not(:focus-visible) {
+      animation: returnFade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes returnFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/release-notes",
   "Release notes - MicroBrowser",
-  "Follow development of MicroBrowser for Windows and see what’s changed in the browser, from tab management to site settings.",
+  "Download Micro for Windows x64 and browse the changelog for new features, fixes and update instructions.",
 );
 
 export default MainContentSection;
