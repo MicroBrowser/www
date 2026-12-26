@@ -150,9 +150,32 @@ export default function MainContentSection() {
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
-          <article id="v0-1-2" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+          <article id="v0-1-3" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time>
-            <h2><a href="#v0-1-2">Micro {windowsRelease.version} for Windows x64</a></h2>
+            <h2><a href="#v0-1-3">Micro {windowsRelease.version} for Windows x64</a></h2>
+            <p>Moving to another PC? Choose Micro during setup to bring your data with you.</p>
+            <h3>New tabs and toolbar</h3>
+            <ul>
+              <li>A cloud wallpaper replaces the four built-in images. Your own images, solid colors and saved theme choices stay in place. The wordmark above search and its setting are gone.</li>
+              <li>In Settings → Appearance, look for the highlighted tip under Toolbar buttons. Click a button to show or hide it.</li>
+            </ul>
+            <h3>Restore a Micro backup</h3>
+            <ul>
+              <li>Unlock a .micro file with your backup password. Choose one or all profiles and review site changes. Restored profiles appear in the profile menu.</li>
+              <li>To add data to your current profile, import bookmarks (HTML) and history (CSV) separately or together.</li>
+            </ul>
+            <h3>Import from another browser</h3>
+            <ul>
+              <li>Choose bookmarks and history separately. History stays optional even if the profile has no bookmarks.</li>
+              <li>Follow progress while Micro reads the profile. If it takes too long, close the other browser and retry or choose Start fresh.</li>
+              <li>After importing, Micro shows the results on the layout screen. See <Link href="/docs/import">the import guide</Link>.</li>
+            </ul>
+            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+          </article>
+          <article id="v0-1-2" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+            <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
+            <h2><a href="#v0-1-2">Micro 0.1.2 for Windows x64</a></h2>
             <p>Drag a tab to the top of the sidebar to pin it. This works even when you have no pinned tabs yet.</p>
             <h3>Tabs and setup</h3>
             <ul>
@@ -165,8 +188,8 @@ export default function MainContentSection() {
               <li>Follow download progress in the toolbar and Library. Site icons help you find files.</li>
               <li>Turn on Update automatically in Settings → About to check now, at startup and daily. Micro downloads the update, verifies it and installs it when you close the browser.</li>
             </ul>
-            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+            <p><a className="underline underline-offset-4" href="https://github.com/MicroBrowser/Micro/releases/download/v0.1.2/Micro-Windows-x64-setup.exe">Download the 10.70 MB installer</a>. Micro uses 17.14 MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href="https://github.com/MicroBrowser/Micro/releases/tag/v0.1.2">Release notes and checksums</a>
           </article>
           <article id="v0-1-1" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
