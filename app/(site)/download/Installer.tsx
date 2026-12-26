@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import WindowsIcon from "@/components/icons/WindowsIcon";
 import styles from "./download.module.css";
 
-const installer = "https://github.com/MicroBrowser/Micro/releases/latest/download/Micro-Windows-x64-setup.exe";
+import { windowsRelease } from "@/content/windows-release";
+
+const { installer } = windowsRelease;
 
 export default function Installer() {
   const [requested, setRequested] = useState(false);
@@ -25,6 +27,7 @@ export default function Installer() {
       <a href={installer} onClick={() => setRequested(true)}>
         <WindowsIcon /> {requested ? "Download again" : "Download for Windows"}
       </a>
+      <p>Version {windowsRelease.version} · {windowsRelease.downloadMB} MB download · {windowsRelease.installedMB} MB installed</p>
       <p role="status">{requested ? "Your download should start automatically. If it doesn’t, try again." : "Windows 10 or 11 · x64 · Free and open source"}</p>
     </div>
   );

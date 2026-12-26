@@ -1,3 +1,4 @@
+import { windowsRelease } from "@/content/windows-release";
 import Link from "next/link";
 import layout from "@/app/(site)/blog/blog.module.css";
 import css from "./Changelog.module.css";
@@ -143,12 +144,29 @@ export default function MainContentSection() {
             </svg>Changelog
           </span>
           <h1>What’s new</h1>
-          <p>The first Windows x64 preview is available. Select Download for Windows to get the installer.</p>
-          <div className={layout.count}>Latest release <time dateTime="2026-12-25">Dec 25, 2026</time></div>
+          <p>Micro {windowsRelease.version} is available for Windows x64. Open Settings → About → Upgrade to update.</p>
+          <div className={layout.count}>Latest release <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time></div>
           <div className={layout.links}><Link href="/docs">Documentation ↗</Link><Link href="/blog">Blog ↗</Link></div>
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
+          <article id="v0-1-1" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+            <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time>
+            <h2><a href="#v0-1-1">Micro 0.1.1 for Windows x64</a></h2>
+            <p>Sign-in windows can now send a reply to the page that opened them. Keep that page open while you choose an account.</p>
+            <h3>Popup permissions</h3>
+            <ul>
+              <li>An orange dot on Site controls beside the address bar means a popup was blocked. For a trusted site, choose Permissions → Automatic popups → Allow and try again.</li>
+              <li>Review exceptions in Settings → Privacy. Private tabs ignore saved exceptions. See <Link href="/docs/sign-in">sign-in help</Link>.</li>
+            </ul>
+            <h3>Privacy and sidebar fixes</h3>
+            <ul>
+              <li>Filter the list in Manage site data and remove several sites at once. Each privacy panel shows its own progress and results.</li>
+              <li>Site controls stay open while cookies load. The space selector lines up with the address bar, the resize line stays hidden on hover and the divider leaves room for Clear.</li>
+            </ul>
+            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href={windowsRelease.notes}>Release notes and checksums</a>
+          </article>
           <article id="v0-1-0" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-25">December 25, 2026</time>
             <h2><a href="#v0-1-0">Micro 0.1.0 for Windows x64</a></h2>

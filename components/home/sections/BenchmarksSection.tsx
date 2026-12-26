@@ -34,7 +34,7 @@ function ComparisonCharts() {
             </ul>
             {key === "startup" && (
               <p className="mt-5 border-t pt-4 text-sm leading-relaxed text-ink/75">
-                <span className="font-medium text-accent">Planned for the next release</span>
+                <span className="font-medium text-accent">On the roadmap</span>
                 {" · "}Faster, more consistent startup for Micro.
               </p>
             )}
@@ -92,7 +92,7 @@ export default function BenchmarksSection() {
     <section id="benchmarks" className="mx-auto my-24 max-w-[1240px] scroll-mt-24 px-5 text-ink">
       <h2 className="h2-display text-center">How Micro compares on Windows</h2>
       <p className="mx-auto mt-5 max-w-2xl text-center text-ink/75">
-        We tested seven browsers on one Windows 11 PC.
+        We tested Micro {browsers[0].version} and six other browsers on one Windows 11 PC.
         <strong className="mt-1 block font-semibold text-accent">Shorter bars mean lower values.</strong>
       </p>
       <ComparisonCharts />
