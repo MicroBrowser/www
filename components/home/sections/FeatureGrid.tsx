@@ -12,7 +12,7 @@ const features = [
   ["Floating video", "Keep a video in a small player while you read or work in another tab.", "page-tools"],
   ["Tab sleep", "Free up memory from idle pages while your music, edited forms and split views stay active.", "performance"],
   ["Profiles", "Use separate sign-ins, bookmarks and browsing histories for work and home.", "profiles"],
-  ["Companion", "Choose from 15 companions that can walk across your desktop. Click yours to start a search.", "pets"],
+  ["Companion", "Choose from 27 companions. Up to three can follow your cursor together. Click one to search.", "pets"],
 ] as const;
 
 function Artwork({ title }: { title: typeof features[number][0] }) {

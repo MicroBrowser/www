@@ -109,9 +109,9 @@ export const groups = [
   {
     id: "pets", title: "Browser and desktop pets", guide: "pets",
     items: [
-      ["Pet catalog", "Preview 15 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
+      ["Pet catalog", "Preview 27 free companions in Settings → Pets. Try a reaction, choose Original or Full body and set a nickname. Artwork and motion work offline."],
       ["Movement", "Choose a size, turn off animation or let your pet follow the cursor. Drag and flick to send it toward an edge."],
-      ["Desktop mode", "Keep a pet on the Windows desktop while Micro is open. Right-click for Pet settings or Hide pet."],
+      ["Desktop mode", "Keep up to three pets on the Windows desktop while Micro is open. Right-click for Pet settings or Hide pet."],
     ],
   },
   {
@@ -148,7 +148,7 @@ export const groups = [
       ["Alerts", "Choose which download, bookmark and protection messages to see and whether pinned tabs show unread counts."],
       ["Command line", "Open a URL in a compact window, start a private window or check the installed version and available flags with micro.exe --help."],
       ["Close warnings", "Choose separate warnings for a group, your last tab, a window with several tabs and quitting by keyboard."],
-      ["Help and updates", "Replay the tour, copy diagnostics or report an issue in Help. Check the version, engine, license and available update options in About. Select Upgrade to check for signed updates or turn on Update automatically to get updates when you close Micro."],
+      ["Help and updates", "Replay the tour, copy diagnostics or contact support by email or GitHub in Help. Check the version, engine, license and available update options in About. Select Check for updates to check now or turn on Update automatically to get updates when you close Micro."],
     ],
   },
 ];

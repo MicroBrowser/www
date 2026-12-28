@@ -16,7 +16,7 @@ export const guides: Guide[] = [
     sections: [
       ["Get Micro", "Download Micro-Windows-x64-setup.exe from the official MicroBrowser/Micro release on GitHub. Use a Windows 10 or 11 x64 PC.\nThe preview installer has no Windows publisher signature. In PowerShell, run Get-FileHash -Algorithm SHA256 .\\Micro-Windows-x64-setup.exe in the download folder. Compare the result with the installer entry in SHA256SUMS from the same release. Stop if the hashes differ.\nOpen the verified installer. If SmartScreen says “Windows protected your PC”, choose More info, then Run anyway only if you trust the source. If that option is unavailable, follow your device policy.\nFollow the setup prompts and open Micro from the Start menu."],
       ["Windows requirements", "Micro uses the Microsoft Edge WebView2 Evergreen Runtime to display pages. Windows 11 includes it, and most Windows 10 PCs already have it. If it is missing, install the Evergreen Runtime from Microsoft before launching Micro."],
-      ["Browser updates", "Open Settings → About and select Upgrade to check for a signed update. Turn on Update automatically to check right away, at startup and daily. Micro downloads the update, verifies it and installs it when you close the browser. If the download fails, select Try again."],
+      ["Browser updates", "Open Settings → About and select Check for updates to check now. Update automatically saves your preference for startup and daily checks. Micro downloads the update, verifies it and installs it when you close the browser. If the download fails, select Try again."],
       ["First launch", "Import your data or choose Start fresh. Pick a layout, search engine and sites to pin, then select Start browsing at the end of setup. Your name is optional and appears in the new tab greeting. The guided tour points out profiles, spaces, groups and Settings inside the browser."],
       ["Open your first pages", "Click the plus sign beside your tabs to open a new tab.\nType a website address or something you want to find, like “weekend weather”.\nPress Enter. Open another tab to look up a map, then click either tab to switch between them."],
       ["Set up your workspace", "The list of pages on the left is your sidebar. Each page has its own tab. A space is a separate set of tabs. For example, you could keep your map and hotel bookings in a Travel space and leave work pages in another."],
@@ -65,7 +65,7 @@ export const guides: Guide[] = [
     slug: "overlays", group: "Browsing", title: "Overlays and floating controls",
     intro: "Some controls follow you between tabs. Others stay with the page you are editing.",
     sections: [
-      ["Focus timer", "Start a round in Time and switch tabs. The countdown appears at the bottom of the window. Select it to return to Time. A notification temporarily takes its place. Open search or return to the Time tab to put it out of view. When time runs out, Micro shows a notice. With repeating rounds, the notice tells you when a break or the next round begins. Ending a session early skips the alert."],
+      ["Focus timer", "Start a round in Time and switch tabs. The timer starts in the bottom right. Drag it to move it or hide it while the session continues. Select it to return to Time. A notification temporarily takes its place. Open search or return to the Time tab to put it out of view. When time runs out, Micro shows a notice. With repeating rounds, the notice tells you when a break or the next round begins. Ending a session early skips the alert."],
       ["Floating video and Peek", "Press Ctrl+Shift+P on a supported video to keep it in a floating player. Choose Back to tab to return. Shift-click a link to preview it in Peek. Press Esc to close the preview."],
       ["Page tools", "Ctrl+Shift+H highlights elements to hide or move. Ctrl+Shift+U opens the restore list. Ctrl+Shift+Y opens the site style editor. Esc leaves the tool. Saved page changes stay in place."],
       ["Add and search", "With a single pane, use Add to choose a second pane. The menu closes when you make a choice. Click a pet to open search. Press Esc to dismiss it. In Desktop mode the pet can move outside the browser, while its search opens in Micro."]
@@ -78,6 +78,7 @@ export const guides: Guide[] = [
       ["Start with one page", "Open a page and select Add. With tabs across the top, look beside the address bar. With a sidebar, move the pointer to the window controls. Choose Webpage, Notes or Tasks, or search for an open tab by name. Micro opens your choice in the second pane."],
       ["Use the keyboard", "Press Ctrl+Shift+S to pair the active page with the previous compatible tab. Press it again to separate the tabs. If nothing happens, open two ordinary pages in the same space and group. Both must be pinned or both unpinned."],
       ["Drag a tab into place", "Drag another tab over the page toward an edge. Release when the split preview appears. Use the left or right edge for side by side, or the top or bottom for a stack. Press Esc before dropping to cancel."],
+      ["Capture a region", "Press Ctrl+Alt+E on a webpage. Drag to select an area and adjust its edges before saving."],
       ["Preview a link", "Shift-click a link to peek at the destination. Keep it in a tab or move it into split view to read both pages together."],
       ["Pair two pages", "Open two tabs in the same space, such as a recipe and a shopping list.\nClick the first tab. Hold Ctrl and click the second one.\nRight-click either selected tab and choose Open in Split View. You should now see both pages in one window."],
       ["Find the Add button", "Add is available on new tabs and pages while there is only one pane. Check Settings → Appearance → Show the Add button for split view if it’s missing. Notes and Tasks appear when enabled in Settings."],
@@ -134,7 +135,7 @@ export const guides: Guide[] = [
     slug: "appearance", group: "Preferences", title: "Appearance and new tabs",
     intro: "Choose a theme, adjust the size of pages and decide what appears when you open a tab.",
     sections: [
-      ["Window colors", "Open Settings → Appearance → Theme. Choose Light, Dark or System to match Windows, then pick a browser palette. Font and text size are also in Appearance. You can give each space its own color and choose whether light websites also darken at night."],
+      ["Window colors", "Open Settings → Appearance → Theme. Choose Light, Dark or System to match Windows, then pick a browser palette. Font and text size are also in Appearance. Upload a custom space icon or choose no icon. You can give each space its own color and choose whether light websites also darken at night."],
       ["Page zoom", "Press Ctrl++ or Ctrl+- to resize a page. With top tabs, open the zoom indicator beside the address bar. With a sidebar, move to the top of the page to reveal the controls. Choose Reset or press Ctrl+0 to return to your default zoom."],
       ["Import a font", "Open Settings → Appearance → Browser font. Choose Import font at the bottom, select a local file and check the preview. Choose Use font or replace the saved font. Remove font clears the imported copy."],
       ["Arrange toolbar buttons", "In Settings → Appearance, find Toolbar buttons. Drag visible buttons left or right in the preview. Select a button to show or hide it. Look beside the address bar with top tabs or at the foot of a sidebar. Restore defaults puts the buttons back."],
@@ -162,12 +163,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "pets", group: "Preferences", title: "Browser and desktop pets",
-    intro: "In Micro for Windows, choose from 15 free offline companions or leave pets off. You can preview the catalog before enabling a pet.",
+    intro: "In Micro for Windows, choose from 27 free offline companions or leave pets off. You can preview the catalog before enabling a pet.",
     sections: [
-      ["Choose a character", "Open Settings → Pets. Try Dash or Ronaldo, or search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it."],
-      ["Change the look", "Set a nickname of up to 32 characters. Choose 24, 30 or 36 px. Micro remembers Original or Full body separately for each character."],
-      ["Move or pause", "Turn on Animate companion to use Follow cursor. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
-      ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag the companion to reposition it. Right-click your pet and choose Pet settings or Hide pet. Turn off Desktop mode in Pets to return it to the browser."],
+      ["Choose a character", "Open Settings → Pets. Try Dash or Ronaldo, or search by name, animal or style. Select a portrait and try Idle, Loading and Sleep. Select Full body to try Walk. Choose Use this pet to enable it. Preview another and choose Add to group to display up to three together."],
+      ["Change the look", "Set a nickname of up to 32 characters. Choose a size from 24 px to Fit screen. Large pets scale down to fit the available space. Micro remembers Original or Full body separately for each character."],
+      ["Move or pause", "Turn on Animate companion to use Follow cursor. The whole group follows together. Drag to place your pet or flick it toward an edge. Turn off animation to keep the portrait still."],
+      ["Switch to the Windows desktop", "Enable Desktop mode while Micro is running. Drag each companion independently. Click one to open search on the desktop. Right-click your pet and choose Pet settings or Hide pet. Turn off Desktop mode in Pets to return it to the browser."],
       ["Keep clicks for reactions", "Turn off Click your pet to search if you prefer a companion without a search panel. Searching external sites requires a connection."]
     ]
   },
