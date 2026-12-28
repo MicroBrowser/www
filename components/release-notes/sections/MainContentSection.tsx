@@ -144,15 +144,29 @@ export default function MainContentSection() {
             </svg>Changelog
           </span>
           <h1>What’s new</h1>
-          <p>Micro {windowsRelease.version} is available for Windows x64. Open Settings → About → Upgrade to update.</p>
+          <p>Micro {windowsRelease.version} is available for Windows x64. Open Settings → About → Check for updates to update.</p>
           <div className={layout.count}>Latest release <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time></div>
           <div className={layout.links}><Link href="/docs">Documentation ↗</Link><Link href="/blog">Blog ↗</Link></div>
         </aside>
         <section id="changelog" className={layout.feed} aria-label="Windows development updates">
           <div className={layout.rule}>Windows updates</div>
-          <article id="v0-1-3" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+          <article id="v0-2-0" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime={windowsRelease.date}>{format.format(new Date(windowsRelease.date))}</time>
-            <h2><a href="#v0-1-3">Micro {windowsRelease.version} for Windows x64</a></h2>
+            <h2><a href="#v0-2-0">Micro {windowsRelease.version} for Windows x64</a></h2>
+            <p>Make each space easier to recognize and capture just the part of a page you need.</p>
+            <ul>
+              <li>Upload a space icon, choose a symbol or leave it blank. Set a browser palette and override it per space.</li>
+              <li>Press Ctrl+Alt+E to select and resize a region before saving a capture. Drag files from Windows onto websites that accept uploads.</li>
+              <li>Move or hide the focus timer. Choose up to three of 27 companions to follow your cursor together.</li>
+              <li>Zoom feedback stays out of the title bar. Error pages explain whether a connection timed out, an address could not be found or the browser is offline.</li>
+              <li>Find email and GitHub support in Help. The automatic update switch saves your preference without starting an immediate download.</li>
+            </ul>
+            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
+            <a className={css.guide} href={windowsRelease.installer.replace(/[^/]+$/, "SHA256SUMS")}>Installer checksums</a>
+          </article>
+          <article id="v0-1-3" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
+            <time dateTime={"2026-12-26"}>{format.format(new Date("2026-12-26"))}</time>
+            <h2><a href="#v0-1-3">Micro 0.1.3 for Windows x64</a></h2>
             <p>Moving to another PC? Choose Micro during setup to bring your data with you.</p>
             <h3>New tabs and toolbar</h3>
             <ul>
@@ -170,8 +184,6 @@ export default function MainContentSection() {
               <li>Follow progress while Micro reads the profile. If it takes too long, close the other browser and retry or choose Start fresh.</li>
               <li>After importing, Micro shows the results on the layout screen. See <Link href="/docs/import">the import guide</Link>.</li>
             </ul>
-            <p><a className="underline underline-offset-4" href={windowsRelease.installer}>Download the {windowsRelease.downloadMB} MB installer</a>. Micro uses {windowsRelease.installedMB} MB on disk, excluding WebView2 and profile data. The installer has no Windows publisher signature. <Link href="/docs#get-micro">Verify the download</Link> before opening it.</p>
-            <a className={css.guide} href={windowsRelease.installer.replace(/[^/]+$/, "SHA256SUMS")}>Installer checksums</a>
           </article>
           <article id="v0-1-2" className={"scroll-mt-24 " + layout.entry + " " + css.entry}>
             <time dateTime="2026-12-26">{format.format(new Date("2026-12-26"))}</time>
