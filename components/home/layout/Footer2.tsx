@@ -22,7 +22,7 @@ const columns = [
   { title: "Legal", links: [
     // ["Website license", "https://github.com/MicroBrowser/www/blob/main/LICENSE"],
     // ["Credits", "https://github.com/MicroBrowser/www/blob/main/NOTICE.md"],
-    ["Privacy", "/docs/privacy"], ["Security", "/security"], // ["Browser license", repo + "/blob/main/LICENSE"],
+    ["Privacy policy", "/privacy"], ["Security", "/security"], // ["Browser license", repo + "/blob/main/LICENSE"],
   ] },
 ];
 
